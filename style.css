@@ -895,6 +895,9 @@ strong { font-weight: 500; color: var(--text); }
 @media (max-width: 48rem) {
     body { font-size: 1rem; }
     .hamburger { display: block; }
+    .navigation { gap: .5rem; }
+    .brand { white-space: nowrap; font-size: clamp(1.02rem, 5vw, 1.3rem); gap: .5rem; min-width: 0; }
+    .brand img { width: 2.25rem; height: 2.25rem; flex: none; }
 
     /* phones: once scrolled, the bar is a solid frosted strip (reaching up under the notch) so page text never shows around it */
     .site-header { padding-top: env(safe-area-inset-top); }
