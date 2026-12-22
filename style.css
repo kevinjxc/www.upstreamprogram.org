@@ -43,7 +43,6 @@ body {
     color: var(--text);
     background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
 }
 
 /* Page rhythm: soft color washes, tinted wavy bands */
@@ -173,13 +172,14 @@ strong { font-weight: 500; color: var(--text); }
 .site-header::before {
     content: "";
     position: absolute;
-    inset: 0 0 -1.75rem 0;
+    inset: 0 0 -.5rem 0;
     z-index: -1;
     pointer-events: none;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent 100%);
     opacity: 0;
     transition: opacity .3s ease;
 }
@@ -1264,7 +1264,7 @@ h2 { letter-spacing: -0.035em; }
 /* smooth page-to-page transitions (the navbar stays put) */
 @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
-    .site-header { view-transition-name: site-header; }
+    /* (the header no longer has its own view-transition-name: that blocked its frosted blur) */
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 }
 
