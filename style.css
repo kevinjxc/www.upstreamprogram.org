@@ -756,7 +756,7 @@ strong { font-weight: 500; color: var(--ink); }
 }
 .contact-card:nth-child(even) svg { stroke: var(--ink); background: var(--lime); }
 .contact-card small { grid-area: label; align-self: end; font-size: .85rem; line-height: 1.2; color: var(--muted); }
-.contact-card span { grid-area: value; align-self: start; font-size: 1.05rem; font-weight: 500; line-height: 1.25; word-break: break-word; }
+.contact-card span { grid-area: value; align-self: start; font-size: clamp(.74rem, 3.9vw, 1.05rem); font-weight: 500; line-height: 1.25; white-space: nowrap; min-width: 0; }
 
 /* perks above the volunteer form */
 .perk-grid.three { grid-template-columns: repeat(3, 1fr); }
