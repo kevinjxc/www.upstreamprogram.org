@@ -418,11 +418,7 @@ strong { font-weight: 500; color: var(--text); }
 .letter b { box-shadow: 0 0 0 4px rgba(255, 255, 255, .6); }
 /* on hover each circle flips to its inverse colors, then returns */
 .letter:nth-child(odd) b { color: #F2F2F2; }
-.letter:nth-child(odd):hover b, .letter:nth-child(odd):focus-visible b { color: var(--blue-text); background: #F2F2F2; }
-.letter:nth-child(even):hover b, .letter:nth-child(even):focus-visible b { color: var(--lime); background: var(--ink); }
 /* the whole card fills in with its color on hover */
-.letter:nth-child(odd):hover, .letter:nth-child(odd):focus-visible { color: #fff; background-image: linear-gradient(135deg, #6b8bff, var(--blue) 65%); border-color: var(--blue); }
-.letter:nth-child(even):hover, .letter:nth-child(even):focus-visible { color: var(--ink); background-image: linear-gradient(135deg, #c9f08c, var(--lime) 65%); border-color: #8fc43a; }
 .letter { position: relative; cursor: default; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
 .letter:hover, .letter:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px -16px rgba(53, 91, 242, .45); outline: none; }
 .letter b { transition: background-color .3s ease, color .3s ease, transform .3s ease; }
@@ -1256,7 +1252,7 @@ h2 { letter-spacing: -0.035em; }
 /* scroll-in motion for cards and photos (browsers that support it; off for reduced motion) */
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        .perk-grid > *, .letters > *, .stats > *, .contact-card, .cur-card, .form-card, .panel, .feature .frame {
+        .perk-grid > *, .letters > *, .stats > *, .cur-card, .feature .frame {
             animation: rise linear backwards;
             animation-timeline: view();
             animation-range: entry 0% entry 34%;
@@ -1311,3 +1307,104 @@ h2 { letter-spacing: -0.035em; }
 /* footer contact icons */
 .site-footer li.ic, footer li.ic { display: flex; align-items: center; gap: .6rem; }
 footer li.ic svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+
+/* finishing touches */
+:root { accent-color: var(--blue); scrollbar-color: rgba(53, 91, 242, .4) transparent; scrollbar-width: thin; }
+html[data-theme="dark"] { color-scheme: dark; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--lime); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* 2026 layout: the text sits on a raised card that overlaps the photo (About + STREAM, desktop only) */
+@media (min-width: 861px) {
+    .feature[id] { grid-template-columns: 1.3fr 1fr; gap: 0; }
+    .feature[id].reverse { grid-template-columns: 1fr 1.3fr; }
+    .feature[id] .frame { aspect-ratio: 4 / 3; }
+    .feature[id] .feature-text {
+        position: relative; z-index: 2;
+        margin-left: -4.5rem;
+        padding: clamp(1.75rem, 3vw, 2.75rem);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) * 1.5);
+        box-shadow: var(--shadow-m);
+    }
+    .feature[id].reverse .feature-text { margin-left: 0; margin-right: -4.5rem; }
+}
+
+/* 2026 bento: the two program rows on Home become tiles (desktop only) */
+@media (min-width: 861px) {
+    #programs .container { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
+    #programs .section-head { grid-column: 1 / -1; }
+    #programs .feature, #programs .feature.reverse {
+        display: flex; flex-direction: column; gap: 0; margin: 0; align-items: stretch;
+        background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5);
+        box-shadow: var(--shadow-m); overflow: hidden;
+    }
+    #programs .feature-media, #programs .feature.reverse .feature-media { order: 0; }
+    #programs .feature-media::before, #programs .feature-media::after { display: none; }
+    #programs .feature .frame { border-radius: 0; aspect-ratio: 3 / 2; }
+    #programs .feature .feature-text { padding: clamp(1.5rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; flex: 1; }
+    #programs .feature .btn-row { margin-top: auto; padding-top: 1.25rem; }
+}
+@media (min-width: 861px) {
+    #programs .feature .info-list { margin-top: auto; margin-bottom: 0; }
+    #programs .feature .feature-text > p { margin-bottom: 1.25rem; }
+}
+
+/* hero heading: compact refresh style, natural wrapping; slightly bigger theme toggle */
+.hero h1 { text-wrap: wrap; }
+.theme-toggle { width: 2.75rem; height: 2.75rem; }
+.theme-toggle svg { width: 1.3rem; height: 1.3rem; }
+#programs .section-head { margin-bottom: 1.75rem; }
+#programs .section-head h2 { margin-bottom: 0; }
+@media (min-width: 861px) {
+    #programs .feature:not(.reverse) { order: 2; }
+    #programs .feature.reverse { order: 1; }
+}
+
+/* the cursor spotlight stays on the stats only */
+.perk-card::before, .contact-card::before, .cur-card::before { display: none; }
+
+/* STREAM letters: instead of changing color, one cursor-following glow runs across all six (the gaps stay empty) */
+.letter { isolation: isolate; }
+.letter::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(13rem circle at var(--mx, 50%) var(--my, 50%), rgba(174, 225, 85, .6), rgba(53, 91, 242, .3) 50%, transparent 78%);
+}
+@media (hover: hover) { .letters:hover .letter::before { opacity: 1; } }
+
+/* STREAM letters: one continuous gradient runs across all six cards (positions are measured in script.js) */
+.letters { position: relative; }
+.letters .letter:nth-child(n) {
+    background-image: linear-gradient(100deg, #DAE3FF, #EDF8D6);
+    background-size: var(--cw, 100%) var(--ch, 100%);
+    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
+    background-repeat: no-repeat; background-origin: border-box;
+}
+html[data-theme="dark"] .letters .letter:nth-child(n):not(:hover):not(:focus-visible) {
+    background-image: linear-gradient(100deg, #2A3560, #2E3A22);
+    background-size: var(--cw, 100%) var(--ch, 100%);
+    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
+    background-repeat: no-repeat; background-origin: border-box;
+}
+/* cursor glow: same soft look as the stats */
+.letter::before {
+    background: radial-gradient(15rem circle at var(--mx, 50%) var(--my, 50%), rgba(174, 225, 85, .3), rgba(53, 91, 242, .1) 50%, transparent 72%);
+}
+.letters { margin-bottom: 1.75rem; }
+
+/* form cards (and the contact tiles) animate in right as the page loads, so nothing waits for a scroll */
+@media (prefers-reduced-motion: no-preference) {
+    .form-card { animation: formrise .75s cubic-bezier(.2, .7, .2, 1) .1s backwards; }
+    .contact-card { animation: formrise .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .contact-card:nth-child(2) { animation-delay: .06s; }
+    .contact-card:nth-child(3) { animation-delay: .12s; }
+    .contact-card:nth-child(4) { animation-delay: .18s; }
+    @keyframes formrise { from { opacity: 0; transform: translateY(1.6rem) scale(.985); } }
+}

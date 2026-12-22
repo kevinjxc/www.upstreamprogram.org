@@ -85,7 +85,7 @@ if ("IntersectionObserver" in window) {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  }, { threshold: 0.01, rootMargin: "0px 0px 60px 0px" });
   revealEls.forEach((el) => io.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add("in"));
@@ -144,4 +144,40 @@ document.addEventListener("pointermove", (e) => {
   };
   window.addEventListener("pageshow", (e) => { if (e.persisted) apply(); });
   window.addEventListener("storage", (e) => { if (e.key === "theme") apply(); });
+})();
+
+
+// STREAM letters: one shared glow follows the cursor across all six cards
+(() => {
+  const wrap = document.querySelector(".letters");
+  if (!wrap) return;
+  const letters = [...wrap.querySelectorAll(".letter")];
+  wrap.addEventListener("pointermove", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    letters.forEach((l) => {
+      const r = l.getBoundingClientRect();
+      l.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      l.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  }, { passive: true });
+})();
+
+// STREAM letters: tell each card where it sits inside the row so one gradient can span all six
+(() => {
+  const wrap = document.querySelector(".letters");
+  if (!wrap) return;
+  const letters = [...wrap.querySelectorAll(".letter")];
+  const layout = () => {
+    letters.forEach((l) => {
+      l.style.setProperty("--cw", wrap.offsetWidth + "px");
+      l.style.setProperty("--ch", wrap.offsetHeight + "px");
+      l.style.setProperty("--lx", l.offsetLeft + "px");
+      l.style.setProperty("--ly", l.offsetTop + "px");
+    });
+  };
+  layout();
+  window.addEventListener("resize", layout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(wrap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
