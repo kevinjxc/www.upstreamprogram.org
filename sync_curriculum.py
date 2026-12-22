@@ -22,7 +22,7 @@ SECTIONS = [
     {"id": "ela", "title": "ELA", "folder": "1HGKOf1kEcZhVu0rJKFU48c-rGwidifZf"},
     {"id": "stem", "title": "STEM", "folder": "1e_lZFZYpJA1RFK4P51Z5Uyq3O6vRwrXf"},
 ]
-OUT = Path(__file__).with_name("curriculum.json")
+OUT = Path(__file__).with_name("private") / "curriculum.json"
 THUMBS = Path(__file__).with_name("thumbs")
 MAX_DEPTH = 4
 UA = "Mozilla/5.0 (compatible; UpSTREAM curriculum sync)"

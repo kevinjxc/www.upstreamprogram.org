@@ -384,22 +384,24 @@
         root.appendChild(p);
     }
 
-    fetch("/curriculum.json", { cache: "no-cache" })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    // the page's data arrives already decrypted when the page is password protected (see gate.js)
+    function getJSON(name, optional) {
+        var locked = window.__UNLOCKED && window.__UNLOCKED[name];
+        if (locked) return Promise.resolve(locked);
+        return fetch("/" + name, { cache: "no-cache" })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .catch(function (e) { if (optional) return []; throw e; });
+    }
+
+    getJSON("curriculum.json")
         .then(function (d) {
-            return fetch("/games.json", { cache: "no-cache" })
-                .then(function (r) { return r.ok ? r.json() : []; })
-                .catch(function () { return []; })
-                .then(function (games) {
-                    if (games.length) d.sections.push({ id: "games", title: "Games", games: games, items: [] });
-                    return fetch("/supplementary.json", { cache: "no-cache" })
-                        .then(function (r) { return r.ok ? r.json() : []; })
-                        .catch(function () { return []; })
-                        .then(function (groups) {
-                            if (groups.length) d.sections.push({ id: "supplementary", title: "Supplementary", groups: groups, items: [] });
-                            return d;
-                        });
+            return getJSON("games.json", true).then(function (games) {
+                if (games.length) d.sections.push({ id: "games", title: "Games", games: games, items: [] });
+                return getJSON("supplementary.json", true).then(function (groups) {
+                    if (groups.length) d.sections.push({ id: "supplementary", title: "Supplementary", groups: groups, items: [] });
+                    return d;
                 });
+            });
         })
         .then(function (d) {
             data = d;

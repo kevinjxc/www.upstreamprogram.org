@@ -960,6 +960,9 @@ strong { font-weight: 500; color: var(--text); }
     .form-agree li, .form-agree p, .cur-stamp { text-wrap: pretty; }
 }
 
+.mbr { display: none; }
+@media (max-width: 860px) { .mbr { display: inline; } }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     .js .reveal { opacity: 1; transform: none; }
@@ -1126,3 +1129,58 @@ html[data-theme="dark"] .cur-link .cur-thumb { background: linear-gradient(135de
 html[data-theme="dark"] .dots button { background: rgba(255, 255, 255, .35); }
 html[data-theme="dark"] .dots button.active { background: var(--lime); }
 html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: #7B8294; }
+
+/* ---------- Password gate (full screen, see gate.js) ---------- */
+html.gate-open { overflow: hidden; }
+.gate {
+    position: fixed; inset: 0; z-index: 300;
+    display: grid; place-items: center; padding: 1.5rem;
+    color: var(--text);
+    background:
+        radial-gradient(34rem 26rem at 98% 0%, rgba(53, 91, 242, .3), transparent 70%),
+        radial-gradient(34rem 34rem at 0% 12%, rgba(174, 225, 85, .36), transparent 70%),
+        radial-gradient(36rem 28rem at 100% 100%, rgba(174, 225, 85, .38), transparent 70%),
+        radial-gradient(30rem 24rem at 0% 100%, rgba(53, 91, 242, .24), transparent 70%),
+        var(--bg);
+}
+.gate-box { display: grid; gap: 1rem; width: min(22rem, 100%); text-align: center; }
+.gate-title { margin: 0 0 .25rem; font-size: clamp(1.6rem, 5vw, 2rem); color: var(--text); }
+.gate-field { position: relative; }
+.gate-field input {
+    width: 100%; padding: .85rem 3rem .85rem 1rem;
+    font: 400 1rem/1.4 var(--font); color: var(--text); background: var(--field);
+    border: 1px solid var(--line-strong); border-radius: .5rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.gate-field input[type="password"] { letter-spacing: .22em; }
+.gate-field input:focus { outline: none; border-color: var(--blue); background: var(--surface); box-shadow: 0 0 12px 1px rgba(174, 225, 85, .6); }
+.gate-field.has-error input { border-color: #C0392B; }
+.gate-eye {
+    position: absolute; top: 50%; right: .35rem; transform: translateY(-50%);
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0;
+    color: var(--muted); background: transparent; border: 0; border-radius: .5rem; cursor: pointer;
+}
+.gate-eye:hover { color: var(--blue-text); }
+.gate-eye svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gate-check { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; font-size: .9rem; color: var(--text); cursor: pointer; }
+.gate-go {
+    padding: .8rem 1.4rem; font: 500 1rem/1.2 var(--font); color: #fff; background: var(--blue);
+    border: 0; border-radius: .5rem; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease;
+}
+.gate-go:hover:not(:disabled) { transform: scale(1.03); box-shadow: 0 0 16px 2px rgba(174, 225, 85, .65); }
+.gate-go:disabled { opacity: .7; cursor: default; }
+.gate-status { min-height: 1.4rem; margin: 0; font-size: .95rem; font-weight: 500; color: var(--text); }
+.gate-field.has-error ~ .gate-status { color: #C0392B; }
+html[data-theme="dark"] .gate-field.has-error ~ .gate-status { color: #FF7A7F; }
+.gate-back { justify-self: center; font-size: .95rem; color: var(--blue-text); text-decoration: underline; text-underline-offset: 3px; }
+.gate-back:hover { color: var(--blue); }
+
+/* dark mode: the glows fall off in small steps so no edge shows */
+html[data-theme="dark"] .gate {
+    background:
+        radial-gradient(46rem 38rem at 100% 0%, rgba(53, 91, 242, 0.3) 0%, rgba(53, 91, 242, 0.216) 15%, rgba(53, 91, 242, 0.135) 32%, rgba(53, 91, 242, 0.072) 50%, rgba(53, 91, 242, 0.027) 70%, rgba(53, 91, 242, 0.0) 100%),
+        radial-gradient(44rem 46rem at 0% 8%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
+        radial-gradient(48rem 40rem at 100% 100%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
+        radial-gradient(42rem 34rem at 0% 100%, rgba(53, 91, 242, 0.28) 0%, rgba(53, 91, 242, 0.202) 15%, rgba(53, 91, 242, 0.126) 32%, rgba(53, 91, 242, 0.067) 50%, rgba(53, 91, 242, 0.025) 70%, rgba(53, 91, 242, 0.0) 100%),
+        var(--bg);
+}

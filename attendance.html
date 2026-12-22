@@ -13,8 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=313">
+    <link rel="stylesheet" href="style.css?v=324">
     <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+    <meta name="robots" content="noindex">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to Content</a>
@@ -45,87 +46,7 @@
                 <p class="lead">Please complete the form below to record attendance.</p>
             </div>
         </section>
-
-        <section class="section" style="padding-top:1rem">
-            <div class="container">
-                <div class="perk-grid three">
-                    <button class="perk-card perk-pick" type="button" data-pick="Sign In" data-target="#t-status">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 8l4 4-4 4M14 12H4"/></svg><small>Start of Day</small><span>Sign In</span>
-                    </button>
-                    <button class="perk-card perk-pick" type="button" data-pick="Sign Out" data-target="#t-status">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9"/></svg><small>End of Day</small><span>Sign Out</span>
-                    </button>
-                    <button class="perk-card perk-pick" type="button" data-pick="Absence Request" data-target="#t-status">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg><small>Can't Make It?</small><span>Absence Request</span>
-                    </button>
-                </div>
-                <div class="form-card">
-                    <form class="site-form" data-google-form="https://docs.google.com/forms/d/e/1FAIpQLSdszL_yVOCF33luFL-gN-talxntTntiwdeuYC0IWwtbhrqVWg/formResponse" data-success="Thank you for all that you do! To submit another response, please start again." novalidate>
-                        <input type="hidden" name="pageHistory" value="0">
-                        <h3 class="form-heading">Attendance</h3>
-                        <div class="form-notes">
-                            <p>Thank you for all that you do to support our students! This form is used to sign in for your first tutoring session of the day, sign out after your second (last) tutoring session, or request an absence.</p>
-                            <p>Planning hours are automatically credited, but teaching hours must be entered in order to receive credit. Please remember to sign in at the beginning of your first tutoring session and sign out after your last tutoring session of the day.</p>
-                            <p>Tutors are allotted five excused absence days. If you need to miss a tutoring day, you may use this form to submit your absence request.</p>
-                        </div>
-                        <div class="field">
-                            <label for="t-name-first">Name</label>
-                            <div class="name-pair">
-                                <input id="t-name-first" data-join="entry.265854172" data-remember-field="first" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
-                                <input id="t-name-last" data-join="entry.265854172" data-remember-field="last" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
-                            </div>
-                        </div>
-                        <label class="check" title="Saved only on this device, in this browser">
-                            <input type="checkbox" data-remember="upstream-attendance-name"> Remember My Name
-                        </label>
-                        <div class="field">
-                            <label for="t-status">Status</label>
-                            <select id="t-status" name="entry.877098754" required data-switch>
-                                <option value="" data-page="0">Select</option>
-                                <option value="Sign In" data-page="0,1">Sign In</option>
-                                <option value="Sign Out" data-page="0,2">Sign Out</option>
-                                <option value="Absence Request" data-page="0,3">Absence Request</option>
-                            </select>
-                        </div>
-                    <fieldset class="program-fields" data-when="Sign In" hidden disabled>
-                        <p class="form-hint">Please paste the link(s) to any lesson(s) planned for today&#x27;s tutoring sessions. Make sure each worksheet&#x27;s sharing settings are set to &quot;anyone with the link can view.&quot; Please do not share the worksheet link directly with students—you can share your screen and type on the worksheet for them.</p>
-                        <div class="field">
-                            <label for="t-plans">Lesson Plans</label>
-                            <textarea id="t-plans" name="entry.412965001" rows="4" required></textarea>
-                        </div>
-                    </fieldset>
-                    <fieldset class="program-fields" data-when="Sign Out" hidden disabled>
-                        <p class="form-hint">Please list the names of each student you worked with today, along with a brief summary of the session, observations on their performance and progress, and any concerns or important notes.</p>
-                        <div class="field">
-                            <label for="t-s1">Student 1</label>
-                            <textarea id="t-s1" name="entry.1004185572" rows="4" required></textarea>
-                        </div>
-                        <div class="field">
-                            <label for="t-s2">Student 2</label>
-                            <textarea id="t-s2" name="entry.1946081664" rows="4" required></textarea>
-                        </div>
-                    </fieldset>
-                    <fieldset class="program-fields" data-when="Absence Request" hidden disabled>
-                        <p class="form-hint">Please provide the date for which you will be absent.</p>
-                        <div class="field">
-                            <label for="t-abs-month">Absence Date</label>
-                            <div class="date-select">
-                                <select id="t-abs-month" name="entry.1517139033_month" required><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
-                                <select id="t-abs-day" name="entry.1517139033_day" aria-label="Day" required><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
-                                <select id="t-abs-year" name="entry.1517139033_year" aria-label="Year" data-years="-1,0" required><option value="">Year</option></select>
-                            </div>
-                        </div>
-                    </fieldset>
-                        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <div class="form-actions" data-after-switch hidden>
-                            <button class="btn" type="submit">Submit <span class="arrow">→</span></button>
-                            <p class="form-status" role="status" hidden></p>
-                            <button class="form-again" type="button" aria-label="Start Again" title="Start Again" hidden><svg viewBox="-2 -2 28 28" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.7 9.9A8 8 0 1 1 16 5.1"/><path d="M16 5.1l-5.2.7M16 5.1l-2-4.9"/></svg></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
+        <section class="section" id="gate-mount" style="padding-top:1rem"><div class="container"><p class="cur-loading">Loading…</p></div></section>
     </main>
 
     <footer class="site-footer">
@@ -136,11 +57,11 @@
                     <p>Free, accessible STREAM education for students in grades 3⁠–⁠5, founded and run by students.</p>
                 </div>
                 <div>
-                    <h4>Programs</h4>
+                    <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
-                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
-                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                        <li><a href="./resources">Resources</a></li>
+                        <li><a href="./attendance">Attendance</a></li>
+                        <li><a href="./feedback">Feedback</a></li>
                     </ul>
                 </div>
                 <div>
@@ -157,6 +78,7 @@
     </footer>
 
     <script src="script.js?v=11"></script>
-    <script src="forms.js?v=33"></script>
-</body>
+    <script type="application/json" id="locked-payload">{"salt":"FCv/mIW7ocPrpxV0y1amFA==","iv":"JsG2xuKXFiTs2PaF","iter":600000,"ct":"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"}</script>
+    <script src="gate.js?v=7"></script>
+    </body>
 </html>
