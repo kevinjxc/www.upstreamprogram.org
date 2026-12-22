@@ -1115,10 +1115,10 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] .band { background: #1A1F31; }
 html[data-theme="dark"] .band::before, html[data-theme="dark"] .band::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2048%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2030%20C240%200%20480%2048%20720%2024%20C960%200%201200%2044%201440%2018%20L1440%2048%20L0%2048Z%22%20fill%3D%22%231A1F31%22%2F%3E%3C%2Fsvg%3E"); }
-html[data-theme="dark"] .letter:nth-child(1):not(:hover):not(:focus-visible), html[data-theme="dark"] .letter:nth-child(5):not(:hover):not(:focus-visible) { background-image: linear-gradient(145deg, #252D4D, #1D2029 75%); }
-html[data-theme="dark"] .letter:nth-child(3):not(:hover):not(:focus-visible) { background-image: linear-gradient(215deg, #252D4D, #1D2029 75%); }
-html[data-theme="dark"] .letter:nth-child(2):not(:hover):not(:focus-visible) { background-image: linear-gradient(145deg, #2B3420, #1D2029 75%); }
-html[data-theme="dark"] .letter:nth-child(4):not(:hover):not(:focus-visible), html[data-theme="dark"] .letter:nth-child(6):not(:hover):not(:focus-visible) { background-image: linear-gradient(215deg, #2B3420, #1D2029 75%); }
+html[data-theme="dark"] .letter:nth-child(1), html[data-theme="dark"] .letter:nth-child(5) { background-image: linear-gradient(145deg, #252D4D, #1D2029 75%); }
+html[data-theme="dark"] .letter:nth-child(3) { background-image: linear-gradient(215deg, #252D4D, #1D2029 75%); }
+html[data-theme="dark"] .letter:nth-child(2) { background-image: linear-gradient(145deg, #2B3420, #1D2029 75%); }
+html[data-theme="dark"] .letter:nth-child(4), html[data-theme="dark"] .letter:nth-child(6) { background-image: linear-gradient(215deg, #2B3420, #1D2029 75%); }
 html[data-theme="dark"] .letter b { box-shadow: 0 0 0 4px rgba(29, 32, 41, .8); }
 html[data-theme="dark"] .form-agree { background: rgba(255, 255, 255, .04); }
 html[data-theme="dark"] .cur-link .cur-thumb { background: linear-gradient(135deg, #252D4D, #1D2029 55%, rgba(174, 225, 85, .22)); }
@@ -1370,33 +1370,7 @@ p, li { text-wrap: pretty; }
 /* the cursor spotlight stays on the stats only */
 .perk-card::before, .contact-card::before, .cur-card::before { display: none; }
 
-/* STREAM letters: instead of changing color, one cursor-following glow runs across all six (the gaps stay empty) */
-.letter { isolation: isolate; }
-.letter::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-    opacity: 0; transition: opacity .3s ease;
-    background: radial-gradient(13rem circle at var(--mx, 50%) var(--my, 50%), rgba(174, 225, 85, .6), rgba(53, 91, 242, .3) 50%, transparent 78%);
-}
-@media (hover: hover) { .letters:hover .letter::before { opacity: 1; } }
 
-/* STREAM letters: one continuous gradient runs across all six cards (positions are measured in script.js) */
-.letters { position: relative; }
-.letters .letter:nth-child(n) {
-    background-image: linear-gradient(100deg, #DAE3FF, #EDF8D6);
-    background-size: var(--cw, 100%) var(--ch, 100%);
-    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
-    background-repeat: no-repeat; background-origin: border-box;
-}
-html[data-theme="dark"] .letters .letter:nth-child(n):not(:hover):not(:focus-visible) {
-    background-image: linear-gradient(100deg, #2A3560, #2E3A22);
-    background-size: var(--cw, 100%) var(--ch, 100%);
-    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
-    background-repeat: no-repeat; background-origin: border-box;
-}
-/* cursor glow: same soft look as the stats */
-.letter::before {
-    background: radial-gradient(15rem circle at var(--mx, 50%) var(--my, 50%), rgba(174, 225, 85, .3), rgba(53, 91, 242, .1) 50%, transparent 72%);
-}
 .letters { margin-bottom: 1.75rem; }
 
 /* form cards (and the contact tiles) animate in right as the page loads, so nothing waits for a scroll */
@@ -1411,3 +1385,46 @@ html[data-theme="dark"] .letters .letter:nth-child(n):not(:hover):not(:focus-vis
 
 /* hover pop-up definitions (volunteer cards and STREAM letters): regular weight, not thin */
 .perk-card[data-def]::after, .letter::after { font-weight: 400; }
+
+/* By the Numbers: each row shows a pop-up on hover, like the volunteer cards */
+.fact-list li[data-def] { position: relative; cursor: default; outline: none; }
+.fact-list li[data-def]::after {
+    content: attr(data-def); position: absolute; z-index: 5; bottom: calc(100% + .5rem); left: 0;
+    width: 16rem; max-width: 80vw; padding: .8rem 1rem; font-size: .95rem; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal;
+    color: #fff; background: var(--blue); border-radius: .75rem; box-shadow: 0 14px 30px -14px rgba(53, 91, 242, .6);
+    opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease;
+}
+.fact-list li[data-def]:nth-child(even)::after { color: var(--ink); background: var(--lime); box-shadow: 0 14px 30px -14px rgba(120, 170, 30, .6); }
+.fact-list li[data-def]:hover::after, .fact-list li[data-def]:focus-visible::after { opacity: 1; transform: none; }
+.fact-list li[data-def] b { transition: transform .3s ease; }
+.fact-list li[data-def]:hover b, .fact-list li[data-def]:focus-visible b { transform: scale(1.08) rotate(-4deg); }
+/* the first row has no room above it inside the card, so its pop-up opens below */
+.fact-list li[data-def]:first-child::after { bottom: auto; top: calc(100% + .5rem); }
+
+/* STREAM letters: hover fill fades in smoothly (a gradient swap can't be animated, so it sits on an overlay that fades) */
+.letter { isolation: isolate; transition: border-color .3s ease, box-shadow .3s ease, transform .25s ease, color .3s ease; }
+.letter::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.letter:nth-child(odd)::before { background: linear-gradient(135deg, #6b8bff, var(--blue) 65%); }
+.letter:nth-child(even)::before { background: linear-gradient(135deg, #c9f08c, var(--lime) 65%); }
+.letter:hover::before, .letter:focus-visible::before { opacity: 1; }
+.letter:nth-child(odd):hover, .letter:nth-child(odd):focus-visible { color: #fff; border-color: var(--blue); }
+.letter:nth-child(even):hover, .letter:nth-child(even):focus-visible { color: var(--ink); border-color: #8fc43a; }
+.letter:nth-child(odd):hover b, .letter:nth-child(odd):focus-visible b { color: var(--blue-text); background: #F2F2F2; }
+.letter:nth-child(even):hover b, .letter:nth-child(even):focus-visible b { color: var(--lime); background: var(--ink); }
+/* dark mode: no dark ring around the circle once the card fills with color */
+html[data-theme="dark"] .letter:hover b, html[data-theme="dark"] .letter:focus-visible b { box-shadow: 0 0 0 4px rgba(255, 255, 255, .6); transition: background-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease; }
+
+/* STREAM letters: one continuous gradient runs across all six cards at rest (positions are measured in script.js) */
+.letters { position: relative; }
+.letters .letter:nth-child(n) {
+    background-image: linear-gradient(100deg, #DAE3FF, #EDF8D6);
+    background-size: var(--cw, 100%) var(--ch, 100%);
+    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
+    background-repeat: no-repeat; background-origin: border-box;
+}
+html[data-theme="dark"] .letters .letter:nth-child(n) {
+    background-image: linear-gradient(100deg, #2A3560, #2E3A22);
+    background-size: var(--cw, 100%) var(--ch, 100%);
+    background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
+    background-repeat: no-repeat; background-origin: border-box;
+}
