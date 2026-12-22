@@ -24,7 +24,7 @@
     --font: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
     --max: 72rem;
     --side-lines: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 640' preserveAspectRatio='none' fill='none' stroke-linecap='round'><path d='M820 -20 C 640 10, 560 200, 400 270 S 140 330, -40 250' stroke='%23355BF2' stroke-opacity='0.07' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 14 C 640 44, 560 234, 400 304 S 140 364, -40 284' stroke='%23355BF2' stroke-opacity='0.1' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 48 C 640 78, 560 268, 400 338 S 140 398, -40 318' stroke='%23355BF2' stroke-opacity='0.13' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 82 C 640 112, 560 302, 400 372 S 140 432, -40 352' stroke='%23355BF2' stroke-opacity='0.17' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 116 C 640 146, 560 336, 400 406 S 140 466, -40 386' stroke='%23355BF2' stroke-opacity='0.22' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 190 C 640 220, 560 410, 400 480 S 140 540, -40 460' stroke='%23AEE155' stroke-opacity='.4' stroke-width='2' vector-effect='non-scaling-stroke'/></svg>");
-    --stream-lines: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none' fill='none' stroke-linecap='round'><path d='M-20 120 C 260 20, 480 170, 760 80 S 1160 10, 1460 70' stroke='%23355BF2' stroke-opacity='.22' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 100 C 240 10, 460 150, 740 60 S 1140 -10, 1460 50' stroke='%23355BF2' stroke-opacity='.14' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 80 C 220 0, 440 130, 720 40 S 1120 -30, 1460 30' stroke='%23355BF2' stroke-opacity='.09' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 140 C 280 40, 500 190, 780 100 S 1180 30, 1460 90' stroke='%23AEE155' stroke-opacity='.7' stroke-width='2.5' vector-effect='non-scaling-stroke'/></svg>");
+    --stream-lines: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -30 1440 190' preserveAspectRatio='none' fill='none' stroke-linecap='round'><path d='M-20 120 C 260 20, 480 170, 760 80 S 1160 10, 1460 70' stroke='%23355BF2' stroke-opacity='.22' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 100 C 240 10, 460 150, 740 60 S 1140 -10, 1460 50' stroke='%23355BF2' stroke-opacity='.14' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 80 C 220 0, 440 130, 720 40 S 1120 -30, 1460 30' stroke='%23355BF2' stroke-opacity='.09' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 140 C 280 40, 500 190, 780 100 S 1180 30, 1460 90' stroke='%23AEE155' stroke-opacity='.7' stroke-width='2.5' vector-effect='non-scaling-stroke'/></svg>");
 }
 
 *,
@@ -247,7 +247,7 @@ strong { font-weight: 500; color: var(--text); }
     left: 0;
     right: 0;
     bottom: .5rem;
-    height: 7rem;
+    height: 8.3125rem;
     z-index: -1;
     background: var(--stream-lines) center / 100% 100% no-repeat;
 }
@@ -486,7 +486,7 @@ strong { font-weight: 500; color: var(--text); }
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 4.25rem;
+    height: 5.05rem;
     z-index: -1;
     background: var(--stream-lines) left bottom / calc(200% + 1.5rem) 100% no-repeat;
 }
@@ -524,7 +524,7 @@ strong { font-weight: 500; color: var(--text); }
     margin-top: 2.5rem;
     padding: clamp(1.5rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem) clamp(2.25rem, 4vw, 3rem);
     color: #fff;
-    background: linear-gradient(110deg, #2745C9 0%, var(--blue) 55%, #4F76FF 100%);
+    background: linear-gradient(90deg, #2745C9 0%, var(--blue) 55%, #4F76FF 100%);
     border-radius: 0 0 var(--radius) var(--radius);
 }
 /* the top edge is a rolling wave, not a straight line */
@@ -561,7 +561,7 @@ strong { font-weight: 500; color: var(--text); }
     position: absolute;
     left: 0;
     right: 0;
-    height: 6.5rem;
+    height: 7.72rem;
     z-index: -1;
     background: var(--stream-lines) center / 100% 100% no-repeat;
 }
@@ -594,7 +594,7 @@ strong { font-weight: 500; color: var(--text); }
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 4.25rem;
+    height: 5.05rem;
     z-index: -1;
     background: var(--stream-lines) left bottom / 100% 100% no-repeat;
 }
@@ -854,7 +854,7 @@ strong { font-weight: 500; color: var(--text); }
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 100%;
+    bottom: calc(100% - 1px);
     height: 4rem;
     background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0 46 C 240 -4, 480 84, 760 42 S 1200 -2, 1440 40 L1440 80 L0 80 Z' fill='%23355BF2'/><path d='M0 46 C 240 -4, 480 84, 760 42 S 1200 -2, 1440 40' fill='none' stroke='%23AEE155' stroke-opacity='.7' stroke-width='2.5' vector-effect='non-scaling-stroke'/></svg>") bottom / 100% 100% no-repeat;
 }
@@ -899,31 +899,36 @@ strong { font-weight: 500; color: var(--text); }
     .brand { white-space: nowrap; font-size: clamp(1.02rem, 5vw, 1.3rem); gap: .5rem; min-width: 0; }
     .brand img { width: 2.25rem; height: 2.25rem; flex: none; }
 
-    /* phones: once scrolled, the bar is a solid frosted strip (reaching up under the notch) so page text never shows around it */
+    /* phones: the bar is one flat gray with the page (no gradient or blur), so it reads as a single unit */
     .site-header { padding-top: env(safe-area-inset-top); }
     .site-header::before {
         inset: 0;
+        opacity: 1;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
         -webkit-mask-image: none; mask-image: none;
-        background: color-mix(in srgb, var(--bg) 86%, transparent);
-        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        border-bottom: 1px solid transparent;
+        transition: border-color .2s ease;
     }
-    .site-header.scrolled::before { opacity: 1; }
+    .site-header.scrolled::before { border-bottom-color: var(--line); }
     .site-header:has(.menu.active)::before { border-bottom-color: transparent; }
+    /* nothing may run behind the (now solid) bar, and no color washes near the top */
+    .hero::after { top: 0; height: 85%; }
+    main::after {
+        inset: 0 0 -6rem 0;
+        background:
+            radial-gradient(36rem 28rem at 100% 58%, rgba(53,91,242,.09), transparent 70%),
+            radial-gradient(30rem 24rem at 0% 84%, rgba(174,225,85,.14), transparent 70%);
+    }
 
     .menu {
         position: absolute;
         left: 0;
         right: 0;
-        top: calc(100% - .75rem);
-        padding: 1.5rem 1.5rem 2.25rem;
-        background:
-            radial-gradient(80% 70% at 0% 0%, rgba(53, 91, 242, .2), transparent 72%),
-            radial-gradient(80% 70% at 100% 0%, rgba(174, 225, 85, .38), transparent 72%),
-            radial-gradient(80% 70% at 0% 100%, rgba(174, 225, 85, .34), transparent 72%),
-            radial-gradient(80% 70% at 100% 100%, rgba(53, 91, 242, .22), transparent 72%),
-            var(--card);
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.25rem, #000 calc(100% - 1.75rem), transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 1.25rem, #000 calc(100% - 1.75rem), transparent);
+        top: calc(100% - 1px);
+        padding: .5rem 1.5rem 1.25rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
         visibility: hidden;
         opacity: 0;
         transform: translateY(-.5rem);
@@ -943,6 +948,16 @@ strong { font-weight: 500; color: var(--text); }
     .application-widget { height: 64rem; }
     .volunteer-widget { height: 46rem; }
         .contactForm { height: 58rem; }
+}
+
+/* phones and narrow windows: keep lines balanced so one word never sits alone on a line (desktop is unchanged) */
+@media (max-width: 860px) {
+    h1, h2, h3, h4, p, li, blockquote, figcaption, label, small,
+    .lead, .cur-desc, .cur-name, .cur-meta, .form-hint, .form-agree, .stat .label { text-wrap: balance; }
+    .rating { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+    .rating span { min-height: 3.1rem; padding: .4rem 0; font-size: .66rem; letter-spacing: -.01em; }
+    .rating span b { font-size: 1rem; }
+    .form-agree li, .form-agree p, .cur-stamp { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) {
