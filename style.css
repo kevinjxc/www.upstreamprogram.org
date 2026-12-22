@@ -1408,3 +1408,6 @@ html[data-theme="dark"] .letters .letter:nth-child(n):not(:hover):not(:focus-vis
     .contact-card:nth-child(4) { animation-delay: .18s; }
     @keyframes formrise { from { opacity: 0; transform: translateY(1.6rem) scale(.985); } }
 }
+
+/* hover pop-up definitions (volunteer cards and STREAM letters): regular weight, not thin */
+.perk-card[data-def]::after, .letter::after { font-weight: 400; }
