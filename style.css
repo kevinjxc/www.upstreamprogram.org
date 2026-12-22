@@ -31,7 +31,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 .feature[id] { scroll-margin-top: 6rem; }
 
 body {
@@ -47,7 +47,7 @@ body {
 }
 
 /* Page rhythm: soft color washes, tinted wavy bands */
-main { position: relative; isolation: isolate; }
+main { position: relative; isolation: isolate; overflow-x: clip; }
 main::after {
     content: "";
     position: absolute; inset: -4.5rem 0 -6rem 0; z-index: -1; pointer-events: none; /* starts behind the navbar so the washes have no edge under it */
