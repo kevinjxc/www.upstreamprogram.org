@@ -725,7 +725,7 @@ strong { font-weight: 500; color: var(--text); }
 
 /* ---------- Contact ---------- */
 
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
 .contact-card {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1184,3 +1184,130 @@ html[data-theme="dark"] .gate {
         radial-gradient(42rem 34rem at 0% 100%, rgba(53, 91, 242, 0.28) 0%, rgba(53, 91, 242, 0.202) 15%, rgba(53, 91, 242, 0.126) 32%, rgba(53, 91, 242, 0.067) 50%, rgba(53, 91, 242, 0.025) 70%, rgba(53, 91, 242, 0.0) 100%),
         var(--bg);
 }
+
+/* ==========================================================
+   2027 refresh: bigger type, layered depth, bento stats, cursor spotlight,
+   scroll-in motion and page-to-page transitions.
+   (Everything for this refresh is in this block, plus the hero badge in index.html
+   and a short pointer script at the end of script.js.)
+   ========================================================== */
+:root {
+    --radius: 1rem;
+    --shadow-s: 0 1px 2px rgba(34, 34, 34, .04), 0 10px 26px -14px rgba(53, 91, 242, .22);
+    --shadow-m: 0 2px 4px rgba(34, 34, 34, .05), 0 20px 44px -18px rgba(53, 91, 242, .34);
+}
+html[data-theme="dark"] {
+    --shadow-s: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -14px rgba(0, 0, 0, .65);
+    --shadow-m: 0 2px 4px rgba(0, 0, 0, .4), 0 20px 44px -18px rgba(0, 0, 0, .75);
+}
+
+/* type: larger, tighter display sizes */
+h1 { letter-spacing: -0.04em; }
+h2 { letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(2.7rem, 5.6vw, 4.5rem); line-height: 1; letter-spacing: -0.045em; }
+.page-header h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1.02; }
+.lead { font-size: 1.25rem; }
+
+/* depth: soft layered shadows instead of flat outlines */
+.frame, .perk-card, .contact-card, .cur-card, .panel, .letter, .embed { box-shadow: var(--shadow-s); }
+
+/* bento stats: separate cards of different weights */
+.stats { gap: 1rem; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; border: 0; background: none; border-radius: 0; }
+.stat, .stat + .stat, .stat:nth-child(3), .stat:nth-child(n + 3) {
+    position: relative; isolation: isolate;
+    padding: 1.9rem 1.7rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-s);
+}
+.stat .num { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
+.stat:first-child { color: #fff; background: linear-gradient(145deg, #2745C9 0%, #355BF2 55%, #4F76FF 100%); border-color: transparent; }
+.stat:first-child .num, .stat:first-child .label { color: #fff; }
+.stat:last-child { background: linear-gradient(145deg, #C9F08C 0%, #AEE155 100%); border-color: transparent; }
+.stat:last-child .num, .stat:last-child .label { color: #222222; }
+
+/* hero badge sitting on the photo */
+.hero-visual .hero-badge {
+    position: absolute; left: -.9rem; top: 1.4rem; z-index: 3;
+    display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
+    padding: .55rem 1.05rem; font-size: .9rem; font-weight: 500; line-height: 1.2; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow-m);
+}
+.hero-badge::before { content: ""; width: .6rem; height: .6rem; background: var(--lime); border-radius: 50%; box-shadow: 0 0 10px 2px rgba(174, 225, 85, .8); }
+
+/* cursor spotlight on cards (mouse only; see the end of script.js) */
+.perk-card, .contact-card, .cur-card, .stat { position: relative; isolation: isolate; }
+.perk-card::before, .contact-card::before, .cur-card::before, .stat::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(15rem circle at var(--mx, 50%) var(--my, 50%), rgba(174, 225, 85, .3), rgba(53, 91, 242, .1) 50%, transparent 72%);
+}
+@media (hover: hover) {
+    .perk-card:hover::before, .contact-card:hover::before, .cur-card:hover::before, .stat:hover::before { opacity: 1; }
+}
+
+@media (max-width: 860px) {
+    .stats { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .stat, .stat + .stat, .stat:nth-child(3), .stat:nth-child(n + 3) { padding: 1.4rem 1.2rem; }
+    .hero-visual .hero-badge { left: .6rem; top: .9rem; }
+}
+
+/* scroll-in motion for cards and photos (browsers that support it; off for reduced motion) */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .perk-grid > *, .letters > *, .stats > *, .contact-card, .cur-card, .form-card, .panel, .feature .frame {
+            animation: rise linear backwards;
+            animation-timeline: view();
+            animation-range: entry 0% entry 34%;
+        }
+        @keyframes rise { from { opacity: 0; transform: translateY(1.6rem) scale(.985); } }
+    }
+}
+
+/* smooth page-to-page transitions (the navbar stays put) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .site-header { view-transition-name: site-header; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+}
+
+
+/* ---------- Photo slideshow controls (2027): progress segments and round arrow buttons ---------- */
+.dots {
+    left: 50%; bottom: .75rem; width: min(11rem, 62%);
+    gap: .3rem; padding: 0;
+    background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
+}
+.dots button { flex: 1; width: auto; height: 1.2rem; position: relative; background: none !important; border-radius: 0; }
+.dots button::before, .dots button::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px;
+}
+.dots button::before { background: rgba(255, 255, 255, .5); box-shadow: 0 1px 4px rgba(15, 29, 92, .35); }
+.dots button.seen::before { background: rgba(255, 255, 255, .95); }
+.dots button::after { background: var(--lime); transform: scaleX(0); transform-origin: left center; }
+.dots button.active::after { animation: segfill var(--dur, 5s) linear forwards; }
+@keyframes segfill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .dots button.active::after { animation: none; transform: scaleX(1); } }
+
+/* plain arrows (no circles): faint at rest, clearer over the photo, solid on the arrow itself */
+.frame .slide-nav {
+    width: 2.5rem; height: 2.75rem; border-radius: 0;
+    color: #fff; background: none; box-shadow: none;
+    opacity: 1; filter: drop-shadow(0 1px 4px rgba(15, 29, 92, .7));
+    transition: opacity .2s ease, transform .2s ease;
+}
+.frame .slide-nav.prev { left: .25rem; }
+.frame .slide-nav.next { right: .25rem; }
+.frame .slide-nav svg { width: 1.15rem; height: .82rem; stroke-width: 2.9; }
+.frame .slide-nav:hover { transform: translateY(-50%) scale(1.12); }
+
+/* on devices with a mouse the arrows and progress bars appear only while hovering the photo (touch screens always show them) */
+@media (hover: hover) {
+    .frame .slide-nav, .frame .dots { opacity: 0; transition: opacity .25s ease, transform .2s ease; }
+    .frame:hover .slide-nav, .frame:hover .dots, .frame:focus-within .slide-nav, .frame:focus-within .dots { opacity: 1; }
+}
+
+/* footer contact icons */
+.site-footer li.ic, footer li.ic { display: flex; align-items: center; gap: .6rem; }
+footer li.ic svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }

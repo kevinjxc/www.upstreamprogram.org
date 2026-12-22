@@ -44,13 +44,14 @@ document.querySelectorAll(".slideshow").forEach((show, n) => {
     return b;
   });
   show.appendChild(dots);
+  dots.style.setProperty("--dur", (5000 + n * 150) + "ms");
 
-  [["prev", "Previous image", "M15 5l-7 7 7 7", -1], ["next", "Next image", "M9 5l7 7-7 7", 1]].forEach(([cls, label, path, step]) => {
+  [["prev", "Previous image", "M26 10H2M10 2L2 10l8 8", -1], ["next", "Next image", "M2 10h24M18 2l8 8-8 8", 1]].forEach(([cls, label, path, step]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = `slide-nav ${cls}`;
     b.setAttribute("aria-label", label);
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+    b.innerHTML = `<svg viewBox="0 0 28 20" aria-hidden="true"><path d="${path}"/></svg>`;
     b.addEventListener("click", () => { go(current + step); restart(); });
     show.appendChild(b);
   });
@@ -62,7 +63,11 @@ document.querySelectorAll(".slideshow").forEach((show, n) => {
   function go(i) {
     current = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("active", k === current));
-    buttons.forEach((b, k) => b.classList.toggle("active", k === current));
+    buttons.forEach((b, k) => {
+      b.classList.remove("active");
+      b.classList.toggle("seen", k < current);
+      if (k === current) { void b.offsetWidth; b.classList.add("active"); }   // restarts the progress fill
+    });
   }
   function restart() {
     clearInterval(timer);
@@ -112,4 +117,31 @@ if ("IntersectionObserver" in window) {
     sync();
   });
   sync();
+})();
+
+// 2027 refresh: the glow on cards follows the mouse
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
+  const card = e.target.closest && e.target.closest(".perk-card, .contact-card, .cur-card, .stat");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  card.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+
+// keep the chosen theme when a page comes back from the back/forward cache (swiping back) or another tab changes it
+(() => {
+  const apply = () => {
+    let dark = false;
+    try { dark = localStorage.getItem("theme") === "dark"; } catch (e) {}
+    const root = document.documentElement;
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    document.querySelectorAll(".theme-toggle").forEach((b) => {
+      b.setAttribute("aria-pressed", dark);
+      b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    });
+  };
+  window.addEventListener("pageshow", (e) => { if (e.persisted) apply(); });
+  window.addEventListener("storage", (e) => { if (e.key === "theme") apply(); });
 })();
