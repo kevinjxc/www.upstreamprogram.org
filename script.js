@@ -94,3 +94,22 @@ if ("IntersectionObserver" in window) {
   update();
   window.addEventListener("scroll", update, { passive: true });
 })();
+
+// dark mode toggle (the saved choice is applied early by a tiny inline script in each page's <head>)
+(() => {
+  const btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const sync = () => {
+    const dark = root.getAttribute("data-theme") === "dark";
+    btn.setAttribute("aria-pressed", dark);
+    btn.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
+  };
+  btn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") !== "dark";
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
