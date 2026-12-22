@@ -165,3 +165,46 @@ document.addEventListener("pointermove", (e) => {
   if (window.ResizeObserver) new ResizeObserver(layout).observe(wrap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 })();
+
+// Home stats: numbers count up once, when they scroll into view
+(() => {
+  const nums = [...document.querySelectorAll(".stat .num")];
+  if (!nums.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const parse = (t) => {
+    const m = t.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
+    if (!m) return null;
+    const raw = m[2];
+    return { pre: m[1], end: parseFloat(raw.replace(/,/g, "")), dec: (raw.split(".")[1] || "").length, comma: raw.includes(","), post: m[3] };
+  };
+  const fmt = (p, v) => {
+    let s = v.toFixed(p.dec);
+    if (p.comma) { const [i, d] = s.split("."); s = Number(i).toLocaleString("en-US") + (d ? "." + d : ""); }
+    return p.pre + s + p.post;
+  };
+  const run = (el, p) => {
+    const dur = 1500, t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(p, p.end * e);
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = p.final;
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const p = e.target._p;
+      if (p) run(e.target, p);
+    });
+  }, { threshold: 0.4 });
+  nums.forEach((el) => {
+    const p = parse(el.textContent.trim());
+    if (!p) return;
+    p.final = el.textContent;
+    el._p = p;
+    el.textContent = fmt(p, 0);
+    io.observe(el);
+  });
+})();

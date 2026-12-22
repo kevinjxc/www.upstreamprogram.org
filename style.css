@@ -1428,3 +1428,4 @@ html[data-theme="dark"] .letters .letter:nth-child(n) {
     background-position: calc(var(--lx, 0px) * -1) calc(var(--ly, 0px) * -1);
     background-repeat: no-repeat; background-origin: border-box;
 }
+.stat .num { font-variant-numeric: tabular-nums; }
