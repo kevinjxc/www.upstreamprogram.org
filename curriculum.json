@@ -1,0 +1,1269 @@
+{
+ "generated": "2026-12-21",
+ "sections": [
+  {
+   "id": "ela",
+   "title": "ELA",
+   "folder": "1HGKOf1kEcZhVu0rJKFU48c-rGwidifZf",
+   "items": [
+    {
+     "id": "1Wgn_UKOgRwR5OdFohu3bZHq8ijQNtc5W",
+     "type": "folder",
+     "title": "[0] Introduction",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "19FQ1v4ebPbf1r6GTjIOURLhz0MKtF8FSrlvCKZVuT_8",
+       "type": "doc",
+       "title": "[0.1] Master Copy of Introduction",
+       "modified": "Sep 11",
+       "open": "https://docs.google.com/document/d/19FQ1v4ebPbf1r6GTjIOURLhz0MKtF8FSrlvCKZVuT_8/view",
+       "preview": "https://docs.google.com/document/d/19FQ1v4ebPbf1r6GTjIOURLhz0MKtF8FSrlvCKZVuT_8/preview",
+       "download": "https://docs.google.com/document/d/19FQ1v4ebPbf1r6GTjIOURLhz0MKtF8FSrlvCKZVuT_8/export?format=pdf",
+       "thumb": "thumbs/19FQ1v4ebPbf1r6GTjIOURLhz0MKtF8FSrlvCKZVuT_8.jpg"
+      }
+     ]
+    },
+    {
+     "id": "19W24LkjKKvcSTDsHLiB8a30XGsFxk4B8",
+     "type": "folder",
+     "title": "[1] Preparing for Writing",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1FmbINGtkNh55H6wKQ5h_fj7g8peoh_7SuSueH2_X9fc",
+       "type": "doc",
+       "title": "[1.1] Master Copy of Basics of Grammar",
+       "modified": "12/28/25",
+       "open": "https://docs.google.com/document/d/1FmbINGtkNh55H6wKQ5h_fj7g8peoh_7SuSueH2_X9fc/view",
+       "preview": "https://docs.google.com/document/d/1FmbINGtkNh55H6wKQ5h_fj7g8peoh_7SuSueH2_X9fc/preview",
+       "download": "https://docs.google.com/document/d/1FmbINGtkNh55H6wKQ5h_fj7g8peoh_7SuSueH2_X9fc/export?format=pdf",
+       "thumb": "thumbs/1FmbINGtkNh55H6wKQ5h_fj7g8peoh_7SuSueH2_X9fc.jpg"
+      },
+      {
+       "id": "18Ls27b2nCJn-2yT9qEtT8NyClg8RQlBqOtTksuEpuoU",
+       "type": "doc",
+       "title": "[1.2] Master Copy of Formal Language",
+       "modified": "Jan 18",
+       "open": "https://docs.google.com/document/d/18Ls27b2nCJn-2yT9qEtT8NyClg8RQlBqOtTksuEpuoU/view",
+       "preview": "https://docs.google.com/document/d/18Ls27b2nCJn-2yT9qEtT8NyClg8RQlBqOtTksuEpuoU/preview",
+       "download": "https://docs.google.com/document/d/18Ls27b2nCJn-2yT9qEtT8NyClg8RQlBqOtTksuEpuoU/export?format=pdf",
+       "thumb": "thumbs/18Ls27b2nCJn-2yT9qEtT8NyClg8RQlBqOtTksuEpuoU.jpg"
+      },
+      {
+       "id": "1hysbUOaNhsCq59ZnlqyYloD4oc7e1Jv8N-p8E6Bj5yA",
+       "type": "doc",
+       "title": "[1.3] Master Copy of Parts of Speech",
+       "modified": "Jan 18",
+       "open": "https://docs.google.com/document/d/1hysbUOaNhsCq59ZnlqyYloD4oc7e1Jv8N-p8E6Bj5yA/view",
+       "preview": "https://docs.google.com/document/d/1hysbUOaNhsCq59ZnlqyYloD4oc7e1Jv8N-p8E6Bj5yA/preview",
+       "download": "https://docs.google.com/document/d/1hysbUOaNhsCq59ZnlqyYloD4oc7e1Jv8N-p8E6Bj5yA/export?format=pdf",
+       "thumb": "thumbs/1hysbUOaNhsCq59ZnlqyYloD4oc7e1Jv8N-p8E6Bj5yA.jpg"
+      },
+      {
+       "id": "1AXJeCBoFlK7vUSl2jAkR7p9pm7AFPIxw1aNg1YNSyVg",
+       "type": "doc",
+       "title": "[1.4] Master Copy of Complex Sentences",
+       "modified": "Feb 27",
+       "open": "https://docs.google.com/document/d/1AXJeCBoFlK7vUSl2jAkR7p9pm7AFPIxw1aNg1YNSyVg/view",
+       "preview": "https://docs.google.com/document/d/1AXJeCBoFlK7vUSl2jAkR7p9pm7AFPIxw1aNg1YNSyVg/preview",
+       "download": "https://docs.google.com/document/d/1AXJeCBoFlK7vUSl2jAkR7p9pm7AFPIxw1aNg1YNSyVg/export?format=pdf",
+       "thumb": "thumbs/1AXJeCBoFlK7vUSl2jAkR7p9pm7AFPIxw1aNg1YNSyVg.jpg"
+      },
+      {
+       "id": "1lz-l6HxwKRihXllcTisLnFeFBJCBrpOK85-u2Fhbqt4",
+       "type": "doc",
+       "title": "[1.5] Master Copy of Verb Tenses",
+       "modified": "Jan 18",
+       "open": "https://docs.google.com/document/d/1lz-l6HxwKRihXllcTisLnFeFBJCBrpOK85-u2Fhbqt4/view",
+       "preview": "https://docs.google.com/document/d/1lz-l6HxwKRihXllcTisLnFeFBJCBrpOK85-u2Fhbqt4/preview",
+       "download": "https://docs.google.com/document/d/1lz-l6HxwKRihXllcTisLnFeFBJCBrpOK85-u2Fhbqt4/export?format=pdf",
+       "thumb": "thumbs/1lz-l6HxwKRihXllcTisLnFeFBJCBrpOK85-u2Fhbqt4.jpg"
+      },
+      {
+       "id": "1gc9G1EDMO1XirK0MkSmwIGgopI5o3LtE_RgjXhMmGSM",
+       "type": "doc",
+       "title": "[1.6] Master Copy of Unit Assessment",
+       "modified": "Feb 6",
+       "open": "https://docs.google.com/document/d/1gc9G1EDMO1XirK0MkSmwIGgopI5o3LtE_RgjXhMmGSM/view",
+       "preview": "https://docs.google.com/document/d/1gc9G1EDMO1XirK0MkSmwIGgopI5o3LtE_RgjXhMmGSM/preview",
+       "download": "https://docs.google.com/document/d/1gc9G1EDMO1XirK0MkSmwIGgopI5o3LtE_RgjXhMmGSM/export?format=pdf",
+       "thumb": "thumbs/1gc9G1EDMO1XirK0MkSmwIGgopI5o3LtE_RgjXhMmGSM.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1yRpgKxYy1Xo64Ci5UD42a0nxT8AGpu-6",
+     "type": "folder",
+     "title": "[2] Fiction Stories",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1YrwhE6TwVhmcsehbKVpwwIJc5Ztgy9Pup8UP-d-rpNs",
+       "type": "doc",
+       "title": "[2.1] Master Copy of Basic Elements of Fiction",
+       "modified": "Jan 22",
+       "open": "https://docs.google.com/document/d/1YrwhE6TwVhmcsehbKVpwwIJc5Ztgy9Pup8UP-d-rpNs/view",
+       "preview": "https://docs.google.com/document/d/1YrwhE6TwVhmcsehbKVpwwIJc5Ztgy9Pup8UP-d-rpNs/preview",
+       "download": "https://docs.google.com/document/d/1YrwhE6TwVhmcsehbKVpwwIJc5Ztgy9Pup8UP-d-rpNs/export?format=pdf",
+       "thumb": "thumbs/1YrwhE6TwVhmcsehbKVpwwIJc5Ztgy9Pup8UP-d-rpNs.jpg"
+      },
+      {
+       "id": "1-xeAEaN5FxnvADuhwIjd0cm56_hnIzcE_EdV_RxLx7w",
+       "type": "doc",
+       "title": "[2.2] Master Copy of Introduction to IADD",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1-xeAEaN5FxnvADuhwIjd0cm56_hnIzcE_EdV_RxLx7w/view",
+       "preview": "https://docs.google.com/document/d/1-xeAEaN5FxnvADuhwIjd0cm56_hnIzcE_EdV_RxLx7w/preview",
+       "download": "https://docs.google.com/document/d/1-xeAEaN5FxnvADuhwIjd0cm56_hnIzcE_EdV_RxLx7w/export?format=pdf",
+       "thumb": "thumbs/1-xeAEaN5FxnvADuhwIjd0cm56_hnIzcE_EdV_RxLx7w.jpg"
+      },
+      {
+       "id": "1wbKW0Gj9nNr4WU35To720JE9UealxvpkdgHVW7y2dTo",
+       "type": "doc",
+       "title": "[2.3] Master Copy of Reading Signposts",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1wbKW0Gj9nNr4WU35To720JE9UealxvpkdgHVW7y2dTo/view",
+       "preview": "https://docs.google.com/document/d/1wbKW0Gj9nNr4WU35To720JE9UealxvpkdgHVW7y2dTo/preview",
+       "download": "https://docs.google.com/document/d/1wbKW0Gj9nNr4WU35To720JE9UealxvpkdgHVW7y2dTo/export?format=pdf",
+       "thumb": "thumbs/1wbKW0Gj9nNr4WU35To720JE9UealxvpkdgHVW7y2dTo.jpg"
+      },
+      {
+       "id": "19MnAyOwPza2I0Qp73cP4r7kBCJrU4-FAVc-8du6_86s",
+       "type": "doc",
+       "title": "[2.4] Master Copy of Story Mountains",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/19MnAyOwPza2I0Qp73cP4r7kBCJrU4-FAVc-8du6_86s/view",
+       "preview": "https://docs.google.com/document/d/19MnAyOwPza2I0Qp73cP4r7kBCJrU4-FAVc-8du6_86s/preview",
+       "download": "https://docs.google.com/document/d/19MnAyOwPza2I0Qp73cP4r7kBCJrU4-FAVc-8du6_86s/export?format=pdf",
+       "thumb": "thumbs/19MnAyOwPza2I0Qp73cP4r7kBCJrU4-FAVc-8du6_86s.jpg"
+      },
+      {
+       "id": "1haS66D2G6L7eLd59N44K7FQMpBMgieoV7gNC4JifMKw",
+       "type": "doc",
+       "title": "[2.5] Master Copy of Figurative Language",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1haS66D2G6L7eLd59N44K7FQMpBMgieoV7gNC4JifMKw/view",
+       "preview": "https://docs.google.com/document/d/1haS66D2G6L7eLd59N44K7FQMpBMgieoV7gNC4JifMKw/preview",
+       "download": "https://docs.google.com/document/d/1haS66D2G6L7eLd59N44K7FQMpBMgieoV7gNC4JifMKw/export?format=pdf",
+       "thumb": "thumbs/1haS66D2G6L7eLd59N44K7FQMpBMgieoV7gNC4JifMKw.jpg"
+      },
+      {
+       "id": "1Crbl5mYx3_fDVCQtqlyGS5MBQEcsbw9tNJIHmI_INbU",
+       "type": "doc",
+       "title": "[2.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1Crbl5mYx3_fDVCQtqlyGS5MBQEcsbw9tNJIHmI_INbU/view",
+       "preview": "https://docs.google.com/document/d/1Crbl5mYx3_fDVCQtqlyGS5MBQEcsbw9tNJIHmI_INbU/preview",
+       "download": "https://docs.google.com/document/d/1Crbl5mYx3_fDVCQtqlyGS5MBQEcsbw9tNJIHmI_INbU/export?format=pdf",
+       "thumb": "thumbs/1Crbl5mYx3_fDVCQtqlyGS5MBQEcsbw9tNJIHmI_INbU.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1qornvp1d-nmrga-WzYsDfhPPoTGl08zf",
+     "type": "folder",
+     "title": "[3] Informative Essays",
+     "modified": "Sep 12",
+     "children": [
+      {
+       "id": "1Rdp9AEvWBZYjZHCDyGOt1euP2Uu4o9i5dUSKsywDCDw",
+       "type": "doc",
+       "title": "[3.1] Master Copy of Research the World",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1Rdp9AEvWBZYjZHCDyGOt1euP2Uu4o9i5dUSKsywDCDw/view",
+       "preview": "https://docs.google.com/document/d/1Rdp9AEvWBZYjZHCDyGOt1euP2Uu4o9i5dUSKsywDCDw/preview",
+       "download": "https://docs.google.com/document/d/1Rdp9AEvWBZYjZHCDyGOt1euP2Uu4o9i5dUSKsywDCDw/export?format=pdf",
+       "thumb": "thumbs/1Rdp9AEvWBZYjZHCDyGOt1euP2Uu4o9i5dUSKsywDCDw.jpg"
+      },
+      {
+       "id": "1JEgdxVe2wdLi9zkHjqjXiGzCT8371jYSZaV8bU1LQd4",
+       "type": "doc",
+       "title": "[3.2] Master Copy of From Research to Writing",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1JEgdxVe2wdLi9zkHjqjXiGzCT8371jYSZaV8bU1LQd4/view",
+       "preview": "https://docs.google.com/document/d/1JEgdxVe2wdLi9zkHjqjXiGzCT8371jYSZaV8bU1LQd4/preview",
+       "download": "https://docs.google.com/document/d/1JEgdxVe2wdLi9zkHjqjXiGzCT8371jYSZaV8bU1LQd4/export?format=pdf",
+       "thumb": "thumbs/1JEgdxVe2wdLi9zkHjqjXiGzCT8371jYSZaV8bU1LQd4.jpg"
+      },
+      {
+       "id": "1a8ODnxwv18ty5Xk5CsuknZQkZzlTgyCITk6hvnHKVjw",
+       "type": "doc",
+       "title": "[3.3] Master Copy of Practicing Analysis",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1a8ODnxwv18ty5Xk5CsuknZQkZzlTgyCITk6hvnHKVjw/view",
+       "preview": "https://docs.google.com/document/d/1a8ODnxwv18ty5Xk5CsuknZQkZzlTgyCITk6hvnHKVjw/preview",
+       "download": "https://docs.google.com/document/d/1a8ODnxwv18ty5Xk5CsuknZQkZzlTgyCITk6hvnHKVjw/export?format=pdf",
+       "thumb": "thumbs/1a8ODnxwv18ty5Xk5CsuknZQkZzlTgyCITk6hvnHKVjw.jpg"
+      },
+      {
+       "id": "1QpHa1kgFYBXjGp4MxeGunAlSqFwHqW2y5bYKo_OyiNM",
+       "type": "doc",
+       "title": "[3.4] Master Copy of Introduction Paragraphs",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1QpHa1kgFYBXjGp4MxeGunAlSqFwHqW2y5bYKo_OyiNM/view",
+       "preview": "https://docs.google.com/document/d/1QpHa1kgFYBXjGp4MxeGunAlSqFwHqW2y5bYKo_OyiNM/preview",
+       "download": "https://docs.google.com/document/d/1QpHa1kgFYBXjGp4MxeGunAlSqFwHqW2y5bYKo_OyiNM/export?format=pdf",
+       "thumb": "thumbs/1QpHa1kgFYBXjGp4MxeGunAlSqFwHqW2y5bYKo_OyiNM.jpg"
+      },
+      {
+       "id": "1yPQIAwKPp65Y7OYVMy8YbvFXx4PZR7fqWEnu2v8o1E8",
+       "type": "doc",
+       "title": "[3.5] Master Copy of Conclusion Paragraphs",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1yPQIAwKPp65Y7OYVMy8YbvFXx4PZR7fqWEnu2v8o1E8/view",
+       "preview": "https://docs.google.com/document/d/1yPQIAwKPp65Y7OYVMy8YbvFXx4PZR7fqWEnu2v8o1E8/preview",
+       "download": "https://docs.google.com/document/d/1yPQIAwKPp65Y7OYVMy8YbvFXx4PZR7fqWEnu2v8o1E8/export?format=pdf",
+       "thumb": "thumbs/1yPQIAwKPp65Y7OYVMy8YbvFXx4PZR7fqWEnu2v8o1E8.jpg"
+      },
+      {
+       "id": "1MO4ws-lgCRZW052x9RFVDpYXjX5xFOV4yWZ34ir2gb0",
+       "type": "doc",
+       "title": "[3.6] Master Copy of Unit Assessment",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1MO4ws-lgCRZW052x9RFVDpYXjX5xFOV4yWZ34ir2gb0/view",
+       "preview": "https://docs.google.com/document/d/1MO4ws-lgCRZW052x9RFVDpYXjX5xFOV4yWZ34ir2gb0/preview",
+       "download": "https://docs.google.com/document/d/1MO4ws-lgCRZW052x9RFVDpYXjX5xFOV4yWZ34ir2gb0/export?format=pdf",
+       "thumb": "thumbs/1MO4ws-lgCRZW052x9RFVDpYXjX5xFOV4yWZ34ir2gb0.jpg"
+      }
+     ]
+    },
+    {
+     "id": "18xrYAWCusJsBlayeMophLlObcx4ayYQh",
+     "type": "folder",
+     "title": "[4] Opinion Editorials",
+     "modified": "Sep 12",
+     "children": [
+      {
+       "id": "1c8yjVU_qUvIBa7ZRtM6yHHH6tQbcBXvlNszdEIK5U5E",
+       "type": "doc",
+       "title": "[4.1] Master Copy of Facts and Opinions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1c8yjVU_qUvIBa7ZRtM6yHHH6tQbcBXvlNszdEIK5U5E/view",
+       "preview": "https://docs.google.com/document/d/1c8yjVU_qUvIBa7ZRtM6yHHH6tQbcBXvlNszdEIK5U5E/preview",
+       "download": "https://docs.google.com/document/d/1c8yjVU_qUvIBa7ZRtM6yHHH6tQbcBXvlNszdEIK5U5E/export?format=pdf",
+       "thumb": "thumbs/1c8yjVU_qUvIBa7ZRtM6yHHH6tQbcBXvlNszdEIK5U5E.jpg"
+      },
+      {
+       "id": "1kdcd6AjvHDqOFdQ0IqLBPp0Za85gLGDm4K59TsC-OPQ",
+       "type": "doc",
+       "title": "[4.2] Master Copy of Compare and Contrast",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1kdcd6AjvHDqOFdQ0IqLBPp0Za85gLGDm4K59TsC-OPQ/view",
+       "preview": "https://docs.google.com/document/d/1kdcd6AjvHDqOFdQ0IqLBPp0Za85gLGDm4K59TsC-OPQ/preview",
+       "download": "https://docs.google.com/document/d/1kdcd6AjvHDqOFdQ0IqLBPp0Za85gLGDm4K59TsC-OPQ/export?format=pdf",
+       "thumb": "thumbs/1kdcd6AjvHDqOFdQ0IqLBPp0Za85gLGDm4K59TsC-OPQ.jpg"
+      },
+      {
+       "id": "1IzNJFMg878s7FjtEo8qaOBQHtVeVjrF4u7MYEV6KT9A",
+       "type": "doc",
+       "title": "[4.3] Master Copy of Counterclaims",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1IzNJFMg878s7FjtEo8qaOBQHtVeVjrF4u7MYEV6KT9A/view",
+       "preview": "https://docs.google.com/document/d/1IzNJFMg878s7FjtEo8qaOBQHtVeVjrF4u7MYEV6KT9A/preview",
+       "download": "https://docs.google.com/document/d/1IzNJFMg878s7FjtEo8qaOBQHtVeVjrF4u7MYEV6KT9A/export?format=pdf",
+       "thumb": "thumbs/1IzNJFMg878s7FjtEo8qaOBQHtVeVjrF4u7MYEV6KT9A.jpg"
+      },
+      {
+       "id": "1mDGe6RvZ2ht0887tZmwYZg8lIfVRLpk-qQs3IBU-87U",
+       "type": "doc",
+       "title": "[4.4] Master Copy of Persuasive Voice",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1mDGe6RvZ2ht0887tZmwYZg8lIfVRLpk-qQs3IBU-87U/view",
+       "preview": "https://docs.google.com/document/d/1mDGe6RvZ2ht0887tZmwYZg8lIfVRLpk-qQs3IBU-87U/preview",
+       "download": "https://docs.google.com/document/d/1mDGe6RvZ2ht0887tZmwYZg8lIfVRLpk-qQs3IBU-87U/export?format=pdf",
+       "thumb": "thumbs/1mDGe6RvZ2ht0887tZmwYZg8lIfVRLpk-qQs3IBU-87U.jpg"
+      },
+      {
+       "id": "1i-KOku-ADvf4_oxRlu-b56aRD201wrqzh9CYckZuyMM",
+       "type": "doc",
+       "title": "[4.5] Master Copy of Text Features",
+       "modified": "Dec 20",
+       "open": "https://docs.google.com/document/d/1i-KOku-ADvf4_oxRlu-b56aRD201wrqzh9CYckZuyMM/view",
+       "preview": "https://docs.google.com/document/d/1i-KOku-ADvf4_oxRlu-b56aRD201wrqzh9CYckZuyMM/preview",
+       "download": "https://docs.google.com/document/d/1i-KOku-ADvf4_oxRlu-b56aRD201wrqzh9CYckZuyMM/export?format=pdf",
+       "thumb": "thumbs/1i-KOku-ADvf4_oxRlu-b56aRD201wrqzh9CYckZuyMM.jpg"
+      },
+      {
+       "id": "1TS8gIkJGCLdeZ0IoKu-uIx85DVM9tDdHYGimiyGOloc",
+       "type": "doc",
+       "title": "[4.6] Master Copy of Unit Assessment",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1TS8gIkJGCLdeZ0IoKu-uIx85DVM9tDdHYGimiyGOloc/view",
+       "preview": "https://docs.google.com/document/d/1TS8gIkJGCLdeZ0IoKu-uIx85DVM9tDdHYGimiyGOloc/preview",
+       "download": "https://docs.google.com/document/d/1TS8gIkJGCLdeZ0IoKu-uIx85DVM9tDdHYGimiyGOloc/export?format=pdf",
+       "thumb": "thumbs/1TS8gIkJGCLdeZ0IoKu-uIx85DVM9tDdHYGimiyGOloc.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1NlByD4AmREm6tB17Kbs67t-hyHdgF9ss",
+     "type": "folder",
+     "title": "[5] Human Rights",
+     "modified": "Sep 12",
+     "children": [
+      {
+       "id": "1XaQIWs3LhhkbGxrZyoUewnACJMMbuM-U4GMRelIWAg4",
+       "type": "doc",
+       "title": "[5.1] Master Copy of Exploring Human Rights",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1XaQIWs3LhhkbGxrZyoUewnACJMMbuM-U4GMRelIWAg4/view",
+       "preview": "https://docs.google.com/document/d/1XaQIWs3LhhkbGxrZyoUewnACJMMbuM-U4GMRelIWAg4/preview",
+       "download": "https://docs.google.com/document/d/1XaQIWs3LhhkbGxrZyoUewnACJMMbuM-U4GMRelIWAg4/export?format=pdf",
+       "thumb": "thumbs/1XaQIWs3LhhkbGxrZyoUewnACJMMbuM-U4GMRelIWAg4.jpg"
+      },
+      {
+       "id": "1KL5onxanh-5TPxtaZZ2-VGC8wzwNduuHCqgrIdIfplU",
+       "type": "doc",
+       "title": "[5.2] Master Copy of Rights for Everyone",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1KL5onxanh-5TPxtaZZ2-VGC8wzwNduuHCqgrIdIfplU/view",
+       "preview": "https://docs.google.com/document/d/1KL5onxanh-5TPxtaZZ2-VGC8wzwNduuHCqgrIdIfplU/preview",
+       "download": "https://docs.google.com/document/d/1KL5onxanh-5TPxtaZZ2-VGC8wzwNduuHCqgrIdIfplU/export?format=pdf",
+       "thumb": "thumbs/1KL5onxanh-5TPxtaZZ2-VGC8wzwNduuHCqgrIdIfplU.jpg"
+      },
+      {
+       "id": "1e1V93ZB8jAyM2Zhwu_vRrh8Z_TGeG2l8v98YtPEOS2E",
+       "type": "doc",
+       "title": "[5.3] Master Copy of Human Rights Violations",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1e1V93ZB8jAyM2Zhwu_vRrh8Z_TGeG2l8v98YtPEOS2E/view",
+       "preview": "https://docs.google.com/document/d/1e1V93ZB8jAyM2Zhwu_vRrh8Z_TGeG2l8v98YtPEOS2E/preview",
+       "download": "https://docs.google.com/document/d/1e1V93ZB8jAyM2Zhwu_vRrh8Z_TGeG2l8v98YtPEOS2E/export?format=pdf",
+       "thumb": "thumbs/1e1V93ZB8jAyM2Zhwu_vRrh8Z_TGeG2l8v98YtPEOS2E.jpg"
+      },
+      {
+       "id": "1n2w1J0tbRrgGqq0LtfZ6emRUbOY_ZB-iexWcNhj1vCk",
+       "type": "doc",
+       "title": "[5.4] Master Copy of Protecting Human Rights",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1n2w1J0tbRrgGqq0LtfZ6emRUbOY_ZB-iexWcNhj1vCk/view",
+       "preview": "https://docs.google.com/document/d/1n2w1J0tbRrgGqq0LtfZ6emRUbOY_ZB-iexWcNhj1vCk/preview",
+       "download": "https://docs.google.com/document/d/1n2w1J0tbRrgGqq0LtfZ6emRUbOY_ZB-iexWcNhj1vCk/export?format=pdf",
+       "thumb": "thumbs/1n2w1J0tbRrgGqq0LtfZ6emRUbOY_ZB-iexWcNhj1vCk.jpg"
+      },
+      {
+       "id": "1P6fqkb1sppSuYI6eIYxBXvJTVv4MIoLB2QzOgY3AEOk",
+       "type": "doc",
+       "title": "[5.5] Master Copy of Using Our Voices",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1P6fqkb1sppSuYI6eIYxBXvJTVv4MIoLB2QzOgY3AEOk/view",
+       "preview": "https://docs.google.com/document/d/1P6fqkb1sppSuYI6eIYxBXvJTVv4MIoLB2QzOgY3AEOk/preview",
+       "download": "https://docs.google.com/document/d/1P6fqkb1sppSuYI6eIYxBXvJTVv4MIoLB2QzOgY3AEOk/export?format=pdf",
+       "thumb": "thumbs/1P6fqkb1sppSuYI6eIYxBXvJTVv4MIoLB2QzOgY3AEOk.jpg"
+      },
+      {
+       "id": "1v2SSfLO3J1ooccUJ8kxXTE6tOFad3AVmV2XFi3fvoaY",
+       "type": "doc",
+       "title": "[5.6] Master Copy of Unit Assessment",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1v2SSfLO3J1ooccUJ8kxXTE6tOFad3AVmV2XFi3fvoaY/view",
+       "preview": "https://docs.google.com/document/d/1v2SSfLO3J1ooccUJ8kxXTE6tOFad3AVmV2XFi3fvoaY/preview",
+       "download": "https://docs.google.com/document/d/1v2SSfLO3J1ooccUJ8kxXTE6tOFad3AVmV2XFi3fvoaY/export?format=pdf",
+       "thumb": "thumbs/1v2SSfLO3J1ooccUJ8kxXTE6tOFad3AVmV2XFi3fvoaY.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1uGR8Nuy82R8T1W7Airh8GiBzPEaV2XRO",
+     "type": "folder",
+     "title": "[6] Revolutions of History",
+     "modified": "Sep 12",
+     "children": [
+      {
+       "id": "1OD7oNwX4UCq7ubfTE03bq2YBTrCdCfEm_yomuy3PH-8",
+       "type": "doc",
+       "title": "[6.1] Master Copy of Understanding Revolutions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1OD7oNwX4UCq7ubfTE03bq2YBTrCdCfEm_yomuy3PH-8/view",
+       "preview": "https://docs.google.com/document/d/1OD7oNwX4UCq7ubfTE03bq2YBTrCdCfEm_yomuy3PH-8/preview",
+       "download": "https://docs.google.com/document/d/1OD7oNwX4UCq7ubfTE03bq2YBTrCdCfEm_yomuy3PH-8/export?format=pdf",
+       "thumb": "thumbs/1OD7oNwX4UCq7ubfTE03bq2YBTrCdCfEm_yomuy3PH-8.jpg"
+      },
+      {
+       "id": "12lE588-UaLv5VyHur8DG1__J9hwecum9cdY5YkMt7yg",
+       "type": "doc",
+       "title": "[6.2] Master Copy of Prehistoric Eras",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/12lE588-UaLv5VyHur8DG1__J9hwecum9cdY5YkMt7yg/view",
+       "preview": "https://docs.google.com/document/d/12lE588-UaLv5VyHur8DG1__J9hwecum9cdY5YkMt7yg/preview",
+       "download": "https://docs.google.com/document/d/12lE588-UaLv5VyHur8DG1__J9hwecum9cdY5YkMt7yg/export?format=pdf",
+       "thumb": "thumbs/12lE588-UaLv5VyHur8DG1__J9hwecum9cdY5YkMt7yg.jpg"
+      },
+      {
+       "id": "1fhXh-qA5LSrMJ8zO_xfs_gLqfdWElp78DUL5CcQ7S6s",
+       "type": "doc",
+       "title": "[6.3] Master Copy of The Agricultural Revolution",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1fhXh-qA5LSrMJ8zO_xfs_gLqfdWElp78DUL5CcQ7S6s/view",
+       "preview": "https://docs.google.com/document/d/1fhXh-qA5LSrMJ8zO_xfs_gLqfdWElp78DUL5CcQ7S6s/preview",
+       "download": "https://docs.google.com/document/d/1fhXh-qA5LSrMJ8zO_xfs_gLqfdWElp78DUL5CcQ7S6s/export?format=pdf",
+       "thumb": "thumbs/1fhXh-qA5LSrMJ8zO_xfs_gLqfdWElp78DUL5CcQ7S6s.jpg"
+      },
+      {
+       "id": "1Bs5fzcEP3uyJfS3p3Wur7QJx7QH70OBBntK5YIldym8",
+       "type": "doc",
+       "title": "[6.4] Master Copy of The Industrial Revolution",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1Bs5fzcEP3uyJfS3p3Wur7QJx7QH70OBBntK5YIldym8/view",
+       "preview": "https://docs.google.com/document/d/1Bs5fzcEP3uyJfS3p3Wur7QJx7QH70OBBntK5YIldym8/preview",
+       "download": "https://docs.google.com/document/d/1Bs5fzcEP3uyJfS3p3Wur7QJx7QH70OBBntK5YIldym8/export?format=pdf",
+       "thumb": "thumbs/1Bs5fzcEP3uyJfS3p3Wur7QJx7QH70OBBntK5YIldym8.jpg"
+      },
+      {
+       "id": "15zllckgeOZwk0DZOuz_WyFHUDNka0eHS1OOuLt7s6Gg",
+       "type": "doc",
+       "title": "[6.5] Master Copy of Modern Revolutions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/15zllckgeOZwk0DZOuz_WyFHUDNka0eHS1OOuLt7s6Gg/view",
+       "preview": "https://docs.google.com/document/d/15zllckgeOZwk0DZOuz_WyFHUDNka0eHS1OOuLt7s6Gg/preview",
+       "download": "https://docs.google.com/document/d/15zllckgeOZwk0DZOuz_WyFHUDNka0eHS1OOuLt7s6Gg/export?format=pdf",
+       "thumb": "thumbs/15zllckgeOZwk0DZOuz_WyFHUDNka0eHS1OOuLt7s6Gg.jpg"
+      },
+      {
+       "id": "1tIYEZ1G_34shHKF9rA78hqS7S9qLoZWQNIkxRyL-YZc",
+       "type": "doc",
+       "title": "[6.6] Master Copy of Unit Assessment",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1tIYEZ1G_34shHKF9rA78hqS7S9qLoZWQNIkxRyL-YZc/view",
+       "preview": "https://docs.google.com/document/d/1tIYEZ1G_34shHKF9rA78hqS7S9qLoZWQNIkxRyL-YZc/preview",
+       "download": "https://docs.google.com/document/d/1tIYEZ1G_34shHKF9rA78hqS7S9qLoZWQNIkxRyL-YZc/export?format=pdf",
+       "thumb": "thumbs/1tIYEZ1G_34shHKF9rA78hqS7S9qLoZWQNIkxRyL-YZc.jpg"
+      }
+     ]
+    },
+    {
+     "id": "13a0lo9_RPFbTtMXUjnavNu47IVlVmsIw",
+     "type": "folder",
+     "title": "[7] Spectrum of Silence",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1nl477aiXerJ8e6ggmcA9j9ChPJzil8fUNzapf2-hQ5M",
+       "type": "doc",
+       "title": "[7.1] Master Copy of Our Voices",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1nl477aiXerJ8e6ggmcA9j9ChPJzil8fUNzapf2-hQ5M/view",
+       "preview": "https://docs.google.com/document/d/1nl477aiXerJ8e6ggmcA9j9ChPJzil8fUNzapf2-hQ5M/preview",
+       "download": "https://docs.google.com/document/d/1nl477aiXerJ8e6ggmcA9j9ChPJzil8fUNzapf2-hQ5M/export?format=pdf",
+       "thumb": "thumbs/1nl477aiXerJ8e6ggmcA9j9ChPJzil8fUNzapf2-hQ5M.jpg"
+      },
+      {
+       "id": "11xomiTzoYBarhrrTTfzYcacIsqcqQgxgnAskgN-YNKU",
+       "type": "doc",
+       "title": "[7.2] Master Copy of A Noisy World",
+       "modified": "12/28/25",
+       "open": "https://docs.google.com/document/d/11xomiTzoYBarhrrTTfzYcacIsqcqQgxgnAskgN-YNKU/view",
+       "preview": "https://docs.google.com/document/d/11xomiTzoYBarhrrTTfzYcacIsqcqQgxgnAskgN-YNKU/preview",
+       "download": "https://docs.google.com/document/d/11xomiTzoYBarhrrTTfzYcacIsqcqQgxgnAskgN-YNKU/export?format=pdf",
+       "thumb": "thumbs/11xomiTzoYBarhrrTTfzYcacIsqcqQgxgnAskgN-YNKU.jpg"
+      },
+      {
+       "id": "19ivGw6uZGrtg7JHoLPSKF_KfHnGpF8MGcvFd_uQQRWg",
+       "type": "doc",
+       "title": "[7.3] Master Copy of Silent People",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/19ivGw6uZGrtg7JHoLPSKF_KfHnGpF8MGcvFd_uQQRWg/view",
+       "preview": "https://docs.google.com/document/d/19ivGw6uZGrtg7JHoLPSKF_KfHnGpF8MGcvFd_uQQRWg/preview",
+       "download": "https://docs.google.com/document/d/19ivGw6uZGrtg7JHoLPSKF_KfHnGpF8MGcvFd_uQQRWg/export?format=pdf",
+       "thumb": "thumbs/19ivGw6uZGrtg7JHoLPSKF_KfHnGpF8MGcvFd_uQQRWg.jpg"
+      },
+      {
+       "id": "1kCS2hizhzoyuXxiimdjLeH7hO8k3qMCFUKPDVGR13JU",
+       "type": "doc",
+       "title": "[7.4] Master Copy of Power of Silence",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1kCS2hizhzoyuXxiimdjLeH7hO8k3qMCFUKPDVGR13JU/view",
+       "preview": "https://docs.google.com/document/d/1kCS2hizhzoyuXxiimdjLeH7hO8k3qMCFUKPDVGR13JU/preview",
+       "download": "https://docs.google.com/document/d/1kCS2hizhzoyuXxiimdjLeH7hO8k3qMCFUKPDVGR13JU/export?format=pdf",
+       "thumb": "thumbs/1kCS2hizhzoyuXxiimdjLeH7hO8k3qMCFUKPDVGR13JU.jpg"
+      },
+      {
+       "id": "1Vqogv3i98Neq46Gjez5gxIqXfGf4w7Vo7tZrKGIOil4",
+       "type": "doc",
+       "title": "[7.5] Master Copy of Make Some Noise",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1Vqogv3i98Neq46Gjez5gxIqXfGf4w7Vo7tZrKGIOil4/view",
+       "preview": "https://docs.google.com/document/d/1Vqogv3i98Neq46Gjez5gxIqXfGf4w7Vo7tZrKGIOil4/preview",
+       "download": "https://docs.google.com/document/d/1Vqogv3i98Neq46Gjez5gxIqXfGf4w7Vo7tZrKGIOil4/export?format=pdf",
+       "thumb": "thumbs/1Vqogv3i98Neq46Gjez5gxIqXfGf4w7Vo7tZrKGIOil4.jpg"
+      },
+      {
+       "id": "1gQK_6Vu0sX5nzUUN0q529PqlOLXZEV7k2V_mykQ6z5E",
+       "type": "doc",
+       "title": "[7.6] Master Copy of Unit Assessment",
+       "modified": "Feb 6",
+       "open": "https://docs.google.com/document/d/1gQK_6Vu0sX5nzUUN0q529PqlOLXZEV7k2V_mykQ6z5E/view",
+       "preview": "https://docs.google.com/document/d/1gQK_6Vu0sX5nzUUN0q529PqlOLXZEV7k2V_mykQ6z5E/preview",
+       "download": "https://docs.google.com/document/d/1gQK_6Vu0sX5nzUUN0q529PqlOLXZEV7k2V_mykQ6z5E/export?format=pdf",
+       "thumb": "thumbs/1gQK_6Vu0sX5nzUUN0q529PqlOLXZEV7k2V_mykQ6z5E.jpg"
+      }
+     ]
+    },
+    {
+     "id": "102x_SlIh74J1guAF3OW0BMJ39xZE9QBa",
+     "type": "folder",
+     "title": "[8] Everything Can Be Poetic",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1-TsmJT3_H6umzBekgNrgqcOTQIHCHYepvKapADJeTVk",
+       "type": "doc",
+       "title": "[8.1] Master Copy of Symbolism & Haikus",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1-TsmJT3_H6umzBekgNrgqcOTQIHCHYepvKapADJeTVk/view",
+       "preview": "https://docs.google.com/document/d/1-TsmJT3_H6umzBekgNrgqcOTQIHCHYepvKapADJeTVk/preview",
+       "download": "https://docs.google.com/document/d/1-TsmJT3_H6umzBekgNrgqcOTQIHCHYepvKapADJeTVk/export?format=pdf",
+       "thumb": "thumbs/1-TsmJT3_H6umzBekgNrgqcOTQIHCHYepvKapADJeTVk.jpg"
+      },
+      {
+       "id": "1M5ETgcK0p5Gd4Wxo_cxmzT2Gk4SxMv6Z3QlhD2uh5EA",
+       "type": "doc",
+       "title": "[8.2] Master Copy of Rhyming With Ghazals",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1M5ETgcK0p5Gd4Wxo_cxmzT2Gk4SxMv6Z3QlhD2uh5EA/view",
+       "preview": "https://docs.google.com/document/d/1M5ETgcK0p5Gd4Wxo_cxmzT2Gk4SxMv6Z3QlhD2uh5EA/preview",
+       "download": "https://docs.google.com/document/d/1M5ETgcK0p5Gd4Wxo_cxmzT2Gk4SxMv6Z3QlhD2uh5EA/export?format=pdf",
+       "thumb": "thumbs/1M5ETgcK0p5Gd4Wxo_cxmzT2Gk4SxMv6Z3QlhD2uh5EA.jpg"
+      },
+      {
+       "id": "1bnXJykGReY6rxE5oEWJ-aiNKo2cUQvXZ0fMZ0jBYLeE",
+       "type": "doc",
+       "title": "[8.3] Master Copy of Artistic Poems",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1bnXJykGReY6rxE5oEWJ-aiNKo2cUQvXZ0fMZ0jBYLeE/view",
+       "preview": "https://docs.google.com/document/d/1bnXJykGReY6rxE5oEWJ-aiNKo2cUQvXZ0fMZ0jBYLeE/preview",
+       "download": "https://docs.google.com/document/d/1bnXJykGReY6rxE5oEWJ-aiNKo2cUQvXZ0fMZ0jBYLeE/export?format=pdf",
+       "thumb": "thumbs/1bnXJykGReY6rxE5oEWJ-aiNKo2cUQvXZ0fMZ0jBYLeE.jpg"
+      },
+      {
+       "id": "1vW6F7UlY1Ujk-3YaJZwG5H_jHjSWvhBLVBoZw6PJzEw",
+       "type": "doc",
+       "title": "[8.4] Master Copy of Storytelling With Villanelles",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1vW6F7UlY1Ujk-3YaJZwG5H_jHjSWvhBLVBoZw6PJzEw/view",
+       "preview": "https://docs.google.com/document/d/1vW6F7UlY1Ujk-3YaJZwG5H_jHjSWvhBLVBoZw6PJzEw/preview",
+       "download": "https://docs.google.com/document/d/1vW6F7UlY1Ujk-3YaJZwG5H_jHjSWvhBLVBoZw6PJzEw/export?format=pdf",
+       "thumb": "thumbs/1vW6F7UlY1Ujk-3YaJZwG5H_jHjSWvhBLVBoZw6PJzEw.jpg"
+      },
+      {
+       "id": "1TPFfRfquLBhaYHd3wYbiDXGONjjAxkFAww9yNzj_Pa0",
+       "type": "doc",
+       "title": "[8.5] Master Copy of Poetry Is Freedom",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1TPFfRfquLBhaYHd3wYbiDXGONjjAxkFAww9yNzj_Pa0/view",
+       "preview": "https://docs.google.com/document/d/1TPFfRfquLBhaYHd3wYbiDXGONjjAxkFAww9yNzj_Pa0/preview",
+       "download": "https://docs.google.com/document/d/1TPFfRfquLBhaYHd3wYbiDXGONjjAxkFAww9yNzj_Pa0/export?format=pdf",
+       "thumb": "thumbs/1TPFfRfquLBhaYHd3wYbiDXGONjjAxkFAww9yNzj_Pa0.jpg"
+      },
+      {
+       "id": "1q7OlPy1Dnh3xBEZhskcxYF8HQFcFoO9eoUrrJPurm2E",
+       "type": "doc",
+       "title": "[8.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1q7OlPy1Dnh3xBEZhskcxYF8HQFcFoO9eoUrrJPurm2E/view",
+       "preview": "https://docs.google.com/document/d/1q7OlPy1Dnh3xBEZhskcxYF8HQFcFoO9eoUrrJPurm2E/preview",
+       "download": "https://docs.google.com/document/d/1q7OlPy1Dnh3xBEZhskcxYF8HQFcFoO9eoUrrJPurm2E/export?format=pdf",
+       "thumb": "thumbs/1q7OlPy1Dnh3xBEZhskcxYF8HQFcFoO9eoUrrJPurm2E.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1uN49NKdCnIu_gQYozvcwvp37h8mMQ0OO",
+     "type": "folder",
+     "title": "Additional Resources",
+     "modified": "May 31",
+     "children": [
+      {
+       "id": "1rKmybSIf5vvaWaCOVaFlzLKM2sRuIb4P",
+       "type": "pdf",
+       "title": "Global Studies Lessons",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1rKmybSIf5vvaWaCOVaFlzLKM2sRuIb4P/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1rKmybSIf5vvaWaCOVaFlzLKM2sRuIb4P/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1rKmybSIf5vvaWaCOVaFlzLKM2sRuIb4P",
+       "thumb": "thumbs/1rKmybSIf5vvaWaCOVaFlzLKM2sRuIb4P.jpg"
+      },
+      {
+       "id": "1NwFT9R8iurWLQNPXQ_AgiHilOEL6_brU",
+       "type": "pdf",
+       "title": "Grammar Corrections Drills",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1NwFT9R8iurWLQNPXQ_AgiHilOEL6_brU/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1NwFT9R8iurWLQNPXQ_AgiHilOEL6_brU/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1NwFT9R8iurWLQNPXQ_AgiHilOEL6_brU",
+       "thumb": "thumbs/1NwFT9R8iurWLQNPXQ_AgiHilOEL6_brU.jpg"
+      },
+      {
+       "id": "188koN8lrjIe15c4g_RzprfhBolBKKPLf",
+       "type": "pdf",
+       "title": "Grammar Skills Practice 1",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/188koN8lrjIe15c4g_RzprfhBolBKKPLf/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/188koN8lrjIe15c4g_RzprfhBolBKKPLf/preview",
+       "download": "https://drive.google.com/uc?export=download&id=188koN8lrjIe15c4g_RzprfhBolBKKPLf",
+       "thumb": "thumbs/188koN8lrjIe15c4g_RzprfhBolBKKPLf.jpg"
+      },
+      {
+       "id": "1bo2cNVImBAigHaMtMDRi5lEO-SjMUmCh",
+       "type": "pdf",
+       "title": "Grammar Skills Practice 2",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1bo2cNVImBAigHaMtMDRi5lEO-SjMUmCh/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1bo2cNVImBAigHaMtMDRi5lEO-SjMUmCh/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1bo2cNVImBAigHaMtMDRi5lEO-SjMUmCh",
+       "thumb": "thumbs/1bo2cNVImBAigHaMtMDRi5lEO-SjMUmCh.jpg"
+      },
+      {
+       "id": "1bMMsEoJbQxxCsntnUw31tuQiYRwp9oSy",
+       "type": "pdf",
+       "title": "Grammar Skills Practice 3",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1bMMsEoJbQxxCsntnUw31tuQiYRwp9oSy/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1bMMsEoJbQxxCsntnUw31tuQiYRwp9oSy/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1bMMsEoJbQxxCsntnUw31tuQiYRwp9oSy",
+       "thumb": "thumbs/1bMMsEoJbQxxCsntnUw31tuQiYRwp9oSy.jpg"
+      },
+      {
+       "id": "1TQOuuaD0etORQwYkPlVtbIfpcUnBfgrV",
+       "type": "pdf",
+       "title": "Narrative Performance Tasks",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1TQOuuaD0etORQwYkPlVtbIfpcUnBfgrV/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1TQOuuaD0etORQwYkPlVtbIfpcUnBfgrV/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1TQOuuaD0etORQwYkPlVtbIfpcUnBfgrV",
+       "thumb": "thumbs/1TQOuuaD0etORQwYkPlVtbIfpcUnBfgrV.jpg"
+      },
+      {
+       "id": "1iTlPQmwjdMLKPspZ_8aSYtsniysJN333",
+       "type": "pdf",
+       "title": "Reading Comprehension Practice",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1iTlPQmwjdMLKPspZ_8aSYtsniysJN333/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1iTlPQmwjdMLKPspZ_8aSYtsniysJN333/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1iTlPQmwjdMLKPspZ_8aSYtsniysJN333",
+       "thumb": "thumbs/1iTlPQmwjdMLKPspZ_8aSYtsniysJN333.jpg"
+      },
+      {
+       "id": "110urwqzYDlmIVRPwdKp4s6wBxOOUacyd",
+       "type": "pdf",
+       "title": "Vocabulary Practice",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/110urwqzYDlmIVRPwdKp4s6wBxOOUacyd/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/110urwqzYDlmIVRPwdKp4s6wBxOOUacyd/preview",
+       "download": "https://drive.google.com/uc?export=download&id=110urwqzYDlmIVRPwdKp4s6wBxOOUacyd",
+       "thumb": "thumbs/110urwqzYDlmIVRPwdKp4s6wBxOOUacyd.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stem",
+   "title": "STEM",
+   "folder": "1e_lZFZYpJA1RFK4P51Z5Uyq3O6vRwrXf",
+   "items": [
+    {
+     "id": "1oNyYzWS-hd4FUhAPwYJpzE2OA6SDvuM2",
+     "type": "folder",
+     "title": "[0] Introduction",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1x8a7iQXrDlWCUrs2e0aSi3jEu2PNj90l5HWHAIeEUzM",
+       "type": "doc",
+       "title": "[0.1] Master Copy of Introduction",
+       "modified": "Oct 4",
+       "open": "https://docs.google.com/document/d/1x8a7iQXrDlWCUrs2e0aSi3jEu2PNj90l5HWHAIeEUzM/view",
+       "preview": "https://docs.google.com/document/d/1x8a7iQXrDlWCUrs2e0aSi3jEu2PNj90l5HWHAIeEUzM/preview",
+       "download": "https://docs.google.com/document/d/1x8a7iQXrDlWCUrs2e0aSi3jEu2PNj90l5HWHAIeEUzM/export?format=pdf",
+       "thumb": "thumbs/1x8a7iQXrDlWCUrs2e0aSi3jEu2PNj90l5HWHAIeEUzM.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1adRRETKIcElkDgVAty6RV8eUGL35OUvX",
+     "type": "folder",
+     "title": "[1] Exploring Fractions",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1VAl8jW_CacRo8uHwlDNpwOMBp2Bw5FObkiXOulPf7Ww",
+       "type": "doc",
+       "title": "[1.1] Master Copy of Introduction to Fractions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1VAl8jW_CacRo8uHwlDNpwOMBp2Bw5FObkiXOulPf7Ww/view",
+       "preview": "https://docs.google.com/document/d/1VAl8jW_CacRo8uHwlDNpwOMBp2Bw5FObkiXOulPf7Ww/preview",
+       "download": "https://docs.google.com/document/d/1VAl8jW_CacRo8uHwlDNpwOMBp2Bw5FObkiXOulPf7Ww/export?format=pdf",
+       "thumb": "thumbs/1VAl8jW_CacRo8uHwlDNpwOMBp2Bw5FObkiXOulPf7Ww.jpg"
+      },
+      {
+       "id": "1zBpsRqloDDEy2IKJfFZgPLh0XDNlyB50aZR6PJ2z6mk",
+       "type": "doc",
+       "title": "[1.2] Master Copy of Equivalent Fractions",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1zBpsRqloDDEy2IKJfFZgPLh0XDNlyB50aZR6PJ2z6mk/view",
+       "preview": "https://docs.google.com/document/d/1zBpsRqloDDEy2IKJfFZgPLh0XDNlyB50aZR6PJ2z6mk/preview",
+       "download": "https://docs.google.com/document/d/1zBpsRqloDDEy2IKJfFZgPLh0XDNlyB50aZR6PJ2z6mk/export?format=pdf",
+       "thumb": "thumbs/1zBpsRqloDDEy2IKJfFZgPLh0XDNlyB50aZR6PJ2z6mk.jpg"
+      },
+      {
+       "id": "16FDAvHpjQT-8Emro-BVgt6VwVaC5IeNjc-2vqGQ8GSw",
+       "type": "doc",
+       "title": "[1.3] Master Copy of Adding & Subtracting Fractions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/16FDAvHpjQT-8Emro-BVgt6VwVaC5IeNjc-2vqGQ8GSw/view",
+       "preview": "https://docs.google.com/document/d/16FDAvHpjQT-8Emro-BVgt6VwVaC5IeNjc-2vqGQ8GSw/preview",
+       "download": "https://docs.google.com/document/d/16FDAvHpjQT-8Emro-BVgt6VwVaC5IeNjc-2vqGQ8GSw/export?format=pdf",
+       "thumb": "thumbs/16FDAvHpjQT-8Emro-BVgt6VwVaC5IeNjc-2vqGQ8GSw.jpg"
+      },
+      {
+       "id": "1s85kQL08Fqf4TXOdTD8l7B7B2nnV1TclV0QBUEB2bUs",
+       "type": "doc",
+       "title": "[1.4] Master Copy of Multiplying Fractions",
+       "modified": "Sep 11",
+       "open": "https://docs.google.com/document/d/1s85kQL08Fqf4TXOdTD8l7B7B2nnV1TclV0QBUEB2bUs/view",
+       "preview": "https://docs.google.com/document/d/1s85kQL08Fqf4TXOdTD8l7B7B2nnV1TclV0QBUEB2bUs/preview",
+       "download": "https://docs.google.com/document/d/1s85kQL08Fqf4TXOdTD8l7B7B2nnV1TclV0QBUEB2bUs/export?format=pdf",
+       "thumb": "thumbs/1s85kQL08Fqf4TXOdTD8l7B7B2nnV1TclV0QBUEB2bUs.jpg"
+      },
+      {
+       "id": "1EAEWuiIvZNrpay7j-oNyuKi5HF-I0lGkysh4NmAoiUE",
+       "type": "doc",
+       "title": "[1.5] Master Copy of Dividing Fractions",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1EAEWuiIvZNrpay7j-oNyuKi5HF-I0lGkysh4NmAoiUE/view",
+       "preview": "https://docs.google.com/document/d/1EAEWuiIvZNrpay7j-oNyuKi5HF-I0lGkysh4NmAoiUE/preview",
+       "download": "https://docs.google.com/document/d/1EAEWuiIvZNrpay7j-oNyuKi5HF-I0lGkysh4NmAoiUE/export?format=pdf",
+       "thumb": "thumbs/1EAEWuiIvZNrpay7j-oNyuKi5HF-I0lGkysh4NmAoiUE.jpg"
+      },
+      {
+       "id": "1jLtGe_51GV2wmaMwrWrcDlxK9clCwbvY_tM0BinTuh0",
+       "type": "doc",
+       "title": "[1.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1jLtGe_51GV2wmaMwrWrcDlxK9clCwbvY_tM0BinTuh0/view",
+       "preview": "https://docs.google.com/document/d/1jLtGe_51GV2wmaMwrWrcDlxK9clCwbvY_tM0BinTuh0/preview",
+       "download": "https://docs.google.com/document/d/1jLtGe_51GV2wmaMwrWrcDlxK9clCwbvY_tM0BinTuh0/export?format=pdf",
+       "thumb": "thumbs/1jLtGe_51GV2wmaMwrWrcDlxK9clCwbvY_tM0BinTuh0.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1918WmhIxPJQw5_FTeh7l7b5cCjW0Gp1-",
+     "type": "folder",
+     "title": "[2] Decimal Representations",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1OMZkprDlAyEPUObg6GXW15LA0UAMRPWr0u1bEzUrjsg",
+       "type": "doc",
+       "title": "[2.1] Master Copy of Exploring Decimals",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1OMZkprDlAyEPUObg6GXW15LA0UAMRPWr0u1bEzUrjsg/view",
+       "preview": "https://docs.google.com/document/d/1OMZkprDlAyEPUObg6GXW15LA0UAMRPWr0u1bEzUrjsg/preview",
+       "download": "https://docs.google.com/document/d/1OMZkprDlAyEPUObg6GXW15LA0UAMRPWr0u1bEzUrjsg/export?format=pdf",
+       "thumb": "thumbs/1OMZkprDlAyEPUObg6GXW15LA0UAMRPWr0u1bEzUrjsg.jpg"
+      },
+      {
+       "id": "1AQeoB3RSRLrN4RasGYGKu0tW4k4_2faw64-ygvK80ag",
+       "type": "doc",
+       "title": "[2.2] Master Copy of Place Value",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/1AQeoB3RSRLrN4RasGYGKu0tW4k4_2faw64-ygvK80ag/view",
+       "preview": "https://docs.google.com/document/d/1AQeoB3RSRLrN4RasGYGKu0tW4k4_2faw64-ygvK80ag/preview",
+       "download": "https://docs.google.com/document/d/1AQeoB3RSRLrN4RasGYGKu0tW4k4_2faw64-ygvK80ag/export?format=pdf",
+       "thumb": "thumbs/1AQeoB3RSRLrN4RasGYGKu0tW4k4_2faw64-ygvK80ag.jpg"
+      },
+      {
+       "id": "1rnQzpIqQOvw8fEIQnpiGXsBtFYIOY4sPzFPdTJe0thA",
+       "type": "doc",
+       "title": "[2.3] Master Copy of Adding & Subtracting Decimals",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1rnQzpIqQOvw8fEIQnpiGXsBtFYIOY4sPzFPdTJe0thA/view",
+       "preview": "https://docs.google.com/document/d/1rnQzpIqQOvw8fEIQnpiGXsBtFYIOY4sPzFPdTJe0thA/preview",
+       "download": "https://docs.google.com/document/d/1rnQzpIqQOvw8fEIQnpiGXsBtFYIOY4sPzFPdTJe0thA/export?format=pdf",
+       "thumb": "thumbs/1rnQzpIqQOvw8fEIQnpiGXsBtFYIOY4sPzFPdTJe0thA.jpg"
+      },
+      {
+       "id": "1QRR7wBGL8wxbycGDfMMa3t5msEU6ElNNnIhXbwWE3zg",
+       "type": "doc",
+       "title": "[2.4] Master Copy of Multiplying Decimals",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1QRR7wBGL8wxbycGDfMMa3t5msEU6ElNNnIhXbwWE3zg/view",
+       "preview": "https://docs.google.com/document/d/1QRR7wBGL8wxbycGDfMMa3t5msEU6ElNNnIhXbwWE3zg/preview",
+       "download": "https://docs.google.com/document/d/1QRR7wBGL8wxbycGDfMMa3t5msEU6ElNNnIhXbwWE3zg/export?format=pdf",
+       "thumb": "thumbs/1QRR7wBGL8wxbycGDfMMa3t5msEU6ElNNnIhXbwWE3zg.jpg"
+      },
+      {
+       "id": "1PrTfjB-9SA9qiyIkt9OQFcjmysOgqF_8hQiYaX0FTS4",
+       "type": "doc",
+       "title": "[2.5] Master Copy of Dividing Decimals",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1PrTfjB-9SA9qiyIkt9OQFcjmysOgqF_8hQiYaX0FTS4/view",
+       "preview": "https://docs.google.com/document/d/1PrTfjB-9SA9qiyIkt9OQFcjmysOgqF_8hQiYaX0FTS4/preview",
+       "download": "https://docs.google.com/document/d/1PrTfjB-9SA9qiyIkt9OQFcjmysOgqF_8hQiYaX0FTS4/export?format=pdf",
+       "thumb": "thumbs/1PrTfjB-9SA9qiyIkt9OQFcjmysOgqF_8hQiYaX0FTS4.jpg"
+      },
+      {
+       "id": "1AifP_4wrVvPt7456D3B_07Q1H53OS49u9eOrB-69mw4",
+       "type": "doc",
+       "title": "[2.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1AifP_4wrVvPt7456D3B_07Q1H53OS49u9eOrB-69mw4/view",
+       "preview": "https://docs.google.com/document/d/1AifP_4wrVvPt7456D3B_07Q1H53OS49u9eOrB-69mw4/preview",
+       "download": "https://docs.google.com/document/d/1AifP_4wrVvPt7456D3B_07Q1H53OS49u9eOrB-69mw4/export?format=pdf",
+       "thumb": "thumbs/1AifP_4wrVvPt7456D3B_07Q1H53OS49u9eOrB-69mw4.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1U5_QPtnNRiZZf7xdfboZ7mziuJsCba2v",
+     "type": "folder",
+     "title": "[3] Shapes & Geometry",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "142KaeUD9RYUW1bchNioptyNplmQpuFRvBThlApL9nfg",
+       "type": "doc",
+       "title": "[3.1] Master Copy of Angles & Triangles",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/142KaeUD9RYUW1bchNioptyNplmQpuFRvBThlApL9nfg/view",
+       "preview": "https://docs.google.com/document/d/142KaeUD9RYUW1bchNioptyNplmQpuFRvBThlApL9nfg/preview",
+       "download": "https://docs.google.com/document/d/142KaeUD9RYUW1bchNioptyNplmQpuFRvBThlApL9nfg/export?format=pdf",
+       "thumb": "thumbs/142KaeUD9RYUW1bchNioptyNplmQpuFRvBThlApL9nfg.jpg"
+      },
+      {
+       "id": "1M3voxsPxK_2vKEz9IDTM75OEU54nvgy2S1xdSfd98U8",
+       "type": "doc",
+       "title": "[3.2] Master Copy of Calculating Perimeter",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/1M3voxsPxK_2vKEz9IDTM75OEU54nvgy2S1xdSfd98U8/view",
+       "preview": "https://docs.google.com/document/d/1M3voxsPxK_2vKEz9IDTM75OEU54nvgy2S1xdSfd98U8/preview",
+       "download": "https://docs.google.com/document/d/1M3voxsPxK_2vKEz9IDTM75OEU54nvgy2S1xdSfd98U8/export?format=pdf",
+       "thumb": "thumbs/1M3voxsPxK_2vKEz9IDTM75OEU54nvgy2S1xdSfd98U8.jpg"
+      },
+      {
+       "id": "1Ps_1I0gGtA2sx5dcbEtuPzyKb7luph7RTQRYceWaXpI",
+       "type": "doc",
+       "title": "[3.3] Master Copy of Areas & Surface Areas",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/1Ps_1I0gGtA2sx5dcbEtuPzyKb7luph7RTQRYceWaXpI/view",
+       "preview": "https://docs.google.com/document/d/1Ps_1I0gGtA2sx5dcbEtuPzyKb7luph7RTQRYceWaXpI/preview",
+       "download": "https://docs.google.com/document/d/1Ps_1I0gGtA2sx5dcbEtuPzyKb7luph7RTQRYceWaXpI/export?format=pdf",
+       "thumb": "thumbs/1Ps_1I0gGtA2sx5dcbEtuPzyKb7luph7RTQRYceWaXpI.jpg"
+      },
+      {
+       "id": "1O1M2KuVv9f6gROxXt0XvqVkJefkFL4hTQry2UqiDFxw",
+       "type": "doc",
+       "title": "[3.4] Master Copy of Calculating Volumes",
+       "modified": "Apr 9",
+       "open": "https://docs.google.com/document/d/1O1M2KuVv9f6gROxXt0XvqVkJefkFL4hTQry2UqiDFxw/view",
+       "preview": "https://docs.google.com/document/d/1O1M2KuVv9f6gROxXt0XvqVkJefkFL4hTQry2UqiDFxw/preview",
+       "download": "https://docs.google.com/document/d/1O1M2KuVv9f6gROxXt0XvqVkJefkFL4hTQry2UqiDFxw/export?format=pdf",
+       "thumb": "thumbs/1O1M2KuVv9f6gROxXt0XvqVkJefkFL4hTQry2UqiDFxw.jpg"
+      },
+      {
+       "id": "1QK37-sP0C-fTIJn9YcQs1uXKz0pThw_CxLgvbroWnos",
+       "type": "doc",
+       "title": "[3.5] Master Copy of Coordinate Planes",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1QK37-sP0C-fTIJn9YcQs1uXKz0pThw_CxLgvbroWnos/view",
+       "preview": "https://docs.google.com/document/d/1QK37-sP0C-fTIJn9YcQs1uXKz0pThw_CxLgvbroWnos/preview",
+       "download": "https://docs.google.com/document/d/1QK37-sP0C-fTIJn9YcQs1uXKz0pThw_CxLgvbroWnos/export?format=pdf",
+       "thumb": "thumbs/1QK37-sP0C-fTIJn9YcQs1uXKz0pThw_CxLgvbroWnos.jpg"
+      },
+      {
+       "id": "19yOUScIutagINRUhJrPaBuOKXXe5S3UzXKr9F5Dxv6s",
+       "type": "doc",
+       "title": "[3.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/19yOUScIutagINRUhJrPaBuOKXXe5S3UzXKr9F5Dxv6s/view",
+       "preview": "https://docs.google.com/document/d/19yOUScIutagINRUhJrPaBuOKXXe5S3UzXKr9F5Dxv6s/preview",
+       "download": "https://docs.google.com/document/d/19yOUScIutagINRUhJrPaBuOKXXe5S3UzXKr9F5Dxv6s/export?format=pdf",
+       "thumb": "thumbs/19yOUScIutagINRUhJrPaBuOKXXe5S3UzXKr9F5Dxv6s.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1YrvmnJgWrYISEGnP_uuwu0EVHMmsojDq",
+     "type": "folder",
+     "title": "[4] Probability & Statistics",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "16OTCTk-8lNwMfqmhKyEUpv7hwR8N4dqUD-RG26CaNxA",
+       "type": "doc",
+       "title": "[4.1] Master Copy of Calculating Statistics",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/16OTCTk-8lNwMfqmhKyEUpv7hwR8N4dqUD-RG26CaNxA/view",
+       "preview": "https://docs.google.com/document/d/16OTCTk-8lNwMfqmhKyEUpv7hwR8N4dqUD-RG26CaNxA/preview",
+       "download": "https://docs.google.com/document/d/16OTCTk-8lNwMfqmhKyEUpv7hwR8N4dqUD-RG26CaNxA/export?format=pdf",
+       "thumb": "thumbs/16OTCTk-8lNwMfqmhKyEUpv7hwR8N4dqUD-RG26CaNxA.jpg"
+      },
+      {
+       "id": "1-j5jtJ-S-NXz18Sl6mI9HsS14WafDBHUgwXhipEuX-o",
+       "type": "doc",
+       "title": "[4.2] Master Copy of Calculating Probability",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1-j5jtJ-S-NXz18Sl6mI9HsS14WafDBHUgwXhipEuX-o/view",
+       "preview": "https://docs.google.com/document/d/1-j5jtJ-S-NXz18Sl6mI9HsS14WafDBHUgwXhipEuX-o/preview",
+       "download": "https://docs.google.com/document/d/1-j5jtJ-S-NXz18Sl6mI9HsS14WafDBHUgwXhipEuX-o/export?format=pdf",
+       "thumb": "thumbs/1-j5jtJ-S-NXz18Sl6mI9HsS14WafDBHUgwXhipEuX-o.jpg"
+      },
+      {
+       "id": "17XOPFq2BGm4ir9sUmYUdQv1ZHDfzKRcfsE1WwPCz3_k",
+       "type": "doc",
+       "title": "[4.3] Master Copy of Types of Data",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/17XOPFq2BGm4ir9sUmYUdQv1ZHDfzKRcfsE1WwPCz3_k/view",
+       "preview": "https://docs.google.com/document/d/17XOPFq2BGm4ir9sUmYUdQv1ZHDfzKRcfsE1WwPCz3_k/preview",
+       "download": "https://docs.google.com/document/d/17XOPFq2BGm4ir9sUmYUdQv1ZHDfzKRcfsE1WwPCz3_k/export?format=pdf",
+       "thumb": "thumbs/17XOPFq2BGm4ir9sUmYUdQv1ZHDfzKRcfsE1WwPCz3_k.jpg"
+      },
+      {
+       "id": "153vf4wgodqTyr7jGjIFffFpWq1Vidv1rCXM_mK8nzK0",
+       "type": "doc",
+       "title": "[4.4] Master Copy of Categorical Data Representations",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/153vf4wgodqTyr7jGjIFffFpWq1Vidv1rCXM_mK8nzK0/view",
+       "preview": "https://docs.google.com/document/d/153vf4wgodqTyr7jGjIFffFpWq1Vidv1rCXM_mK8nzK0/preview",
+       "download": "https://docs.google.com/document/d/153vf4wgodqTyr7jGjIFffFpWq1Vidv1rCXM_mK8nzK0/export?format=pdf",
+       "thumb": "thumbs/153vf4wgodqTyr7jGjIFffFpWq1Vidv1rCXM_mK8nzK0.jpg"
+      },
+      {
+       "id": "16ryqvxgME9Tm7DhoFmdYbsbCvyIIPFMk7kkC8U02_e8",
+       "type": "doc",
+       "title": "[4.5] Master Copy of Numerical Data Representations",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/16ryqvxgME9Tm7DhoFmdYbsbCvyIIPFMk7kkC8U02_e8/view",
+       "preview": "https://docs.google.com/document/d/16ryqvxgME9Tm7DhoFmdYbsbCvyIIPFMk7kkC8U02_e8/preview",
+       "download": "https://docs.google.com/document/d/16ryqvxgME9Tm7DhoFmdYbsbCvyIIPFMk7kkC8U02_e8/export?format=pdf",
+       "thumb": "thumbs/16ryqvxgME9Tm7DhoFmdYbsbCvyIIPFMk7kkC8U02_e8.jpg"
+      },
+      {
+       "id": "1UBG13TBFi9ZcHlOL1kFhTLamuj_LAux9OpsYZvY_qkg",
+       "type": "doc",
+       "title": "[4.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1UBG13TBFi9ZcHlOL1kFhTLamuj_LAux9OpsYZvY_qkg/view",
+       "preview": "https://docs.google.com/document/d/1UBG13TBFi9ZcHlOL1kFhTLamuj_LAux9OpsYZvY_qkg/preview",
+       "download": "https://docs.google.com/document/d/1UBG13TBFi9ZcHlOL1kFhTLamuj_LAux9OpsYZvY_qkg/export?format=pdf",
+       "thumb": "thumbs/1UBG13TBFi9ZcHlOL1kFhTLamuj_LAux9OpsYZvY_qkg.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1oqpxLLVJh_Jg6tAbu8Mk0gZ3YSjy8AWP",
+     "type": "folder",
+     "title": "[5] A Breathing Planet",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "13fv_VolLiDaR9F5OLNC8xWe7KXf3Am_IRtUpubgiTyg",
+       "type": "doc",
+       "title": "[5.1] Master Copy of Planet Earth",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/13fv_VolLiDaR9F5OLNC8xWe7KXf3Am_IRtUpubgiTyg/view",
+       "preview": "https://docs.google.com/document/d/13fv_VolLiDaR9F5OLNC8xWe7KXf3Am_IRtUpubgiTyg/preview",
+       "download": "https://docs.google.com/document/d/13fv_VolLiDaR9F5OLNC8xWe7KXf3Am_IRtUpubgiTyg/export?format=pdf",
+       "thumb": "thumbs/13fv_VolLiDaR9F5OLNC8xWe7KXf3Am_IRtUpubgiTyg.jpg"
+      },
+      {
+       "id": "1eE-USo49hWDLZ44QjBGi14fyz_c823gjKlCt4Jd-b84",
+       "type": "doc",
+       "title": "[5.2] Master Copy of Rocks Everywhere",
+       "modified": "Jan 12",
+       "open": "https://docs.google.com/document/d/1eE-USo49hWDLZ44QjBGi14fyz_c823gjKlCt4Jd-b84/view",
+       "preview": "https://docs.google.com/document/d/1eE-USo49hWDLZ44QjBGi14fyz_c823gjKlCt4Jd-b84/preview",
+       "download": "https://docs.google.com/document/d/1eE-USo49hWDLZ44QjBGi14fyz_c823gjKlCt4Jd-b84/export?format=pdf",
+       "thumb": "thumbs/1eE-USo49hWDLZ44QjBGi14fyz_c823gjKlCt4Jd-b84.jpg"
+      },
+      {
+       "id": "1exdfB9FEaSKsTxnSXeBb-pdKIv9uIbDnVnIEjBorLvk",
+       "type": "doc",
+       "title": "[5.3] Master Copy of Weather Cycle",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1exdfB9FEaSKsTxnSXeBb-pdKIv9uIbDnVnIEjBorLvk/view",
+       "preview": "https://docs.google.com/document/d/1exdfB9FEaSKsTxnSXeBb-pdKIv9uIbDnVnIEjBorLvk/preview",
+       "download": "https://docs.google.com/document/d/1exdfB9FEaSKsTxnSXeBb-pdKIv9uIbDnVnIEjBorLvk/export?format=pdf",
+       "thumb": "thumbs/1exdfB9FEaSKsTxnSXeBb-pdKIv9uIbDnVnIEjBorLvk.jpg"
+      },
+      {
+       "id": "1A4zHsXrlhSSO_Jf8zAWx9gqbiYgkb31R57nkRUL1l8M",
+       "type": "doc",
+       "title": "[5.4] Master Copy of Rock Formations",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1A4zHsXrlhSSO_Jf8zAWx9gqbiYgkb31R57nkRUL1l8M/view",
+       "preview": "https://docs.google.com/document/d/1A4zHsXrlhSSO_Jf8zAWx9gqbiYgkb31R57nkRUL1l8M/preview",
+       "download": "https://docs.google.com/document/d/1A4zHsXrlhSSO_Jf8zAWx9gqbiYgkb31R57nkRUL1l8M/export?format=pdf",
+       "thumb": "thumbs/1A4zHsXrlhSSO_Jf8zAWx9gqbiYgkb31R57nkRUL1l8M.jpg"
+      },
+      {
+       "id": "1im0U47TnyPE4k-ztfoIQgEIqIF2O-GBsGS9hiDD-zzA",
+       "type": "doc",
+       "title": "[5.5] Master Copy of Climate Change",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1im0U47TnyPE4k-ztfoIQgEIqIF2O-GBsGS9hiDD-zzA/view",
+       "preview": "https://docs.google.com/document/d/1im0U47TnyPE4k-ztfoIQgEIqIF2O-GBsGS9hiDD-zzA/preview",
+       "download": "https://docs.google.com/document/d/1im0U47TnyPE4k-ztfoIQgEIqIF2O-GBsGS9hiDD-zzA/export?format=pdf",
+       "thumb": "thumbs/1im0U47TnyPE4k-ztfoIQgEIqIF2O-GBsGS9hiDD-zzA.jpg"
+      },
+      {
+       "id": "12FpecQzJ2Ubyu5loItJK28_p7eq6jEIhKmgPfjBXHKg",
+       "type": "doc",
+       "title": "[5.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/12FpecQzJ2Ubyu5loItJK28_p7eq6jEIhKmgPfjBXHKg/view",
+       "preview": "https://docs.google.com/document/d/12FpecQzJ2Ubyu5loItJK28_p7eq6jEIhKmgPfjBXHKg/preview",
+       "download": "https://docs.google.com/document/d/12FpecQzJ2Ubyu5loItJK28_p7eq6jEIhKmgPfjBXHKg/export?format=pdf",
+       "thumb": "thumbs/12FpecQzJ2Ubyu5loItJK28_p7eq6jEIhKmgPfjBXHKg.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1RhS3x1RHHKPm8OwGAfVgCY71nZYhiR29",
+     "type": "folder",
+     "title": "[6] Evolutionary Biology",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1cbMfdEbf6HyWrnH1TWBvx66Me-x4ol-SgZdQI5tqVj8",
+       "type": "doc",
+       "title": "[6.1] Master Copy of The Foundation of Life",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1cbMfdEbf6HyWrnH1TWBvx66Me-x4ol-SgZdQI5tqVj8/view",
+       "preview": "https://docs.google.com/document/d/1cbMfdEbf6HyWrnH1TWBvx66Me-x4ol-SgZdQI5tqVj8/preview",
+       "download": "https://docs.google.com/document/d/1cbMfdEbf6HyWrnH1TWBvx66Me-x4ol-SgZdQI5tqVj8/export?format=pdf",
+       "thumb": "thumbs/1cbMfdEbf6HyWrnH1TWBvx66Me-x4ol-SgZdQI5tqVj8.jpg"
+      },
+      {
+       "id": "1klNTswMmbAXu-xKD3ct4aSzx0nk0hdHk6p7TSazHp6g",
+       "type": "doc",
+       "title": "[6.2] Master Copy of Introduction to Evolution",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1klNTswMmbAXu-xKD3ct4aSzx0nk0hdHk6p7TSazHp6g/view",
+       "preview": "https://docs.google.com/document/d/1klNTswMmbAXu-xKD3ct4aSzx0nk0hdHk6p7TSazHp6g/preview",
+       "download": "https://docs.google.com/document/d/1klNTswMmbAXu-xKD3ct4aSzx0nk0hdHk6p7TSazHp6g/export?format=pdf",
+       "thumb": "thumbs/1klNTswMmbAXu-xKD3ct4aSzx0nk0hdHk6p7TSazHp6g.jpg"
+      },
+      {
+       "id": "1hfsjM9_RWLiNl0taEx8ocw61G5WHCdt1jLtzMXS1D3U",
+       "type": "doc",
+       "title": "[6.3] Master Copy of Divergent Evolution",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1hfsjM9_RWLiNl0taEx8ocw61G5WHCdt1jLtzMXS1D3U/view",
+       "preview": "https://docs.google.com/document/d/1hfsjM9_RWLiNl0taEx8ocw61G5WHCdt1jLtzMXS1D3U/preview",
+       "download": "https://docs.google.com/document/d/1hfsjM9_RWLiNl0taEx8ocw61G5WHCdt1jLtzMXS1D3U/export?format=pdf",
+       "thumb": "thumbs/1hfsjM9_RWLiNl0taEx8ocw61G5WHCdt1jLtzMXS1D3U.jpg"
+      },
+      {
+       "id": "1_RKVESljn-m-mAkWol9L0py_4SaCsgjXlmNCF1lyGo4",
+       "type": "doc",
+       "title": "[6.4] Master Copy of Drawing Family Trees",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1_RKVESljn-m-mAkWol9L0py_4SaCsgjXlmNCF1lyGo4/view",
+       "preview": "https://docs.google.com/document/d/1_RKVESljn-m-mAkWol9L0py_4SaCsgjXlmNCF1lyGo4/preview",
+       "download": "https://docs.google.com/document/d/1_RKVESljn-m-mAkWol9L0py_4SaCsgjXlmNCF1lyGo4/export?format=pdf",
+       "thumb": "thumbs/1_RKVESljn-m-mAkWol9L0py_4SaCsgjXlmNCF1lyGo4.jpg"
+      },
+      {
+       "id": "1vvbrhG3uFTFXFkGURl6-ZomDVkWFBfCQjWPSaiV9Ntc",
+       "type": "doc",
+       "title": "[6.5] Master Copy of Speculative Evolution",
+       "modified": "12/28/25",
+       "open": "https://docs.google.com/document/d/1vvbrhG3uFTFXFkGURl6-ZomDVkWFBfCQjWPSaiV9Ntc/view",
+       "preview": "https://docs.google.com/document/d/1vvbrhG3uFTFXFkGURl6-ZomDVkWFBfCQjWPSaiV9Ntc/preview",
+       "download": "https://docs.google.com/document/d/1vvbrhG3uFTFXFkGURl6-ZomDVkWFBfCQjWPSaiV9Ntc/export?format=pdf",
+       "thumb": "thumbs/1vvbrhG3uFTFXFkGURl6-ZomDVkWFBfCQjWPSaiV9Ntc.jpg"
+      },
+      {
+       "id": "1eXbpYzyg3ZRnorbFg5A4cyy6KikYwnD4NrdEA4KDtMg",
+       "type": "doc",
+       "title": "[6.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1eXbpYzyg3ZRnorbFg5A4cyy6KikYwnD4NrdEA4KDtMg/view",
+       "preview": "https://docs.google.com/document/d/1eXbpYzyg3ZRnorbFg5A4cyy6KikYwnD4NrdEA4KDtMg/preview",
+       "download": "https://docs.google.com/document/d/1eXbpYzyg3ZRnorbFg5A4cyy6KikYwnD4NrdEA4KDtMg/export?format=pdf",
+       "thumb": "thumbs/1eXbpYzyg3ZRnorbFg5A4cyy6KikYwnD4NrdEA4KDtMg.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1-611fnXw9EECD6n_PzD8BoGIpTI8K6H_",
+     "type": "folder",
+     "title": "[7] Our Chemical World",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1zQ5_7ev575br7CIzVWnj4V_PTWuTQxiieblRenQo4X8",
+       "type": "doc",
+       "title": "[7.1] Master Copy of Exploring Matter",
+       "modified": "May 7",
+       "open": "https://docs.google.com/document/d/1zQ5_7ev575br7CIzVWnj4V_PTWuTQxiieblRenQo4X8/view",
+       "preview": "https://docs.google.com/document/d/1zQ5_7ev575br7CIzVWnj4V_PTWuTQxiieblRenQo4X8/preview",
+       "download": "https://docs.google.com/document/d/1zQ5_7ev575br7CIzVWnj4V_PTWuTQxiieblRenQo4X8/export?format=pdf",
+       "thumb": "thumbs/1zQ5_7ev575br7CIzVWnj4V_PTWuTQxiieblRenQo4X8.jpg"
+      },
+      {
+       "id": "1-RlNuDDj8-_v_0CoZ-SCvMbTN7mHTK61WhDl3MldS4c",
+       "type": "doc",
+       "title": "[7.2] Master Copy of Atoms and Molecules",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1-RlNuDDj8-_v_0CoZ-SCvMbTN7mHTK61WhDl3MldS4c/view",
+       "preview": "https://docs.google.com/document/d/1-RlNuDDj8-_v_0CoZ-SCvMbTN7mHTK61WhDl3MldS4c/preview",
+       "download": "https://docs.google.com/document/d/1-RlNuDDj8-_v_0CoZ-SCvMbTN7mHTK61WhDl3MldS4c/export?format=pdf",
+       "thumb": "thumbs/1-RlNuDDj8-_v_0CoZ-SCvMbTN7mHTK61WhDl3MldS4c.jpg"
+      },
+      {
+       "id": "1JXIJIzKwyU408121pR2zW5XzMX_jQH_xuOycv20eieA",
+       "type": "doc",
+       "title": "[7.3] Master Copy of Balancing Chemical Equations",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1JXIJIzKwyU408121pR2zW5XzMX_jQH_xuOycv20eieA/view",
+       "preview": "https://docs.google.com/document/d/1JXIJIzKwyU408121pR2zW5XzMX_jQH_xuOycv20eieA/preview",
+       "download": "https://docs.google.com/document/d/1JXIJIzKwyU408121pR2zW5XzMX_jQH_xuOycv20eieA/export?format=pdf",
+       "thumb": "thumbs/1JXIJIzKwyU408121pR2zW5XzMX_jQH_xuOycv20eieA.jpg"
+      },
+      {
+       "id": "1s9I3JlyLpc8D3us7eWMuY14vMsaXWMChVR9_4fPd8xs",
+       "type": "doc",
+       "title": "[7.4] Master Copy of The Periodic Table",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/1s9I3JlyLpc8D3us7eWMuY14vMsaXWMChVR9_4fPd8xs/view",
+       "preview": "https://docs.google.com/document/d/1s9I3JlyLpc8D3us7eWMuY14vMsaXWMChVR9_4fPd8xs/preview",
+       "download": "https://docs.google.com/document/d/1s9I3JlyLpc8D3us7eWMuY14vMsaXWMChVR9_4fPd8xs/export?format=pdf",
+       "thumb": "thumbs/1s9I3JlyLpc8D3us7eWMuY14vMsaXWMChVR9_4fPd8xs.jpg"
+      },
+      {
+       "id": "179RRU_vdv52RGjGKS5N4JDfSIaXhXgpfH0yc5EH36yU",
+       "type": "doc",
+       "title": "[7.5] Master Copy of The Scientific Method",
+       "modified": "Sep 12",
+       "open": "https://docs.google.com/document/d/179RRU_vdv52RGjGKS5N4JDfSIaXhXgpfH0yc5EH36yU/view",
+       "preview": "https://docs.google.com/document/d/179RRU_vdv52RGjGKS5N4JDfSIaXhXgpfH0yc5EH36yU/preview",
+       "download": "https://docs.google.com/document/d/179RRU_vdv52RGjGKS5N4JDfSIaXhXgpfH0yc5EH36yU/export?format=pdf",
+       "thumb": "thumbs/179RRU_vdv52RGjGKS5N4JDfSIaXhXgpfH0yc5EH36yU.jpg"
+      },
+      {
+       "id": "1tFU8W8vdz0X1XPrmrVRab36KsRrwGeSh4-DcC9jcKA0",
+       "type": "doc",
+       "title": "[7.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1tFU8W8vdz0X1XPrmrVRab36KsRrwGeSh4-DcC9jcKA0/view",
+       "preview": "https://docs.google.com/document/d/1tFU8W8vdz0X1XPrmrVRab36KsRrwGeSh4-DcC9jcKA0/preview",
+       "download": "https://docs.google.com/document/d/1tFU8W8vdz0X1XPrmrVRab36KsRrwGeSh4-DcC9jcKA0/export?format=pdf",
+       "thumb": "thumbs/1tFU8W8vdz0X1XPrmrVRab36KsRrwGeSh4-DcC9jcKA0.jpg"
+      }
+     ]
+    },
+    {
+     "id": "1Ot4JUk0hbC-48UAiPTMp37xVLlYMEFmy",
+     "type": "folder",
+     "title": "[8] Physics Is Everywhere",
+     "modified": "Sep 11",
+     "children": [
+      {
+       "id": "1OWN7ROfQUYQLMv2mAGWNfwMR3ayYRARb-W9s5xTAhHg",
+       "type": "doc",
+       "title": "[8.1] Master Copy of Measuring Motion",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1OWN7ROfQUYQLMv2mAGWNfwMR3ayYRARb-W9s5xTAhHg/view",
+       "preview": "https://docs.google.com/document/d/1OWN7ROfQUYQLMv2mAGWNfwMR3ayYRARb-W9s5xTAhHg/preview",
+       "download": "https://docs.google.com/document/d/1OWN7ROfQUYQLMv2mAGWNfwMR3ayYRARb-W9s5xTAhHg/export?format=pdf",
+       "thumb": "thumbs/1OWN7ROfQUYQLMv2mAGWNfwMR3ayYRARb-W9s5xTAhHg.jpg"
+      },
+      {
+       "id": "1MDQBtd4CxWmYnCuE16c_85oxWl35x-Hgc280Msk5ZNA",
+       "type": "doc",
+       "title": "[8.2] Master Copy of Pushes and Pulls",
+       "modified": "Jan 21",
+       "open": "https://docs.google.com/document/d/1MDQBtd4CxWmYnCuE16c_85oxWl35x-Hgc280Msk5ZNA/view",
+       "preview": "https://docs.google.com/document/d/1MDQBtd4CxWmYnCuE16c_85oxWl35x-Hgc280Msk5ZNA/preview",
+       "download": "https://docs.google.com/document/d/1MDQBtd4CxWmYnCuE16c_85oxWl35x-Hgc280Msk5ZNA/export?format=pdf",
+       "thumb": "thumbs/1MDQBtd4CxWmYnCuE16c_85oxWl35x-Hgc280Msk5ZNA.jpg"
+      },
+      {
+       "id": "1Tg3Ha89Bqzl_1CaYfaE9vWAJg1cGx2VTcuyzKSI2ejw",
+       "type": "doc",
+       "title": "[8.3] Master Copy of Friction & Surface Interactions",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1Tg3Ha89Bqzl_1CaYfaE9vWAJg1cGx2VTcuyzKSI2ejw/view",
+       "preview": "https://docs.google.com/document/d/1Tg3Ha89Bqzl_1CaYfaE9vWAJg1cGx2VTcuyzKSI2ejw/preview",
+       "download": "https://docs.google.com/document/d/1Tg3Ha89Bqzl_1CaYfaE9vWAJg1cGx2VTcuyzKSI2ejw/export?format=pdf",
+       "thumb": "thumbs/1Tg3Ha89Bqzl_1CaYfaE9vWAJg1cGx2VTcuyzKSI2ejw.jpg"
+      },
+      {
+       "id": "1p5v_ATLBhZbqX_uBqfI60Mu2rl5FvbgHkoxXrzyc6Zk",
+       "type": "doc",
+       "title": "[8.4] Master Copy of Energy Unplugged",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1p5v_ATLBhZbqX_uBqfI60Mu2rl5FvbgHkoxXrzyc6Zk/view",
+       "preview": "https://docs.google.com/document/d/1p5v_ATLBhZbqX_uBqfI60Mu2rl5FvbgHkoxXrzyc6Zk/preview",
+       "download": "https://docs.google.com/document/d/1p5v_ATLBhZbqX_uBqfI60Mu2rl5FvbgHkoxXrzyc6Zk/export?format=pdf",
+       "thumb": "thumbs/1p5v_ATLBhZbqX_uBqfI60Mu2rl5FvbgHkoxXrzyc6Zk.jpg"
+      },
+      {
+       "id": "1Z2zK1NLbY-RyEPHpwYVwszqhKYxLukuSL9yrPBV1C74",
+       "type": "doc",
+       "title": "[8.5] Master Copy of Calculating Momentum",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1Z2zK1NLbY-RyEPHpwYVwszqhKYxLukuSL9yrPBV1C74/view",
+       "preview": "https://docs.google.com/document/d/1Z2zK1NLbY-RyEPHpwYVwszqhKYxLukuSL9yrPBV1C74/preview",
+       "download": "https://docs.google.com/document/d/1Z2zK1NLbY-RyEPHpwYVwszqhKYxLukuSL9yrPBV1C74/export?format=pdf",
+       "thumb": "thumbs/1Z2zK1NLbY-RyEPHpwYVwszqhKYxLukuSL9yrPBV1C74.jpg"
+      },
+      {
+       "id": "1L5BO90VY9BEaWxuMyzfvJkFYaABCHTi3o8kMLUK8GYA",
+       "type": "doc",
+       "title": "[8.6] Master Copy of Unit Assessment",
+       "modified": "Jan 19",
+       "open": "https://docs.google.com/document/d/1L5BO90VY9BEaWxuMyzfvJkFYaABCHTi3o8kMLUK8GYA/view",
+       "preview": "https://docs.google.com/document/d/1L5BO90VY9BEaWxuMyzfvJkFYaABCHTi3o8kMLUK8GYA/preview",
+       "download": "https://docs.google.com/document/d/1L5BO90VY9BEaWxuMyzfvJkFYaABCHTi3o8kMLUK8GYA/export?format=pdf",
+       "thumb": "thumbs/1L5BO90VY9BEaWxuMyzfvJkFYaABCHTi3o8kMLUK8GYA.jpg"
+      }
+     ]
+    },
+    {
+     "id": "10GfcEZdHQBIZTtjiozATI4VUwdz7-_6F",
+     "type": "folder",
+     "title": "Additional Resources",
+     "modified": "May 31",
+     "children": [
+      {
+       "id": "1D8xtTTOiSzGTB54e3Xn7u_KHHZdFqArt",
+       "type": "pdf",
+       "title": "Mathematics Lessons",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1D8xtTTOiSzGTB54e3Xn7u_KHHZdFqArt/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1D8xtTTOiSzGTB54e3Xn7u_KHHZdFqArt/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1D8xtTTOiSzGTB54e3Xn7u_KHHZdFqArt",
+       "thumb": "thumbs/1D8xtTTOiSzGTB54e3Xn7u_KHHZdFqArt.jpg"
+      },
+      {
+       "id": "1Cr3ll9fBkGoNe0BXpBG3vCsBElgyY9Cf",
+       "type": "pdf",
+       "title": "Mathematics Performance Tasks",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1Cr3ll9fBkGoNe0BXpBG3vCsBElgyY9Cf/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1Cr3ll9fBkGoNe0BXpBG3vCsBElgyY9Cf/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1Cr3ll9fBkGoNe0BXpBG3vCsBElgyY9Cf",
+       "thumb": "thumbs/1Cr3ll9fBkGoNe0BXpBG3vCsBElgyY9Cf.jpg"
+      },
+      {
+       "id": "1R8hlSO0MIX9GgUlusiSAsZDS2xyKekey",
+       "type": "pdf",
+       "title": "Science Performance Tasks",
+       "modified": "Jun 12",
+       "open": "https://drive.google.com/file/d/1R8hlSO0MIX9GgUlusiSAsZDS2xyKekey/view?usp=drive_web",
+       "preview": "https://drive.google.com/file/d/1R8hlSO0MIX9GgUlusiSAsZDS2xyKekey/preview",
+       "download": "https://drive.google.com/uc?export=download&id=1R8hlSO0MIX9GgUlusiSAsZDS2xyKekey",
+       "thumb": "thumbs/1R8hlSO0MIX9GgUlusiSAsZDS2xyKekey.jpg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

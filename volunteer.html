@@ -1,46 +1,173 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Volunteer | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-            
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Volunteer | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Volunteer as an instructor or tutor with UpSTREAM.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="Volunteer | UpSTREAM">
+    <meta property="og:description" content="Volunteer as an instructor or tutor with UpSTREAM.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
-                    <li><a class="item" href="./volunteer">Volunteer</a></li>
+                    <li><a class="item" href="./volunteer" aria-current="page">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <iframe class="volunteer-widget" src="https://docs.google.com/forms/d/e/1FAIpQLSf1l8EmN36qh5QvcOES-GZTDsGS3C_wwyaEOQIv96NqE7XqFg/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-        
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
+    <main id="main">
+
+        <section class="page-header center">
+            <div class="container">
+                <h1>Volunteer With <span class="accent">UpSTREAM</span></h1>
+                <p class="lead">Lead the way into the next generation of STREAM.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="container">
+                <div class="perk-grid reveal">
+                    <div class="perk-card" tabindex="0" data-def="Choose your own schedule with a small caseload of students.">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><small>Choose Your Own</small><span>Flexible Schedule</span>
+                    </div>
+                    <div class="perk-card" tabindex="0" data-def="Earn 60+ service learning hours toward your graduation requirements.">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><small>Collect 60+</small><span>Service Hours</span>
+                    </div>
+                    <div class="perk-card" tabindex="0" data-def="Teaching the next generation of students is a rewarding experience.">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><small>Teach and</small><span>Lead the Future</span>
+                    </div>
+                    <div class="perk-card" tabindex="0" data-def="Amazing extracurricular activity for résumés and college applications.">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.2 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/></svg><small>Stand Out On</small><span>All Applications</span>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <form class="site-form" data-google-form="https://docs.google.com/forms/d/e/1FAIpQLSf1l8EmN36qh5QvcOES-GZTDsGS3C_wwyaEOQIv96NqE7XqFg/formResponse" data-success="Thanks for applying! We'll be in touch soon." novalidate>
+                        <input type="hidden" name="pageHistory" value="0,1">
+                        <h3 class="form-heading">Information</h3>
+                        <p class="form-hint">Help us get to know you.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="v-name-first">Name</label>
+                                <div class="name-pair">
+                                    <input id="v-name-first" data-join="entry.1163205189" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                    <input id="v-name-last" data-join="entry.1163205189" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="v-email">Personal Email Address</label>
+                                <input id="v-email" name="entry.965955694" type="email" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="v-phone">Phone Number</label>
+                                <input id="v-phone" name="entry.1667394560" type="tel" autocomplete="tel" required>
+                            </div>
+                            <div class="field">
+                                <label for="v-school">School Name</label>
+                                <input id="v-school" name="entry.1045410676" type="text" autocomplete="organization" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="v-grade">Grade Level</label>
+                                <select id="v-grade" name="entry.1117248843" required><option value="">Select</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="College">College</option></select>
+                            </div>
+                            <div class="field">
+                                <label for="v-subject">Interested Subject</label>
+                                <select id="v-subject" name="entry.679995509" required><option value="">Select</option><option value="ELA (Reading &amp; Writing)">ELA (Reading &amp; Writing)</option><option value="STEM (Science &amp; Mathematics)">STEM (Science &amp; Mathematics)</option></select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="v-gender">Gender</label>
+                                <select id="v-gender" name="entry.1380668787"><option value="">Select</option><option value="Female">Female</option><option value="Male">Male</option><option value="Non-Binary">Non-Binary</option></select>
+                            </div>
+                            <div class="field">
+                                <label for="v-race">Race/Ethnicity</label>
+                                <input id="v-race" name="entry.920009011" type="text">
+                            </div>
+                        </div>
+                        <h3 class="form-heading">Interview Questions</h3>
+                        <p class="form-hint">Complete 2–3 sentences per question.</p>
+                        <div class="field">
+                            <label for="v-q1">Why do you want to be an UpSTREAM volunteer?</label>
+                            <textarea id="v-q1" name="entry.1754765006" rows="4" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="v-q2">Name an experience you had with teaching: what went well, and what would you change?</label>
+                            <textarea id="v-q2" name="entry.156174600" rows="4" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="v-q3">UpSTREAM volunteers are teachers in our communities: name a teacher you admire and why.</label>
+                            <textarea id="v-q3" name="entry.394945947" rows="4" required></textarea>
+                        </div>
+                        <div class="form-agree">
+                            <p>By submitting this application, I acknowledge and agree that:</p>
+                            <ul>
+                                <li>I consent to a background check, which may be required before I begin volunteering.</li>
+                                <li>All information I have provided is true to the best of my knowledge, and I understand that false or misleading information may result in disqualification from the program.</li>
+                                <li>I will conduct myself professionally and appropriately at all times when interacting with students, and I will follow all UpSTREAM policies and guidelines.</li>
+                            </ul>
+                        </div>
+                        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <button class="btn" type="submit">Submit Application <span class="arrow">→</span></button>
+                        <p class="form-status" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
-        
-        <script src="script.js"></script>
-    </body>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+    <script src="forms.js?v=33"></script>
+</body>
 </html>

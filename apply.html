@@ -1,46 +1,380 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Apply | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Apply | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Apply for free STREAM workshops and online tutoring from UpSTREAM.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="Apply | UpSTREAM">
+    <meta property="og:description" content="Apply for free STREAM workshops and online tutoring from UpSTREAM.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply" aria-current="page">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <iframe class="application-widget" src="https://docs.google.com/forms/d/e/1FAIpQLSczmOFrY4u20IncGlNjnjL1sUpjDsO_1pKZW22Q-H2HLNuJRA/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-        
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
+    <main id="main">
+
+        <section class="page-header center">
+            <div class="container">
+                <h1>Apply for <span class="accent">UpSTREAM</span></h1>
+                <p class="lead">All programs are completely free for students in grades 3–5.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="container">
+                <div class="form-card">
+                    <form class="site-form" data-google-form="https://docs.google.com/forms/d/e/1FAIpQLSczmOFrY4u20IncGlNjnjL1sUpjDsO_1pKZW22Q-H2HLNuJRA/formResponse" data-success="Thanks for applying! We'll be in touch soon. To submit another application, please start again." novalidate>
+                        <input type="hidden" name="pageHistory" value="0">
+                        <h3 class="form-heading">Choose Your Program</h3>
+                        <p class="form-hint">Select the program you would like to apply for.</p>
+                        <div class="field">
+                            <label for="a-program">Program</label>
+                            <select id="a-program" name="entry.1554864663" required data-switch>
+                                <option value="" data-page="0">Select a Program</option>
+                                <option value="STREAM Labs" data-page="0,3">STREAM Labs</option>
+                                <option value="LiveSTREAMs" data-page="0,2">LiveSTREAMs</option>
+                                <option value="Online Tutoring" data-page="0,1">Online Tutoring</option>
+                            </select>
+                        </div>
+                    <fieldset class="program-fields" data-when="STREAM Labs" hidden disabled>
+                        <p class="form-hint">Next Session: <span data-session="labs.topic">The Engineering Lab</span> · <span data-session="labs.date">June 26</span> · <span data-session="labs.time">12–3 PM</span> · <span data-session="labs.place">Beacon Hill Library</span></p>
+<h3 class="form-heading">Student Information</h3>
+                        <p class="form-hint">Help us get to know your child.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-name-first">Student Name</label>
+                                <div class="name-pair">
+                                    <input id="a-s-name-first" data-join="entry.1157017348" type="text" placeholder="First" aria-label="First name" required>
+                                    <input id="a-s-name-last" data-join="entry.1157017348" type="text" placeholder="Last" aria-label="Last name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-dob-month">Date of Birth</label>
+                                <div class="date-select">
+                                    <select id="a-s-dob-month" name="entry.981178108_month" autocomplete="bday-month" required><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+                                    <select id="a-s-dob-day" name="entry.981178108_day" autocomplete="bday-day" aria-label="Day" required><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+                                    <select id="a-s-dob-year" name="entry.981178108_year" autocomplete="bday-year" aria-label="Year" data-years="4,16" required><option value="">Year</option></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-school">School Name</label>
+                                <input id="a-s-school" name="entry.1643206839" type="text" required>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-grade">Grade Level</label>
+                                <select id="a-s-grade" name="entry.1805000136" required><option value="">Select</option><option value="2 – Limited Seats">2 – Limited Seats</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-gender">Gender</label>
+                                <select id="a-s-gender" name="entry.76212525"><option value="">Select</option><option value="Female">Female</option><option value="Male">Male</option><option value="Non-Binary">Non-Binary</option></select>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-race">Race/Ethnicity</label>
+                                <input id="a-s-race" name="entry.945711135" type="text">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-diet">Dietary Restrictions</label>
+                                <input id="a-s-diet" name="entry.1812473433" type="text" required>
+                            </div>
+                        </div>
+                        <h3 class="form-heading">Parent/Guardian Information</h3>
+                        <p class="form-hint">Tell us how to reach you.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-pname-first">Parent/Guardian Name</label>
+                                <div class="name-pair">
+                                    <input id="a-s-pname-first" data-join="entry.549707945" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                    <input id="a-s-pname-last" data-join="entry.549707945" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-rel">Relationship to Student</label>
+                                <input id="a-s-rel" name="entry.1177517735" type="text" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-email">Email Address</label>
+                                <input id="a-s-email" name="entry.1572111514" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-phone">Phone Number</label>
+                                <input id="a-s-phone" name="entry.1792104085" type="tel" autocomplete="tel" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-addr">Home Address</label>
+                                <input id="a-s-addr" name="entry.1063046720" type="text" autocomplete="street-address" required>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-lang">Language for Communications</label>
+                                <input id="a-s-lang" name="entry.775856629" type="text" required>
+                            </div>
+                        </div>
+                        <h3 class="form-heading">Emergency Contact Information</h3>
+                        <p class="form-hint">Someone we can reach if we are unable to contact you.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-ename-first">Contact Name</label>
+                                <div class="name-pair">
+                                    <input id="a-s-ename-first" data-join="entry.1553145811" type="text" placeholder="First" aria-label="First name">
+                                    <input id="a-s-ename-last" data-join="entry.1553145811" type="text" placeholder="Last" aria-label="Last name">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-s-erel">Relationship to Student</label>
+                                <input id="a-s-erel" name="entry.584054947" type="text">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-eemail">Email Address</label>
+                                <input id="a-s-eemail" name="entry.857789377" type="email">
+                            </div>
+                            <div class="field">
+                                <label for="a-s-ephone">Phone Number</label>
+                                <input id="a-s-ephone" name="entry.1257535625" type="tel">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-s-eaddr">Home Address</label>
+                                <input id="a-s-eaddr" name="entry.2084764775" type="text">
+                            </div>
+                            <div class="field">
+                                <label for="a-s-elang">Language for Communications</label>
+                                <input id="a-s-elang" name="entry.1539349809" type="text">
+                            </div>
+                        </div>
+                        <div class="form-agree">
+                            <p>By submitting this application, I acknowledge and agree that:</p>
+                            <ul>
+                                <li>I am the parent or legal guardian of the student named in this application, and I am authorized to enroll them in this program.</li>
+                                <li>All information I have provided is true to the best of my knowledge, and I understand that false or misleading information may result in disqualification from the program.</li>
+                                <li>My child will attend in person on <span data-session="labs.fullDate">June 26, 2027</span> from <span data-session="labs.time">12–3 PM</span> at <span data-session="labs.place">Beacon Hill Library</span>. I understand that absences may affect my child's future eligibility.</li>
+                                <li>I will ensure that my child behaves respectfully toward instructors and other students, and I understand that repeated disruption may result in removal from the program.</li>
+                                <li>I grant UpSTREAM, its volunteers, and its partners permission to photograph, record, and share my child's image, voice, and work in photos, video, and other media for educational and program-related purposes, such as outreach efforts, fundraising efforts, and more.</li>
+                                <li>I understand that participation involves inherent risks, and I release UpSTREAM, its volunteers, and its partners from liability for any injury, loss, or damage arising from my child's participation or from events or circumstances beyond UpSTREAM's reasonable control.</li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <fieldset class="program-fields" data-when="LiveSTREAMs" hidden disabled>
+                        <p class="form-hint">Next Session: <span data-session="live.topic">Artificial Intelligence</span> · <span data-session="live.date">June 27</span> · <span data-session="live.time">1–2 PM</span> · <span data-session="live.place">Online Meeting Link</span></p>
+<h3 class="form-heading">Student Information</h3>
+                        <p class="form-hint">Help us get to know your child.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-l-name-first">Student Name</label>
+                                <div class="name-pair">
+                                    <input id="a-l-name-first" data-join="entry.1937350315" type="text" placeholder="First" aria-label="First name" required>
+                                    <input id="a-l-name-last" data-join="entry.1937350315" type="text" placeholder="Last" aria-label="Last name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-l-school">School Name</label>
+                                <input id="a-l-school" name="entry.73249300" type="text" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-l-grade">Grade Level</label>
+                                <select id="a-l-grade" name="entry.1635974762" required><option value="">Select</option><option value="2 – Limited Seats">2 – Limited Seats</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="field">
+                                <label for="a-l-gender">Gender</label>
+                                <select id="a-l-gender" name="entry.194452519"><option value="">Select</option><option value="Female">Female</option><option value="Male">Male</option><option value="Non-Binary">Non-Binary</option></select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-l-race">Race/Ethnicity</label>
+                                <input id="a-l-race" name="entry.81770482" type="text">
+                            </div>
+                        </div>
+                        <h3 class="form-heading">Parent/Guardian Information</h3>
+                        <p class="form-hint">Tell us how to reach you.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-l-pname-first">Parent/Guardian Name</label>
+                                <div class="name-pair">
+                                    <input id="a-l-pname-first" data-join="entry.731763328" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                    <input id="a-l-pname-last" data-join="entry.731763328" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-l-rel">Relationship to Student</label>
+                                <input id="a-l-rel" name="entry.190115132" type="text" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-l-email">Email Address</label>
+                                <input id="a-l-email" name="entry.1316717057" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="a-l-phone">Phone Number</label>
+                                <input id="a-l-phone" name="entry.1103477186" type="tel" autocomplete="tel" required>
+                            </div>
+                        </div>
+                        <div class="form-agree">
+                            <p>By submitting this application, I acknowledge and agree that:</p>
+                            <ul>
+                                <li>I am the parent or legal guardian of the student named in this application, and I am authorized to enroll them in this program.</li>
+                                <li>All information I have provided is true to the best of my knowledge, and I understand that false or misleading information may result in disqualification from the program.</li>
+                                <li>My child will attend virtually on <span data-session="live.fullDate">June 27, 2027</span> from <span data-session="live.time">1–2 PM</span>. I understand that absences may affect my child's future eligibility.</li>
+                                <li>I will ensure that my child behaves respectfully toward instructors and other students, and I understand that repeated disruption may result in removal from the program.</li>
+                                <li>I grant UpSTREAM, its volunteers, and its partners permission to photograph, record, and share my child's image, voice, and work in photos, video, and other media for educational and program-related purposes, such as outreach efforts, fundraising efforts, and more.</li>
+                                <li>I understand that participation involves inherent risks, and I release UpSTREAM, its volunteers, and its partners from liability for any injury, loss, or damage arising from my child's participation or from events or circumstances beyond UpSTREAM's reasonable control.</li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <fieldset class="program-fields" data-when="Online Tutoring" hidden disabled>
+                        <p class="form-hint">Next Session: Time Flexible · Online</p>
+<h3 class="form-heading">Student Information</h3>
+                        <p class="form-hint">Help us get to know your child.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-t-name-first">Student Name</label>
+                                <div class="name-pair">
+                                    <input id="a-t-name-first" data-join="entry.1163205189" type="text" placeholder="First" aria-label="First name" required>
+                                    <input id="a-t-name-last" data-join="entry.1163205189" type="text" placeholder="Last" aria-label="Last name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-t-school">School Name</label>
+                                <input id="a-t-school" name="entry.1045410676" type="text" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-t-grade">Grade Level</label>
+                                <select id="a-t-grade" name="entry.1117248843" required><option value="">Select</option><option value="2 – Limited Seats">2 – Limited Seats</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="field">
+                                <label for="a-t-gender">Gender</label>
+                                <select id="a-t-gender" name="entry.1380668787"><option value="">Select</option><option value="Female">Female</option><option value="Male">Male</option><option value="Non-Binary">Non-Binary</option></select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-t-race">Race/Ethnicity</label>
+                                <input id="a-t-race" name="entry.920009011" type="text">
+                            </div>
+                            <div class="field">
+                                <label for="a-t-subject">Subject</label>
+                                <select id="a-t-subject" name="entry.1778532885" required><option value="">Select</option><option value="ELA (Reading &amp; Writing)">ELA (Reading &amp; Writing)</option><option value="STEM (Science &amp; Mathematics)">STEM (Science &amp; Mathematics)</option></select>
+                            </div>
+                        </div>
+                        <h3 class="form-heading">Parent/Guardian Information</h3>
+                        <p class="form-hint">Tell us how to reach you.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-t-pname-first">Parent/Guardian Name</label>
+                                <div class="name-pair">
+                                    <input id="a-t-pname-first" data-join="entry.1561145337" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                    <input id="a-t-pname-last" data-join="entry.1561145337" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="a-t-rel">Relationship to Student</label>
+                                <input id="a-t-rel" name="entry.1650743330" type="text" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="a-t-email">Email Address</label>
+                                <input id="a-t-email" name="entry.965955694" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="a-t-phone">Phone Number</label>
+                                <input id="a-t-phone" name="entry.1667394560" type="tel" autocomplete="tel" required>
+                            </div>
+                        </div>
+                        <div class="form-agree">
+                            <p>By submitting this application, I acknowledge and agree that:</p>
+                            <ul>
+                                <li>I am the parent or legal guardian of the student named in this application, and I am authorized to enroll them in this program.</li>
+                                <li>All information I have provided is true to the best of my knowledge, and I understand that false or misleading information may result in disqualification from the program.</li>
+                                <li>My child will attend virtually at the times scheduled with their tutor, and I will notify UpSTREAM in advance of any absence.</li>
+                                <li>I will ensure that my child behaves respectfully toward instructors and other students, and I understand that repeated disruption may result in removal from the program.</li>
+                                <li>I grant UpSTREAM, its volunteers, and its partners permission to photograph, record, and share my child's image, voice, and work in photos, video, and other media for educational and program-related purposes, such as outreach efforts, fundraising efforts, and more.</li>
+                                <li>I understand that participation involves inherent risks, and I release UpSTREAM, its volunteers, and its partners from liability for any injury, loss, or damage arising from my child's participation or from events or circumstances beyond UpSTREAM's reasonable control.</li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="form-actions" data-after-switch hidden>
+                            <button class="btn" type="submit">Submit Application <span class="arrow">→</span></button>
+                            <p class="form-status" role="status" hidden></p>
+                            <button class="form-again" type="button" aria-label="Start Again" title="Start Again" hidden><svg viewBox="-2 -2 28 28" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.7 9.9A8 8 0 1 1 16 5.1"/><path d="M16 5.1l-5.2.7M16 5.1l-2-4.9"/></svg></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
-        
-        <script src="script.js"></script>
-    </body>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+    <script src="forms.js?v=33"></script>
+    <script src="sessions.js?v=1"></script>
+</body>
 </html>

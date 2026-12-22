@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>30 Math Problems | UpSTREAM</title>
+    <link rel="icon" href="../../favicon.png">
+    <style>
+        html, body { margin: 0; height: 100%; overflow: auto; background: #F2F2F2; font-family: Lexend, system-ui, sans-serif; }
+        /* The game's interface is built for 1450 x 650, so the page keeps that size.
+           The curriculum page scales the whole frame down to fit. */
+        .stage { position: absolute; left: 0; top: 0; width: 1450px; height: 650px; }
+        #gameContainer { width: 1450px; height: 650px; background: #000; }
+        #loading { position: absolute; left: 0; top: 0; width: 1450px; height: 650px; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #F2F2F2; color: #222; font-weight: 400; transition: opacity .4s ease; }
+        #loading.done { opacity: 0; pointer-events: none; }
+        .track { width: 12rem; height: .4rem; background: rgba(53, 91, 242, .18); border-radius: 99px; overflow: hidden; }
+        #bar { width: 0; height: 100%; background: #355BF2; border-radius: 99px; transition: width .2s ease; }
+    </style>
+    <script src="Build/UnityLoader.js"></script>
+</head>
+<body>
+    <div class="stage"><div id="gameContainer"></div></div>
+    <div id="loading"><div>Loading 30 Math Problems…</div><div class="track"><div id="bar"></div></div></div>
+    <script>
+        var gameInstance = UnityLoader.instantiate("gameContainer", "Build/Downloads.json", {
+            onProgress: function (gi, p) {
+                document.getElementById("bar").style.width = (p * 100) + "%";
+                if (p === 1) {
+                    document.getElementById("loading").classList.add("done");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

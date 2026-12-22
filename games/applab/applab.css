@@ -1,0 +1,12 @@
+/* Layout rules that match the original Code.org App Lab runtime, so a game built there
+   looks the same here. Measured against the running original. */
+#app { font: 13px/18px sans-serif; color: #333; }
+#app * { box-sizing: border-box; }
+#app .screen { overflow: hidden; }
+#app button, #app input, #app select, #app img { vertical-align: middle; }
+#app button, #app input { line-height: 1.2; cursor: pointer; }
+#app input { cursor: text; }
+/* pictures keep their proportions inside the box they were given */
+#app img { object-fit: contain; line-height: 1.2; }
+#app .textArea { line-height: 1.2; overflow: auto; white-space: normal; }
+#app .design-mode-hidden { display: none; }

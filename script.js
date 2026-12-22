@@ -1,119 +1,96 @@
+document.documentElement.classList.add("js");
+
+// Mobile menu
 const hamburger = document.querySelector(".hamburger");
 const menu = document.querySelector(".menu");
 
 if (hamburger && menu) {
-  hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    menu.classList.toggle("active");
-  });
-
-  document.querySelectorAll(".item").forEach((n) => n.addEventListener("click", () => {
-    hamburger.classList.remove("active");
-    menu.classList.remove("active");
-  }));
+  const setOpen = (open) => {
+    hamburger.classList.toggle("active", open);
+    menu.classList.toggle("active", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+  };
+  hamburger.addEventListener("click", () => setOpen(!menu.classList.contains("active")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 }
 
-document.querySelectorAll('.current-year').forEach((yearElement) => {
-    yearElement.textContent = new Date().getFullYear();
+// Header shadow on scroll
+const header = document.querySelector(".site-header");
+if (header) {
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+// Footer year
+document.querySelectorAll(".current-year").forEach((el) => {
+  el.textContent = new Date().getFullYear();
 });
 
-let slideIndex = 0;
-showSlides();
+// Slideshows: <div class="frame slideshow"> with <img> children
+document.querySelectorAll(".slideshow").forEach((show, n) => {
+  const slides = Array.from(show.querySelectorAll("img"));
+  if (slides.length < 2) return;
 
-function showSlides() {
-    let i;
-    let slides = document.getElementsByClassName("mySlides");
-    for (i = 0; i < slides.length; i++) {
-      slides[i].style.display = "none";
-    }
-    slideIndex++;
-    if (slideIndex > slides.length) {slideIndex = 1}
-    slides[slideIndex-1].style.display = "block";
-    setTimeout(showSlides, 5000);
-}
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  const buttons = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Show image ${i + 1}`);
+    b.addEventListener("click", () => { go(i); restart(); });
+    dots.appendChild(b);
+    return b;
+  });
+  show.appendChild(dots);
 
-let slideIndex2 = 0;
-showSlides2();
+  [["prev", "Previous image", "M15 5l-7 7 7 7", -1], ["next", "Next image", "M9 5l7 7-7 7", 1]].forEach(([cls, label, path, step]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `slide-nav ${cls}`;
+    b.setAttribute("aria-label", label);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+    b.addEventListener("click", () => { go(current + step); restart(); });
+    show.appendChild(b);
+  });
 
-function showSlides2() {
-    let i1;
-    let slides = document.getElementsByClassName("mySlides2");
-    for (i1 = 0; i1 < slides.length; i1++) {
-      slides[i1].style.display = "none";
-    }
-    slideIndex2++;
-    if (slideIndex2 > slides.length) {slideIndex2 = 1}
-    slides[slideIndex2-1].style.display = "block";
-    setTimeout(showSlides2, 5100);
-}
+  let current = 0;
+  let timer;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let slideIndex3 = 0;
-showSlides3();
-
-function showSlides3() {
-    let i;
-    let slides = document.getElementsByClassName("mySlides3");
-    for (i = 0; i < slides.length; i++) {
-      slides[i].style.display = "none";
-    }
-    slideIndex3++;
-    if (slideIndex3 > slides.length) {slideIndex3 = 1}
-    slides[slideIndex3-1].style.display = "block";
-    setTimeout(showSlides3, 5200);
-}
-
-function pageAbout() {
-  window.location.href = "./about";
-}
-
-function pageApply() {
-  window.location.href = "./apply";
-}
-
-function pageSTREAM() {
-  window.location.href = "./stream";
-}
-
-function pageContact() {
-  window.location.href = "./contact";
-}
-
-function pageIndex() {
-  window.location.href = "https://www.upstreamprogram.org/";
-}
-
-function pageEmail() {
-  window.location.href = "mailto:upstreamprogram@gmail.com";
-}
-
-function pagePhone() {
-  window.location.href = "tel:+12064864950";
-}
-
-function pageLocation() {
-  window.open("https://www.google.com/maps/place/Seattle,+WA");
-}
-
-function isSafari() {
-  return /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-}
-
-if (isSafari()) {
-  var indent1 = document.getElementById("indent1");
-  
-  if (indent1) {
-    indent1.innerHTML = "<br>";
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("active", k === current));
+    buttons.forEach((b, k) => b.classList.toggle("active", k === current));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!reduce) timer = setInterval(() => go(current + 1), 5000 + n * 150);
   }
 
-  var indent2 = document.getElementById("indent2");
+  go(0);
+  restart();
+});
 
-  if (indent2) {
-    indent2.innerHTML = "<br>";
-  }
-
-  var indent3 = document.getElementById("indent3");
-
-  if (indent3) {
-    indent3.innerHTML = "<br>";
-  }
+// Scroll reveal
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in"));
 }
+
+// frosted navbar only once the page has scrolled (see .site-header::before)
+(function () {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+})();

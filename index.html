@@ -1,143 +1,171 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="UpSTREAM teaches Science, Technology, Robotics, Engineering, Arts, and Mathematics to students in grades 3–5 through free workshops and tutoring.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="UpSTREAM Program | Free STREAM Education for Students in Grades 3–5">
+    <meta property="og:description" content="UpSTREAM teaches Science, Technology, Robotics, Engineering, Arts, and Mathematics to students in grades 3–5 through free workshops and tutoring.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <div class="programsBox">
-            <div class="slideshow-container">
-                <div class="mySlides fade">
-                    <img class="homepageImages" src="about.webp" style="border-radius: 0.75rem;">
+    <main id="main">
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h1>STREAM Education That's <span class="accent">Free for Every Student</span></h1>
+                    <p class="lead">UpSTREAM bridges resource gaps in our communities with accessible STREAM education. Founded by students driven to give back, we offer three free programs: STREAM Labs, LiveSTREAMs, and Online Tutoring.</p>
+                    <div class="btn-row">
+                        <a class="btn" href="./apply">Apply for Free <span class="arrow">→</span></a>
+                        <a class="btn btn-ghost" href="./about">About Us</a>
+                    </div>
                 </div>
-
-                <div class="mySlides fade">
-                    <img class="homepageImages" src="choose.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides fade">
-                    <img class="homepageImages" src="behind.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides fade">
-                    <img class="homepageImages" src="coding.webp" style="border-radius: 0.75rem;">
-                </div>
-            </div>
-
-            <div class="homeTextbox">
-                <h1>Welcome to UpSTREAM!</h1>
-                <h2 style="text-align: left; line-height: 1.9rem;">
-                    UpSTREAM teaches STREAM to Seattle students in grades 3–5. Our work is
-                    bridging resource gaps caused by disproportionate access to STREAM opportunities through accessible and culturally-relevant STREAM education.
-                    Founded by students driven by their ambition to contribute to their community,
-                    UpSTREAM offers three free STREAM programs: STREAM Labs, LiveSTREAMs, and Online Tutoring.
-                </h2>
-                <div id="indent1"></div>
-                <button class="boxButton" onclick="pageAbout()"><a class="text" href="./about">Learn More About UpSTREAM</a></button>
-            </div>
-        </div>
-
-        <div class="programsBox">
-            <div class="slideshow-container">
-                <div class="mySlides2 fade">
-                    <img class="homepageImages" src="review1.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides2 fade">
-                    <img class="homepageImages" src="presenting.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides2 fade">
-                    <img class="homepageImages" src="review2.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides2 fade">
-                    <img class="homepageImages" src="teaching.webp" style="border-radius: 0.75rem;">
+                <div class="hero-visual">
+                    <div class="frame slideshow">
+                        <img src="about.webp" alt="UpSTREAM students and volunteers at a STREAM Lab" loading="eager">
+                        <img src="choose.webp" alt="UpSTREAM students and instructors" loading="lazy">
+                        <img src="behind.webp" alt="UpSTREAM volunteers behind the scenes" loading="lazy">
+                        <img src="coding.webp" alt="Students coding during a workshop" loading="lazy">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="homeTextbox">
-                <h1>STREAM Workshops</h1>
-                <h2 style="text-align: left;">
-                    UpSTREAM provides free STREAM workshops for students in grades 3–5, including our in-person STREAM Labs and online LiveSTREAMs.
+        <section class="section" style="padding-top:0">
+            <div class="container">
+                <div class="stats reveal">
+                    <div class="stat"><span class="num">1,000+</span><span class="label">Students Served</span></div>
+                    <div class="stat"><span class="num">50+</span><span class="label">Student Volunteers</span></div>
+                    <div class="stat"><span class="num">96%</span><span class="label">Assessment Growth</span></div>
+                    <div class="stat"><span class="num">4.8/5</span><span class="label">Average Family Rating</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band" style="padding-top:0" id="programs">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <h2>Three Ways to Learn With Us</h2>
+                </div>
+
+                <div class="feature reveal">
+                    <div class="feature-media">
+                        <div class="frame slideshow">
+                        <img src="review1.webp" alt="Student quote about building an electric pencil sharpener" loading="eager">
+                        <img src="presenting.webp" alt="A student presenting a project" loading="lazy">
+                        <img src="review2.webp" alt="Student quote about STREAM workshops" loading="lazy">
+                        <img src="teaching.webp" alt="A volunteer teaching a lesson" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="feature-text">
+                        <h2>STREAM Labs &amp; LiveSTREAMs</h2>
+                        <p>Free workshops for students in grades 3–5, including our in-person STREAM Labs and online LiveSTREAMs. Students dive into hands-on activities and build real experience with STREAM topics.</p>
+                        <ul class="info-list">
+                            <li><span><strong>Next STREAM Lab:</strong> <span data-session="labs.topic">The Engineering Lab</span>, <span data-session="labs.date">June 26</span> · <span data-session="labs.time">12–3 PM</span></span></li>
+                            <li><span><strong>Next LiveSTREAM:</strong> <span data-session="live.topic">Artificial Intelligence</span>, <span data-session="live.date">June 27</span> · <span data-session="live.time">1–2 PM</span></span></li>
+                        </ul>
+                        <div class="btn-row"><a class="btn" href="./apply">Apply for STREAM Workshops <span class="arrow">→</span></a></div>
+                    </div>
+                </div>
+
+
+                <div class="feature reverse reveal">
+                    <div class="feature-media">
+                        <div class="frame slideshow">
+                        <img src="tutoring.webp" alt="A tutoring session" loading="eager">
+                        <img src="review3.webp" alt="Student quote about online tutoring" loading="lazy">
+                        <img src="debate.webp" alt="Students in a debate activity" loading="lazy">
+                        <img src="review4.webp" alt="Parent quote about UpSTREAM" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="feature-text">
+                        <h2>Online Tutoring</h2>
+                        <p>Online Tutoring helps students supplement their academic performance. Each student works 1:1 with a high-achieving high school or college student, an excellent source of mentorship.</p>
+                        <ul class="info-list">
+                            <li><span><strong>Weekdays:</strong> <span data-session="tutoring.weekdays">After 4 PM</span> for ELA or STEM</span></li>
+                            <li><span><strong>Weekends:</strong> <span data-session="tutoring.weekends">After 9 AM</span> for ELA or STEM</span></li>
+                        </ul>
+                        <div class="btn-row"><a class="btn" href="./apply">Apply for Online Tutoring <span class="arrow">→</span></a></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section cta-section" style="padding-top:0">
+            <div class="container">
+                <figure class="proof reveal">
+                    <blockquote>“My son came home and wouldn’t stop talking about the robot he built. Now he asks every week when the next one is.”</blockquote>
+                    <figcaption>UpSTREAM Family</figcaption>
+                </figure>
+                <div class="cta-band reveal">
+                    <div><h2>Ready to Get Started?</h2>
+                    <p>Applications are free and open to students in grades 3–5.</p></div>
+                    <div class="btn-row">
+                        <a class="btn btn-lime" href="./apply">Apply Now <span class="arrow">→</span></a>
+                        <a class="btn btn-outline-light" href="./volunteer">Become a Volunteer</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
                     <ul>
-                        <li>Next LiveSTREAM: Artificial Intelligence, June 27 from 1 PM to 2 PM</li>
-                        <li>Next STREAM Lab: The Engineering Lab, June 26 from 12 PM to 3 PM</li>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
                     </ul>
-                    Students in these workshops engage in hands-on activities in online and in-person settings while gaining valuable experience with STREAM topics.</h2>
-                <div id="indent2"></div>
-                <button class="boxButton" onclick="pageApply()"><a class="text" href="./apply">Apply for STREAM Workshops</a></button>
-            </div>
-        </div>
-
-        <div class="programsBox">
-            <div class="slideshow-container">
-                <div class="mySlides3 fade">
-                    <img class="homepageImages" src="tutoring.webp" style="border-radius: 0.75rem;">
                 </div>
-
-                <div class="mySlides3 fade">
-                    <img class="homepageImages" src="review3.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides3 fade">
-                    <img class="homepageImages" src="debate.webp" style="border-radius: 0.75rem;">
-                </div>
-
-                <div class="mySlides3 fade">
-                    <img class="homepageImages" src="review4.webp" style="border-radius: 0.75rem;">
-                </div>
-            </div>
-
-            <div class="homeTextbox">
-                <h1>Online Tutoring</h1>
-                <h2 style="text-align: left;">
-                    UpSTREAM provides free online tutoring for students in grades 3–5. Online Tutoring allows students to supplement their academic performance.
+                <div>
+                    <h4>Get in Touch</h4>
                     <ul>
-                        <li>Weekdays: After 4 PM for ELA or STEM</li>
-                        <li>Weekends: After 9 AM for ELA or STEM</li>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
                     </ul>
-                    Students in this program engage in 1:1 sessions with a knowledgeable Seattle high school student, providing an excellent source of mentorship.
-                </h2>
-                <div id="indent3"></div>
-                <button class="boxButton" onclick="pageApply()"><a class="text" href="./apply">Apply for Online Tutoring</a></button>
+                </div>
             </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
+    </footer>
 
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
-        </div>
-        
-        <script src="script.js"></script>
-    </body>
+    <script src="script.js?v=9"></script>
+    <script src="sessions.js?v=1"></script>
+</body>
 </html>

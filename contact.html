@@ -1,62 +1,119 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Contact | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Contact | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact the UpSTREAM Program by email, phone, or form.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="Contact | UpSTREAM">
+    <meta property="og:description" content="Contact the UpSTREAM Program by email, phone, or form.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
-                    <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item" href="./contact" aria-current="page">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
-        <div class="contactContainer">
-            <div class="contactBoxes" onclick="pageEmail()">
-                <h5>upstreamprogram@gmail.com</h5>
-                <img class="contactImage" src="email.webp" alt="email"><img>
-            </div>
+    </header>
 
-            <div class="contactBoxes" onclick="pagePhone()">
-                <h5>+1 (206) 486-4950</h5>
-                <img class="contactImage" src="phone.webp" alt="phone"><img>
-            </div>
+    <main id="main">
 
-            <div class="contactBoxes" onclick="pageLocation()">
-                <h5>Seattle, Washington</h5>
-                <img class="contactImage" src="location.webp" alt="location"><img>
+        <section class="page-header center">
+            <div class="container">
+                <h1>Let's <span class="accent">Talk</span></h1>
+                <p class="lead">Questions about our programs? We'd love to hear from you.</p>
             </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="container">
+                <div class="contact-grid reveal">
+                    <a class="contact-card" href="mailto:upstreamprogram@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><small>Email</small><span>upstreamprogram@gmail.com</span>
+                    </a>
+                    <a class="contact-card" href="tel:+12064864950">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><small>Phone</small><span>+1 (206) 486-4950</span>
+                    </a>
+                    <a class="contact-card" href="https://www.google.com/maps/place/Seattle,+WA" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><small>Headquarters</small><span>Seattle, Washington</span>
+                    </a>
+                </div>
+                <div class="form-card">
+                    <form class="site-form" data-google-form="https://script.google.com/macros/s/AKfycbwRR9ufwpEX1_MzdwcmLbYGfi7hvmvL-4cmyNolykwYYP0q7nS3RepbXRQsSsbVP8Tp/exec" novalidate>
+                        <h3 class="form-heading">Contact</h3>
+                        <p class="form-hint">Our staff will respond in 3–5 business days.</p>
+                        <div class="field">
+                            <label for="c-name-first">Name</label>
+                                <div class="name-pair">
+                                    <input id="c-name-first" data-join="name" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                    <input id="c-name-last" data-join="name" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                                </div>
+                        </div>
+                        <div class="field">
+                            <label for="c-email">Email Address</label>
+                            <input id="c-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="c-message">Message</label>
+                            <textarea id="c-message" name="message" rows="6" required></textarea>
+                        </div>
+                        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <button class="btn" type="submit">Send Message <span class="arrow">→</span></button>
+                        <p class="form-status" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
+    </footer>
 
-        <iframe class="contactForm" src="https://docs.google.com/forms/d/e/1FAIpQLSdRsHVOvWRkGRQkjoefkUhYKu3M5XaXn4tVfB7_RHJ4z4SrGA/viewform?embedded=true" frameborder="0">Loading…</iframe>
-        
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
-        </div>
-        
-        <script src="script.js"></script>
-    </body>
+    <script src="script.js?v=9"></script>
+    <script src="forms.js?v=33"></script>
+</body>
 </html>

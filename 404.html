@@ -1,74 +1,90 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>404 | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-        
-        <style>
-            .error-container {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                min-height: 20rem;
-                text-align: center;
-                margin: 1rem 0;
-            }
-            .error-code {
-                font-size: 4rem;
-                font-weight: bold;
-                color: #355BF2;
-                font-family: Lexend;
-                margin: 0;
-            }
-            .error-message {
-                font-size: 1.5rem;
-                color: #355BF2;
-                font-family: Lexend;
-                margin: 1rem 0;
-            }
-        </style>
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script>
+        // /resources/<folder> pages are drawn by the resources page, so send those addresses there
+        (function () {
+            var m = location.pathname.match(/^\/resources\/(.+)$/);
+            if (m) location.replace("/resources?p=" + encodeURIComponent(m[1]));
+            var s = location.pathname.match(/^\/stream\/([\w-]+)$/);
+            if (s) location.replace("/stream?p=" + s[1]);
+        })();
+    </script>
+    <title>404 | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Page not found.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="404 | UpSTREAM">
+    <meta property="og:description" content="Page not found.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <div class="error-container">
-            <h1 class="error-code">404</h1>
-            <h2 class="error-message">Page Not Found</h2>
-        </div>
+    <main id="main">
 
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
+        <section class="error-page">
+            <div class="container">
+                <img src="favicon.png" alt="">
+                <p class="error-code">404</p>
+                <h2>This Page Swam Away</h2>
+                <p class="lead" style="margin-inline:auto">The page you're looking for doesn't exist or has moved.</p>
+                <div class="btn-row" style="justify-content:center"><a class="btn" href="./">Back to Home</a></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
-        
-        <script src="script.js"></script>
-    </body>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+</body>
 </html>

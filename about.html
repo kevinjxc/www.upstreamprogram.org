@@ -1,89 +1,133 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>About | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>About | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about UpSTREAM, the student-founded program bringing free STREAM education to students in grades 3–5.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="About | UpSTREAM">
+    <meta property="og:description" content="Learn about UpSTREAM, the student-founded program bringing free STREAM education to students in grades 3–5.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
-                    <li><a class="item" href="./about">About</a></li>
+                    <li><a class="item" href="./about" aria-current="page">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <div class="surroundingBox">
-            <img class="leftImage" src="about.webp" alt="about"><img>
-            <h6 class="shrinkMargin" style="font-size: 1.5rem; font-family: Lexend;">
-                About UpSTREAM
-                <ul style="font-size: 1.17rem; line-height: 1.75rem; font-family: Lexend Deca; text-align: left;">
-                    <li>UpSTREAM teaches STREAM (Science, Technology, Robotics, Engineering, Arts, Mathematics) to Seattle students in grades 3–5,
-                        working to bridge disproportionate access to STREAM opportunities.</li><br>
-                    <li>UpSTREAM offers three free programs: STREAM Labs, hands-on learning experiences; LiveSTREAMs,
-                        interactive virtual workshops; and Online Tutoring, weekly one-on-one academic support.
-                    </li>
-                </ul>
-                <button class="boxButton" onclick="pageSTREAM()"><a class="text" href="stream.html">Learn About STREAM</a></button>
-            </h6>
-        </div>
+    <main id="main">
 
-        <div class="surroundingBox">
-            <img class="leftImage" src="behind.webp" alt="behind"><img>
-            <h6 class="shrinkMargin" style="color: #355BF2; font-size: 1.5rem; font-family: Lexend;">
-                Behind UpSTREAM
-                <ul style="font-size: 1.17rem; line-height: 1.75rem; font-family: Lexend Deca; text-align: left;">
-                    <li>UpSTREAM was founded by Seattle students with a drive to give back to their community. Since its
-                        establishment, over 50 students from high schools across the city have volunteered for UpSTREAM.</li><br>
-                    <li>Our instructors exceed rigorous standards that provide students with high quality learning experiences.
-                        we take pride in fostering a curious, creative, and welcoming learning environment!</li>
-                </ul>
-                <button class="boxButton" onclick="pageContact()"><a class="text" href="contact.html">Contact UpSTREAM</a></button>
-            </h6>
-        </div>
+        <section class="page-header">
+            <div class="container">
+                <h1>Made by Students, <span class="accent">for Students</span></h1>
+                <p class="lead">UpSTREAM works to bridge disproportionate access to STREAM opportunities for students in grades 3–5.</p>
+            </div>
+        </section>
 
-        <div class="surroundingBox">
-            <img class="leftImage" src="choose.webp" alt="choose"><img>
-            <h6 class="shrinkMargin" style="font-size: 1.5rem; font-family: Lexend;">
-                Choose UpSTREAM
-                <ul style="font-size: 1.17rem; line-height: 1.75rem; font-family: Lexend Deca; text-align: left;">
-                    <li>Early exposure to STREAM helps students build lasting enthusiasm for the field.
-                        UpSTREAM delivers engaging, hands-on opportunities that ignite curiosity in students wherever they learn.
-                    </li><br>
-                    <li>Servicing over 1,000 students, UpSTREAM has worked with learners from every background.
-                        No matter a student's experience with STREAM, we are committed to exceeding every student's expectations!
-                    </li>
-                </ul>
-                <button class="boxButton" onclick="pageApply()"><a class="text" href="apply.html">Apply for UpSTREAM</a></button>
-            </h6>
-        </div>
+        <section class="section band" style="padding-top:0">
+            <div class="container">
 
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
+                <div class="feature reveal" id="about-upstream">
+                    <div class="feature-media"><div class="frame"><img src="about.webp" alt="UpSTREAM students and volunteers" loading="lazy"></div></div>
+                    <div class="feature-text">
+                        <h2>Our Mission</h2>
+                        <p>UpSTREAM teaches STREAM (Science, Technology, Robotics, Engineering, Arts, Mathematics) to Seattle students in grades 3–5. Our mission is to bridge disproportionate access to STREAM opportunities in local communities.</p>
+                        <p>UpSTREAM offers three free programs: <strong>STREAM Labs</strong>, in-person, hands-on learning experiences; <strong>LiveSTREAMs</strong>, virtual workshops students can join from anywhere; and <strong>Online Tutoring</strong>, weekly one-on-one academic support with a high-achieving mentor.</p>
+                        <div class="btn-row"><a class="btn" href="./stream">Learn About STREAM <span class="arrow">→</span></a></div>
+                    </div>
+                </div>
+
+
+                <div class="feature reverse reveal" id="behind-upstream">
+                    <div class="feature-media"><div class="frame"><img src="behind.webp" alt="Volunteers behind UpSTREAM" loading="lazy"></div></div>
+                    <div class="feature-text">
+                        <h2>Our Team</h2>
+                        <p>UpSTREAM was founded by Seattle students with a drive to give back to their community. Since its establishment in 2020, <strong>over 50 students from schools</strong> in cities like <strong>Seattle, New York, and San Francisco</strong> have volunteered for UpSTREAM.</p>
+                        <p>Our instructors hold themselves to rigorous standards, and it shows in every lesson. We take pride in building a learning environment that's curious, creative, and welcoming, where students feel comfortable asking questions and trying new things!</p>
+                        <div class="btn-row"><a class="btn" href="./contact">Contact UpSTREAM <span class="arrow">→</span></a></div>
+                    </div>
+                </div>
+
+
+                <div class="feature reveal" id="choose-upstream">
+                    <div class="feature-media"><div class="frame"><img src="choose.webp" alt="Students at an UpSTREAM event" loading="lazy"></div></div>
+                    <div class="feature-text">
+                        <h2>Our Impact</h2>
+                        <p>STREAM has the power to spark curiosity, inspire creativity, and cultivate innovation. Through hands-on experiences, UpSTREAM encourages students to think beyond the familiar and discover the world around them in new ways.</p>
+                        <p>Having reached <strong>over 1,000 students from diverse backgrounds and experience levels</strong>, UpSTREAM is committed to making STREAM exciting for every learner. No matter where students begin, we strive to empower them to expand their horizons.</p>
+                        <div class="btn-row"><a class="btn" href="./apply">Apply for UpSTREAM <span class="arrow">→</span></a></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section cta-section" style="padding-top:0">
+            <div class="container">
+                <figure class="proof reveal">
+                    <blockquote>“The mentors were so friendly and always willing to help. I came away learning so much more about coding than I expected!”</blockquote>
+                    <figcaption>UpSTREAM Student</figcaption>
+                </figure>
+                <div class="cta-band reveal">
+                    <div><h2>Join Our Community</h2>
+                    <p>Apply as a student or volunteer, and be part of what we’re building.</p></div>
+                    <div class="btn-row">
+                        <a class="btn btn-lime" href="./apply">Apply Now <span class="arrow">→</span></a>
+                        <a class="btn btn-outline-light" href="./volunteer">Become a Volunteer</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
-        
-        <script src="script.js"></script>
-    </body>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+</body>
 </html>

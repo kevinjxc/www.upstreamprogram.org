@@ -1,46 +1,160 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Attendance | UpSTREAM</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/x-icon" href="favicon.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lexend" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
-    </head>
-
-    <body>
-        <nav class="navigation">
-            <button class="logoButton">
-                <a href="https://www.upstreamprogram.org/"><img class="logoImage" src="logoButton.webp" alt="logo"><img></a>
-            </button>
-
-            <div class="menu">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Attendance | UpSTREAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="UpSTREAM attendance form.">
+    <meta name="theme-color" content="#355BF2">
+    <meta property="og:title" content="Attendance | UpSTREAM">
+    <meta property="og:description" content="UpSTREAM attendance form.">
+    <meta property="og:image" content="https://www.upstreamprogram.org/about.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=269">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Main">
+            <a class="brand" href="./"><img src="favicon.png" alt="">UpSTREAM Program</a>
+            <div class="menu" id="menu">
                 <ul>
                     <li><a class="item" href="./about">About</a></li>
                     <li><a class="item" href="./stream">STREAM</a></li>
-                    <li><a class="item" href="./apply">Apply</a></li>
                     <li><a class="item" href="./volunteer">Volunteer</a></li>
                     <li><a class="item" href="./contact">Contact</a></li>
+                    <li><a class="item cta" href="./apply">Apply</a></li>
                 </ul>
             </div>
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
         </nav>
+    </header>
 
-        <iframe class="application-widget" src="https://docs.google.com/forms/d/e/1FAIpQLSdszL_yVOCF33luFL-gN-talxntTntiwdeuYC0IWwtbhrqVWg/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-        
-        <div class="footer">
-            <img class="footerImage" src="logo.webp" alt="logo" onclick="pageIndex()"><img>
-            <h4 style="color: #355BF2;">© <span class="current-year"></span> UpSTREAM Program</h4>
+    <main id="main">
+
+        <section class="page-header center">
+            <div class="container">
+                <h1>Check In for <span class="accent">Tutoring</span></h1>
+                <p class="lead">Please complete the form below to record attendance.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="container">
+                <div class="perk-grid three">
+                    <button class="perk-card perk-pick" type="button" data-pick="Sign In" data-target="#t-status">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 8l4 4-4 4M14 12H4"/></svg><small>Start of Day</small><span>Sign In</span>
+                    </button>
+                    <button class="perk-card perk-pick" type="button" data-pick="Sign Out" data-target="#t-status">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9"/></svg><small>End of Day</small><span>Sign Out</span>
+                    </button>
+                    <button class="perk-card perk-pick" type="button" data-pick="Absence Request" data-target="#t-status">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg><small>Can't Make It?</small><span>Absence Request</span>
+                    </button>
+                </div>
+                <div class="form-card">
+                    <form class="site-form" data-google-form="https://docs.google.com/forms/d/e/1FAIpQLSdszL_yVOCF33luFL-gN-talxntTntiwdeuYC0IWwtbhrqVWg/formResponse" data-success="Thank you for all that you do! To submit another response, please start again." novalidate>
+                        <input type="hidden" name="pageHistory" value="0">
+                        <h3 class="form-heading">Attendance</h3>
+                        <div class="form-notes">
+                            <p>Thank you for all that you do to support our students! This form is used to sign in for your first tutoring session of the day, sign out after your second (last) tutoring session, or request an absence.</p>
+                            <p>Planning hours are automatically credited, but teaching hours must be entered in order to receive credit. Please remember to sign in at the beginning of your first tutoring session and sign out after your last tutoring session of the day.</p>
+                            <p>Tutors are allotted five excused absence days. If you need to miss a tutoring day, you may use this form to submit your absence request.</p>
+                        </div>
+                        <div class="field">
+                            <label for="t-name-first">Name</label>
+                            <div class="name-pair">
+                                <input id="t-name-first" data-join="entry.265854172" data-remember-field="first" type="text" placeholder="First" aria-label="First name" autocomplete="given-name" required>
+                                <input id="t-name-last" data-join="entry.265854172" data-remember-field="last" type="text" placeholder="Last" aria-label="Last name" autocomplete="family-name" required>
+                            </div>
+                        </div>
+                        <label class="check" title="Saved only on this device, in this browser">
+                            <input type="checkbox" data-remember="upstream-attendance-name"> Remember My Name
+                        </label>
+                        <div class="field">
+                            <label for="t-status">Status</label>
+                            <select id="t-status" name="entry.877098754" required data-switch>
+                                <option value="" data-page="0">Select</option>
+                                <option value="Sign In" data-page="0,1">Sign In</option>
+                                <option value="Sign Out" data-page="0,2">Sign Out</option>
+                                <option value="Absence Request" data-page="0,3">Absence Request</option>
+                            </select>
+                        </div>
+                    <fieldset class="program-fields" data-when="Sign In" hidden disabled>
+                        <p class="form-hint">Please paste the link(s) to any lesson(s) planned for today&#x27;s tutoring sessions. Make sure each worksheet&#x27;s sharing settings are set to &quot;anyone with the link can view.&quot; Please do not share the worksheet link directly with students—you can share your screen and type on the worksheet for them.</p>
+                        <div class="field">
+                            <label for="t-plans">Lesson Plans</label>
+                            <textarea id="t-plans" name="entry.412965001" rows="4" required></textarea>
+                        </div>
+                    </fieldset>
+                    <fieldset class="program-fields" data-when="Sign Out" hidden disabled>
+                        <p class="form-hint">Please list the names of each student you worked with today, along with a brief summary of the session, observations on their performance and progress, and any concerns or important notes.</p>
+                        <div class="field">
+                            <label for="t-s1">Student 1</label>
+                            <textarea id="t-s1" name="entry.1004185572" rows="4" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="t-s2">Student 2</label>
+                            <textarea id="t-s2" name="entry.1946081664" rows="4" required></textarea>
+                        </div>
+                    </fieldset>
+                    <fieldset class="program-fields" data-when="Absence Request" hidden disabled>
+                        <p class="form-hint">Please provide the date for which you will be absent.</p>
+                        <div class="field">
+                            <label for="t-abs-month">Absence Date</label>
+                            <div class="date-select">
+                                <select id="t-abs-month" name="entry.1517139033_month" required><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+                                <select id="t-abs-day" name="entry.1517139033_day" aria-label="Day" required><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+                                <select id="t-abs-year" name="entry.1517139033_year" aria-label="Year" data-years="-1,0" required><option value="">Year</option></select>
+                            </div>
+                        </div>
+                    </fieldset>
+                        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="form-actions" data-after-switch hidden>
+                            <button class="btn" type="submit">Submit <span class="arrow">→</span></button>
+                            <p class="form-status" role="status" hidden></p>
+                            <button class="form-again" type="button" aria-label="Start Again" title="Start Again" hidden><svg viewBox="-2 -2 28 28" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.7 9.9A8 8 0 1 1 16 5.1"/><path d="M16 5.1l-5.2.7M16 5.1l-2-4.9"/></svg></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">UpSTREAM Program</div>
+                    <p>Free, accessible STREAM education for students in grades 3–5, founded and run by students.</p>
+                </div>
+                <div>
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="./stream/stream-labs">STREAM Labs</a></li>
+                        <li><a href="./stream/livestreams">LiveSTREAMs</a></li>
+                        <li><a href="./stream/online-tutoring">Online Tutoring</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get in Touch</h4>
+                    <ul>
+                        <li><a href="mailto:upstreamprogram@gmail.com">upstreamprogram@gmail.com</a></li>
+                        <li><a href="tel:+12064864950">+1 (206) 486-4950</a></li>
+                        <li><a href="./contact">Seattle, Washington</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© <span class="current-year">2026</span> UpSTREAM Program. All rights reserved.</div>
         </div>
-        
-        <script src="script.js"></script>
-    </body>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+    <script src="forms.js?v=33"></script>
+</body>
 </html>
