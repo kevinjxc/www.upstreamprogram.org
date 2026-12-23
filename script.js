@@ -9,8 +9,17 @@ function paintBrowserChrome() {
   meta.content = color;
   document.head.appendChild(meta);
   document.documentElement.style.backgroundColor = color;
+  // iOS Safari only re-samples the colour of the strip above the page when the page scrolls, so give it a 1px scroll and put it back.
+  if (paintBrowserChrome.ready) {
+    const y = window.scrollY;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: y + 1, behavior: "instant" });
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+    });
+  }
 }
 paintBrowserChrome();
+paintBrowserChrome.ready = true;
 
 document.documentElement.classList.add("js");
 
