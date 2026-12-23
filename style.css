@@ -1729,3 +1729,11 @@ html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-lis
 /* STREAM letter circles: same tilt-free pop as the numbers circles */
 .letter b { -webkit-font-smoothing: antialiased; }
 .letter:hover b, .letter:focus-visible b { transform: scale(1.08); }
+
+/* circles (STREAM letters and numbers): no ring or border color change on hover, in any mode */
+html .letters .letter:hover b, html .letters .letter:focus-visible b,
+html .letters .letter:nth-child(n):hover b, html .letters .letter:nth-child(n):focus-visible b,
+html .fact-list li:hover b, html .fact-list li:focus-visible b,
+html[data-theme="dark"] .letters .letter:hover b, html[data-theme="dark"] .letters .letter:focus-visible b,
+html[data-theme="dark"] .letters .letter:nth-child(n):hover b, html[data-theme="dark"] .letters .letter:nth-child(n):focus-visible b,
+html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-list li:focus-visible b { box-shadow: 0 0 0 0 transparent; }
