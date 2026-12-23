@@ -226,7 +226,7 @@ strong { font-weight: 500; color: var(--text); }
 .hero {
     position: relative;
     isolation: isolate;
-    padding: clamp(.75rem, 2vw, 1.75rem) 0 clamp(6rem, 8vw, 7.5rem);
+    padding: clamp(.4rem, 1.5vw, 1.35rem) 0 clamp(6rem, 8vw, 7.5rem);
 }
 
 .hero::after {
@@ -550,7 +550,7 @@ strong { font-weight: 500; color: var(--text); }
 .page-header {
     position: relative;
     isolation: isolate;
-    padding: clamp(.75rem, 2vw, 1.75rem) 0 clamp(4.5rem, 6vw, 5.5rem);
+    padding: clamp(.4rem, 1.5vw, 1.35rem) 0 clamp(4.5rem, 6vw, 5.5rem);
 }
 .page-header::after {
     content: "";
@@ -1640,3 +1640,9 @@ html[data-theme="dark"] .btn-ghost:hover { background: rgba(138, 162, 255, .14);
 
 /* navbar text sits exactly in the middle of the bar */
 @media (min-width: 861px) { .brand, .menu ul { top: 0; } }
+
+/* desktop: navbar content sits a little lower at the very top, glides to the middle of the bar once scrolled */
+@media (min-width: 861px) {
+    .site-header .navigation { position: relative; top: .6rem; transition: top .3s ease; }
+    .site-header.is-scrolled .navigation { top: 0; }
+}
