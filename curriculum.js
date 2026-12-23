@@ -129,6 +129,17 @@
         if (data.generated) root.appendChild(el("p", "cur-stamp", "Last Refreshed " + stamp(data.generated)));
     }
 
+    // centre each icon on its real drawn bounds (the icons are drawn off-centre in their 100x100 boxes)
+    function centerIcons(scope) {
+        scope.querySelectorAll("g.cur-ic").forEach(function (g) {
+            try {
+                var b = g.getBBox();
+                if (!b.width) { return; }
+                g.setAttribute("transform", "translate(" + (400 - 3 * (b.x + b.width / 2)) + " " + (300 - 3 * (b.y + b.height / 2)) + ") scale(3)");
+            } catch (e) {}
+        });
+    }
+
     function linkCard(l) {
         var a = el("a", "cur-card cur-link");
         a.href = l.url;
@@ -136,9 +147,7 @@
         a.rel = "noopener noreferrer";
         var thumb = el("span", "cur-thumb");
         thumb.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-            '<path d="M0 470C150 430 250 510 400 470S650 430 800 480V600H0Z" fill="#355bf2" opacity=".08"/>' +
-            '<path d="M0 500C150 460 250 540 400 500S650 460 800 510" fill="none" stroke="#aee155" stroke-width="5" opacity=".8"/>' +
-            '<g transform="translate(250 110) scale(3)">' + (ICONS[l.icon] || "") + "</g></svg>";
+            '<g class="cur-ic" transform="translate(250 150) scale(3)">' + (ICONS[l.icon] || "") + "</g></svg>";
         a.appendChild(thumb);
         var body = el("span", "cur-body");
         body.appendChild(el("span", "cur-name", l.title));
@@ -155,7 +164,7 @@
         thumb.appendChild(el("span", "cur-thumb-label", "Game"));
         if (game.image) {
             var img = el("img");
-            img.src = abs(game.image);
+            img.src = abs(game.image) + "?v=3";
             img.alt = "";
             img.loading = "lazy";
             img.addEventListener("error", function () { img.remove(); });
@@ -333,6 +342,7 @@
                 var lg = el("div", "cur-grid cur-links");
                 grp.links.forEach(function (l) { lg.appendChild(linkCard(l)); });
                 root.appendChild(lg);
+                centerIcons(lg);
             });
             root.appendChild(el("p", "cur-stamp cur-note", "These are external websites that are not run by UpSTREAM. Please use caution and review each site before using it with students."));
             return;

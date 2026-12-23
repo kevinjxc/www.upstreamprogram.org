@@ -550,7 +550,7 @@ strong { font-weight: 500; color: var(--text); }
 .page-header {
     position: relative;
     isolation: isolate;
-    padding: clamp(.4rem, 1.5vw, 1.35rem) 0 clamp(4.5rem, 6vw, 5.5rem);
+    padding: clamp(.9rem, 2.4vw, 2rem) 0 clamp(4.5rem, 6vw, 5.5rem);
 }
 .page-header::after {
     content: "";
@@ -1671,3 +1671,20 @@ html[data-theme="dark"] .letters .letter:focus-visible b { box-shadow: 0 0 0 4px
     .menu a.item:not(.cta):hover { will-change: transform; }
     .menu a.item[aria-current="page"]:not(.cta) { will-change: transform; }
 }
+
+/* form prompts: a select showing its empty prompt ("Select", "Month", ...) matches the text-field placeholders */
+.field input::placeholder, .field textarea::placeholder { color: #8A90A0; opacity: 1; }
+.field select:has(option[value=""]:checked) { color: #8A90A0; }
+.field select option { color: var(--text); }
+html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder,
+html[data-theme="dark"] .field select:has(option[value=""]:checked) { color: #7B8294; }
+
+/* green cards get a green outline (not the blue-gray one), in resting and hover states */
+.letters .letter:nth-child(even):not(:hover),
+.perk-card:nth-child(even):not(.is-active),
+.contact-card:nth-child(even) { border-color: rgba(143, 196, 58, .5); }
+.perk-card:nth-child(even):not(.is-active):hover, .perk-card:nth-child(even):not(.is-active):focus-visible,
+.contact-card:nth-child(even):hover { border-color: #8FC43A; }
+html[data-theme="dark"] .letters .letter:nth-child(even):not(:hover),
+html[data-theme="dark"] .perk-card:nth-child(even):not(.is-active),
+html[data-theme="dark"] .contact-card:nth-child(even) { border-color: rgba(174, 225, 85, .3); }
