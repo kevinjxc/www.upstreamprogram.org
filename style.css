@@ -1737,3 +1737,10 @@ html .fact-list li:hover b, html .fact-list li:focus-visible b,
 html[data-theme="dark"] .letters .letter:hover b, html[data-theme="dark"] .letters .letter:focus-visible b,
 html[data-theme="dark"] .letters .letter:nth-child(n):hover b, html[data-theme="dark"] .letters .letter:nth-child(n):focus-visible b,
 html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-list li:focus-visible b { box-shadow: 0 0 0 0 transparent; }
+
+/* iPhone Safari picks the colour of the strip above the page from the sticky header's OWN background (it ignores the ::before layer),
+   so on phones give the header itself a real, theme-aware background. It is the same colour the bar already shows. */
+html { background-color: var(--bg); }
+@media (max-width: 860px) {
+    .site-header { background-color: var(--bg); }
+}
