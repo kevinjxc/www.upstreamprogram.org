@@ -1650,7 +1650,10 @@ html[data-theme="dark"] .btn-ghost:hover { background: rgba(138, 162, 255, .14);
 /* hover pop grows from the bottom edge, so the green underline stays level with the current page's */
 .menu a.item:not(.cta) { transform-origin: 50% 100%; }
 
-/* dark mode: only the ring around each STREAM letter circle is light gray */
+/* dark mode: the ring around each STREAM letter circle matches the card text color (both modes) */
+.letters .letter b,
+.letters .letter:hover b,
+.letters .letter:focus-visible b,
 html[data-theme="dark"] .letters .letter b,
 html[data-theme="dark"] .letters .letter:hover b,
 html[data-theme="dark"] .letters .letter:focus-visible b { box-shadow: 0 0 0 4px #F2F2F2; }
@@ -1688,3 +1691,41 @@ html[data-theme="dark"] .field select:has(option[value=""]:checked) { color: #7B
 html[data-theme="dark"] .letters .letter:nth-child(even):not(:hover),
 html[data-theme="dark"] .perk-card:nth-child(even):not(.is-active),
 html[data-theme="dark"] .contact-card:nth-child(even) { border-color: rgba(174, 225, 85, .3); }
+
+/* waves sit lower at the bottom of the form card (the card keeps its size; the extra is clipped by its rounded edge) */
+.form-card { overflow: clip; }
+.form-card::after { bottom: -1rem; }
+
+/* STREAM letter rings: blue cards get a brand-gray ring, green cards get a brand-black ring (both modes, all states) */
+html .letters .letter:nth-child(odd) b,
+html .letters .letter:nth-child(odd):hover b,
+html .letters .letter:nth-child(odd):focus-visible b { box-shadow: 0 0 0 4px #F2F2F2; }
+html .letters .letter:nth-child(even) b,
+html .letters .letter:nth-child(even):hover b,
+html .letters .letter:nth-child(even):focus-visible b { box-shadow: 0 0 0 4px #222222; }
+html[data-theme="dark"] .letters .letter:nth-child(odd) b,
+html[data-theme="dark"] .letters .letter:nth-child(odd):hover b,
+html[data-theme="dark"] .letters .letter:nth-child(odd):focus-visible b { box-shadow: 0 0 0 4px #F2F2F2; }
+html[data-theme="dark"] .letters .letter:nth-child(even) b,
+html[data-theme="dark"] .letters .letter:nth-child(even):hover b,
+html[data-theme="dark"] .letters .letter:nth-child(even):focus-visible b { box-shadow: 0 0 0 4px #222222; }
+
+/* STREAM letter circles and By the Numbers circles: absolutely no ring at rest; on hover/focus a ring appears
+   (brand black in light mode, light gray in dark mode). Delete this block to go back to no hover ring. */
+html .letters .letter b, html .fact-list li b,
+html[data-theme="dark"] .letters .letter b, html[data-theme="dark"] .fact-list li b,
+html .letters .letter:nth-child(n) b, html[data-theme="dark"] .letters .letter:nth-child(n) b { box-shadow: 0 0 0 0 transparent; transition: transform .3s ease, box-shadow .25s ease, background-color .3s ease, color .3s ease; }
+html .letters .letter:hover b, html .letters .letter:focus-visible b,
+html .letters .letter:nth-child(n):hover b, html .letters .letter:nth-child(n):focus-visible b,
+html .fact-list li:hover b, html .fact-list li:focus-visible b { box-shadow: 0 0 0 4px #222222; }
+html[data-theme="dark"] .letters .letter:hover b, html[data-theme="dark"] .letters .letter:focus-visible b,
+html[data-theme="dark"] .letters .letter:nth-child(n):hover b, html[data-theme="dark"] .letters .letter:nth-child(n):focus-visible b,
+html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-list li:focus-visible b { box-shadow: 0 0 0 4px #F2F2F2; }
+
+/* numbers circles: pop without the tilt, and keep the text crisp while it animates */
+.fact-list li[data-def] b { will-change: transform; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
+.fact-list li[data-def]:hover b, .fact-list li[data-def]:focus-visible b { transform: scale(1.08) translateZ(0); }
+
+/* STREAM letter circles: same tilt-free pop as the numbers circles */
+.letter b { will-change: transform; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
+.letter:hover b, .letter:focus-visible b { transform: scale(1.08) translateZ(0); }
