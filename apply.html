@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=443">
+    <link rel="stylesheet" href="style.css?v=444">
     <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -48,6 +48,17 @@
 
         <section class="section" style="padding-top:1rem">
             <div class="container">
+                <div class="perk-grid three">
+                    <button class="perk-card perk-pick" type="button" data-pick="STREAM Labs" data-target="#a-program">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.7 3h10.6A2 2 0 0019 18l-5-9V3M7.5 15h9"/></svg><small>In Person Workshops</small><span>STREAM Labs</span>
+                    </button>
+                    <button class="perk-card perk-pick" type="button" data-pick="LiveSTREAMs" data-target="#a-program">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><small>Online Workshops</small><span>LiveSTREAMs</span>
+                    </button>
+                    <button class="perk-card perk-pick" type="button" data-pick="Online Tutoring" data-target="#a-program">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13"/></svg><small>1:1 Mentorship</small><span>Online Tutoring</span>
+                    </button>
+                </div>
                 <div class="form-card">
                     <form class="site-form" data-google-form="https://docs.google.com/forms/d/e/1FAIpQLSczmOFrY4u20IncGlNjnjL1sUpjDsO_1pKZW22Q-H2HLNuJRA/formResponse" data-success="Thanks for applying! We'll be in touch soon. To submit another application, please start again." novalidate>
                         <input type="hidden" name="pageHistory" value="0">
