@@ -1723,9 +1723,9 @@ html[data-theme="dark"] .letters .letter:nth-child(n):hover b, html[data-theme="
 html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-list li:focus-visible b { box-shadow: 0 0 0 4px #F2F2F2; }
 
 /* numbers circles: pop without the tilt, and keep the text crisp while it animates */
-.fact-list li[data-def] b { will-change: transform; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
-.fact-list li[data-def]:hover b, .fact-list li[data-def]:focus-visible b { transform: scale(1.08) translateZ(0); }
+.fact-list li[data-def] b { -webkit-font-smoothing: antialiased; }
+.fact-list li[data-def]:hover b, .fact-list li[data-def]:focus-visible b { transform: scale(1.08); }
 
 /* STREAM letter circles: same tilt-free pop as the numbers circles */
-.letter b { will-change: transform; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
-.letter:hover b, .letter:focus-visible b { transform: scale(1.08) translateZ(0); }
+.letter b { -webkit-font-smoothing: antialiased; }
+.letter:hover b, .letter:focus-visible b { transform: scale(1.08); }
