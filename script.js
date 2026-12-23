@@ -1,3 +1,17 @@
+// iOS Safari tints the area above the page (status bar / top edge) from <meta name="theme-color">, so keep it in step with light/dark.
+// Replacing the tag (not just editing it) makes Safari repaint straight away instead of waiting for a refresh.
+function paintBrowserChrome() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const color = dark ? "#14161B" : "#F2F2F2";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+  const meta = document.createElement("meta");
+  meta.name = "theme-color";
+  meta.content = color;
+  document.head.appendChild(meta);
+  document.documentElement.style.backgroundColor = color;
+}
+paintBrowserChrome();
+
 document.documentElement.classList.add("js");
 
 // Mobile menu
@@ -115,6 +129,7 @@ if ("IntersectionObserver" in window) {
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
     sync();
+    paintBrowserChrome();
   });
   sync();
 })();
@@ -137,6 +152,7 @@ document.addEventListener("pointermove", (e) => {
     try { dark = localStorage.getItem("theme") === "dark"; } catch (e) {}
     const root = document.documentElement;
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    paintBrowserChrome();
     document.querySelectorAll(".theme-toggle").forEach((b) => {
       b.setAttribute("aria-pressed", dark);
       b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
