@@ -1563,3 +1563,9 @@ html[data-theme="dark"] .btn-ghost { background: rgba(255, 255, 255, .05); }
 html[data-theme="dark"] .letter:hover b, html[data-theme="dark"] .letter:focus-visible b { box-shadow: 0 0 0 4px rgba(29, 32, 41, .8); }
 /* three contact cards fit in one row only on wider screens; otherwise they stack so the email never gets cut off */
 @media (max-width: 1099px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* navbar Apply button: green glow on hover (only this button) */
+.menu a.item.cta { transition: color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.menu a.item.cta:hover, .menu a.item.cta:focus-visible { color: #fff; background: var(--blue); box-shadow: 0 0 16px 2px rgba(174, 225, 85, .65); }
+.menu a.item.cta[aria-current="page"]:hover { color: var(--ink); background: var(--lime); }
+.menu a.item.cta[aria-current="page"]:hover { box-shadow: 0 0 16px 2px rgba(174, 225, 85, .65); }
