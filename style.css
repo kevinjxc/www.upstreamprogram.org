@@ -1569,3 +1569,74 @@ html[data-theme="dark"] .letter:hover b, html[data-theme="dark"] .letter:focus-v
 .menu a.item.cta:hover, .menu a.item.cta:focus-visible { color: #fff; background: var(--blue); box-shadow: 0 0 16px 2px rgba(174, 225, 85, .65); }
 .menu a.item.cta[aria-current="page"]:hover { color: var(--ink); background: var(--lime); }
 .menu a.item.cta[aria-current="page"]:hover { box-shadow: 0 0 16px 2px rgba(174, 225, 85, .65); }
+
+/* ============ review pass ============ */
+
+/* dark mode: the blue waves were nearly invisible, so they use a lighter blue and are a bit stronger */
+html[data-theme="dark"] { --side-lines: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 640' preserveAspectRatio='none' fill='none' stroke-linecap='round'><path d='M820 -20 C 640 10, 560 200, 400 270 S 140 330, -40 250' stroke='%238AA2FF' stroke-opacity='.16' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 14 C 640 44, 560 234, 400 304 S 140 364, -40 284' stroke='%238AA2FF' stroke-opacity='.23' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 48 C 640 78, 560 268, 400 338 S 140 398, -40 318' stroke='%238AA2FF' stroke-opacity='.30' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 82 C 640 112, 560 302, 400 372 S 140 432, -40 352' stroke='%238AA2FF' stroke-opacity='.39' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 116 C 640 146, 560 336, 400 406 S 140 466, -40 386' stroke='%238AA2FF' stroke-opacity='.51' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M820 190 C 640 220, 560 410, 400 480 S 140 540, -40 460' stroke='%23AEE155' stroke-opacity='.4' stroke-width='2' vector-effect='non-scaling-stroke'/></svg>"); --stream-lines: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -30 1440 190' preserveAspectRatio='none' fill='none' stroke-linecap='round'><path d='M-20 120 C 260 20, 480 170, 760 80 S 1160 10, 1460 70' stroke='%238AA2FF' stroke-opacity='.51' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 100 C 240 10, 460 150, 740 60 S 1140 -10, 1460 50' stroke='%238AA2FF' stroke-opacity='.32' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 80 C 220 0, 440 130, 720 40 S 1120 -30, 1460 30' stroke='%238AA2FF' stroke-opacity='.21' stroke-width='2' vector-effect='non-scaling-stroke'/><path d='M-20 140 C 280 40, 500 190, 780 100 S 1180 30, 1460 90' stroke='%23AEE155' stroke-opacity='.7' stroke-width='2.5' vector-effect='non-scaling-stroke'/></svg>"); }
+
+/* navbar: never blurry, a solid gray bar once you scroll (desktop; phones already use a flat bar) */
+@media (min-width: 861px) {
+    .site-header::before {
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        -webkit-mask-image: none; mask-image: none;
+        inset: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+}
+/* the name in the top left never breaks onto two lines */
+.brand { white-space: nowrap; flex: none; }
+
+/* form boxes keep their wave along the bottom */
+.form-card::after { display: block; }
+.form-card { padding-bottom: 5rem; }
+
+/* dark mode: easier-to-see hamburger and About Us button */
+html[data-theme="dark"] .bar { background: var(--blue-text); }
+html[data-theme="dark"] .btn-ghost { color: #C5D1FF; border-color: rgba(197, 209, 255, .6); }
+html[data-theme="dark"] .btn-ghost:hover { background: rgba(138, 162, 255, .14); border-color: #C5D1FF; }
+
+/* STREAM letters on phones: two rows of three, so the blue and lime alternate across and down */
+@media (max-width: 860px) {
+    .letters { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .letter { padding: 1rem .25rem .9rem; font-size: .8rem; gap: .5rem; }
+    .letter b { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; }
+    /* pop-ups stay on screen: left column opens to the right, right column opens to the left */
+    .letter::after { width: min(14rem, calc(100vw - 3rem)); }
+    .letter:nth-child(3n + 1)::after { left: 0; right: auto; transform: translate(0, 6px); }
+    .letter:nth-child(3n + 1):hover::after, .letter:nth-child(3n + 1):focus-visible::after { transform: none; }
+    .letter:nth-child(3n)::after { left: auto; right: 0; transform: translate(0, 6px); }
+    .letter:nth-child(3n):hover::after, .letter:nth-child(3n):focus-visible::after { transform: none; }
+    .fact-list li[data-def]::after { max-width: calc(100vw - 4rem); }
+}
+
+/* volunteer / resources cards: pop-ups never run off the screen */
+@media (max-width: 64rem) and (min-width: 40.01rem) {
+    .perk-card[data-def]:nth-child(odd)::after { left: 0; right: auto; transform: translate(0, 6px); }
+    .perk-card[data-def]:nth-child(odd):hover::after, .perk-card[data-def]:nth-child(odd):focus-visible::after { transform: none; }
+    .perk-card[data-def]:nth-child(even)::after { left: auto; right: 0; transform: translate(0, 6px); }
+    .perk-card[data-def]:nth-child(even):hover::after, .perk-card[data-def]:nth-child(even):focus-visible::after { transform: none; }
+}
+@media (max-width: 40rem) {
+    .perk-card[data-def]::after, .perk-card[data-def]:first-child::after, .perk-card[data-def]:last-child::after,
+    .perk-card[data-def]:nth-child(odd)::after, .perk-card[data-def]:nth-child(even)::after {
+        left: 0; right: 0; width: auto; max-width: none; transform: translate(0, 6px);
+    }
+    .perk-card[data-def]:hover::after, .perk-card[data-def]:focus-visible::after,
+    .perk-card[data-def]:first-child:hover::after, .perk-card[data-def]:last-child:hover::after { transform: none; }
+}
+
+/* By the Numbers on phones: less dense */
+@media (max-width: 860px) {
+    .panel { padding: 1.75rem 1.5rem; }
+    .fact-list { gap: 1.25rem; }
+    .fact-list li { gap: 1.1rem; line-height: 1.55; align-items: center; }
+    .fact-list b { flex: none; }
+}
+@media (max-width: 860px) {
+    .panel { padding: 2rem 1.5rem; }
+    .fact-list { gap: 1.7rem; }
+    .fact-list b { width: 3.6rem; height: 3.6rem; }
+}
+
+/* navbar text sits exactly in the middle of the bar */
+@media (min-width: 861px) { .brand, .menu ul { top: 0; } }
