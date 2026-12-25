@@ -1808,3 +1808,7 @@ html[data-theme="dark"] .menu a.item.cta[aria-current="page"]:hover { background
 /* dark mode: blue and lime are softer everywhere they are used as fills (circles, active tabs and cards, accents), matching the buttons.
    undo: delete this block (or restore scratchpad/pre_softcircles_style.css) */
 html[data-theme="dark"] { --blue: #2C46AE; --lime: #A3D14E; }
+
+/* Safari: no rubber-band stretch at the top/bottom of the page, so no gray/black strip can show past the footer.
+   (delete this line to get the bounce back) */
+html, body { overscroll-behavior-y: none; }

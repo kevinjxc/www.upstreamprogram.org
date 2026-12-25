@@ -29,6 +29,17 @@ function paintBrowserChrome() {
   paintCanvas();
   // iOS Safari only re-samples the colour of the strip above the page when the page scrolls, so give it a 1px scroll and put it back.
   if (paintBrowserChrome.ready) {
+    // password page: the page can't scroll (so the nudge below does nothing), but the fixed password layer covers the top edge.
+    // Taking that layer out of the page and putting it straight back makes Safari re-read its colour for the strip above the page.
+    const gate = document.querySelector(".gate");
+    if (gate && gate.parentNode) {
+      requestAnimationFrame(() => {
+        const parent = gate.parentNode, next = gate.nextSibling;
+        if (!parent) return;
+        parent.removeChild(gate);
+        requestAnimationFrame(() => parent.insertBefore(gate, next));
+      });
+    }
     const y = window.scrollY;
     requestAnimationFrame(() => {
       window.scrollTo({ top: y + 1, behavior: "instant" });
@@ -165,7 +176,7 @@ if ("IntersectionObserver" in window) {
   btn.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") !== "dark";
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    try { sessionStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
     sync();
     paintBrowserChrome();
   });
@@ -186,8 +197,10 @@ document.addEventListener("pointermove", (e) => {
 // keep the chosen theme when a page comes back from the back/forward cache (swiping back) or another tab changes it
 (() => {
   const apply = () => {
-    let dark = false;
-    try { dark = localStorage.getItem("theme") === "dark"; } catch (e) {}
+    let saved = null;
+    try { saved = sessionStorage.getItem("theme"); } catch (e) {}
+    // a choice made with the toggle lasts for this visit only (this tab); otherwise the page follows the device's light/dark setting
+    const dark = saved === "dark" || (saved !== "light" && !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
     const root = document.documentElement;
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     paintBrowserChrome();
@@ -198,6 +211,12 @@ document.addEventListener("pointermove", (e) => {
   };
   window.addEventListener("pageshow", (e) => { if (e.persisted) apply(); });
   window.addEventListener("storage", (e) => { if (e.key === "theme") apply(); });
+  // if the device switches between light and dark (for example automatically at sunset) and no choice was saved here, follow it live
+  if (window.matchMedia) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const follow = () => { let saved = null; try { saved = sessionStorage.getItem("theme"); } catch (e) {} if (!saved) apply(); };
+    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+  }
 })();
 
 // STREAM letters: tell each card where it sits inside the row so one gradient can span all six
