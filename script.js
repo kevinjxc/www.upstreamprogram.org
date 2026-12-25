@@ -152,16 +152,41 @@ if ("IntersectionObserver" in window) {
   };
   btn.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") !== "dark";
-    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
-    sync();
-    paintBrowserChrome();
-    // Safari only re-reads the colour of the strip above the page when a page loads, so on phone-width screens reload right away
-    // (the page comes back in the new mode at the same scroll position). Skipped if something has been typed into a form, so nothing is lost.
-    if (window.matchMedia("(max-width: 860px)").matches) {
-      const typed = Array.from(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea"))
-        .some((f) => f.value && f.value.trim());
-      if (!typed) location.reload();
+    // Safari only re-reads the colour of the strip above the page when a page loads, so on phone-width screens the page reloads in the new mode.
+    // Skipped if something has been typed into a form, so nothing is lost.
+    const typed = Array.from(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea"))
+      .some((f) => f.value && f.value.trim());
+    if (window.matchMedia("(max-width: 860px)").matches && !typed) {
+      // soft dissolve: the page fades into the new mode's flat colour, reloads, and the new page fades in from it
+      const veil = document.createElement("div");
+      veil.style.cssText = "position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;transition:opacity .5s ease;background:" + (dark ? "#14161B" : "#F2F2F2");
+      document.body.appendChild(veil);
+      requestAnimationFrame(() => { veil.style.opacity = "1"; });
+      setTimeout(() => {
+        try { sessionStorage.setItem("themeFade", "1"); } catch (e) {}
+        location.reload();
+      }, 520);
+      return;
+    }
+    const swap = () => {
+      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      sync();
+      paintBrowserChrome();
+    };
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm && document.startViewTransition) {
+      // whole-page crossfade from the old look to the new one (gradients and images included)
+      root.classList.add("theme-vt");
+      const vt = document.startViewTransition(swap);
+      vt.finished.finally(() => root.classList.remove("theme-vt"));
+    } else if (!calm) {
+      // older browsers: fade the colours instead
+      root.classList.add("theme-switching");
+      swap();
+      setTimeout(() => root.classList.remove("theme-switching"), 700);
+    } else {
+      swap();
     }
   });
   sync();

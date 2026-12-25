@@ -1875,3 +1875,15 @@ html { background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 50%, var(--
 @supports (-webkit-touch-callout: none) {
     html { background: var(--bg); }
 }
+
+/* after a phone theme switch the page reloads: its content fades in from the flat page colour */
+html.theme-fade-in body { opacity: 0; animation: themefadein .5s ease .05s forwards; }
+@keyframes themefadein { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.theme-fade-in body { opacity: 1; animation: none; } }
+
+/* switching light/dark on larger screens: a slow whole-page crossfade */
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease-in-out; }
+/* fallback for browsers without view transitions */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease, box-shadow .5s ease !important;
+}
