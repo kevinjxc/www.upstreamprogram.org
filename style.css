@@ -1661,7 +1661,7 @@ html[data-theme="dark"] .letters .letter:focus-visible b { box-shadow: 0 0 0 4px
 /* underline is its own layer, counter-scaled so it never moves or grows when the link pops on hover */
 .menu a.item:not(.cta) { position: relative; box-shadow: none !important; }
 .menu a.item:not(.cta)::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
     background: var(--lime); opacity: 0; transform-origin: 50% 100%;
 }
 .menu a.item:not(.cta):hover::after, .menu a.item[aria-current="page"]:not(.cta)::after { opacity: 1; }
@@ -1827,4 +1827,24 @@ main::after {
 @media (max-width: 860px) {
     .hero h1 { line-height: 1.2; }
     .page-header h1 { line-height: 1.22; }
+}
+
+/* navbar underline swipes: it wipes in from the left on hover and wipes out to the right when you leave;
+   the current page's bar is always there and swipes in once when the page loads (desktop only; phones keep their solid bar) */
+.menu a.item:not(.cta)::after {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: 100% 100%;
+    transition: transform .26s cubic-bezier(.4, 0, .2, 1);
+}
+.menu a.item:not(.cta):hover::after {
+    transform: scale(calc(1 / 1.05));
+    transform-origin: 0 100%;
+}
+.menu a.item[aria-current="page"]:not(.cta)::after { transform: scale(1); transform-origin: 0 100%; animation: navswipe .4s .08s cubic-bezier(.4, 0, .2, 1) both; }
+.menu a.item[aria-current="page"]:not(.cta):hover::after { transform: scale(calc(1 / 1.05)); }
+@keyframes navswipe { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+    .menu a.item:not(.cta)::after { transition: none; }
+    .menu a.item[aria-current="page"]:not(.cta)::after { animation: none; }
 }
