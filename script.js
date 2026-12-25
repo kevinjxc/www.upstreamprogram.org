@@ -1,23 +1,4 @@
-// The area revealed when you pull past the top or bottom of the page is painted with the <html> background.
-// Past the top it should match the page; past the bottom it should match the footer.
-function paintCanvas() {
-  const root = document.documentElement;
-  const dark = root.getAttribute("data-theme") === "dark";
-  const footer = document.querySelector(".site-footer");
-  const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-  root.style.backgroundColor = atBottom && footer ? getComputedStyle(footer).backgroundColor : (dark ? "#14161B" : "#F2F2F2");
-}
-let canvasQueued = false;
-const queueCanvas = () => {
-  if (canvasQueued) return;
-  canvasQueued = true;
-  requestAnimationFrame(() => { canvasQueued = false; paintCanvas(); });
-};
-window.addEventListener("scroll", queueCanvas, { passive: true });
-window.addEventListener("resize", queueCanvas, { passive: true });
-
-// iOS Safari tints the area above the page (status bar / top edge) from <meta name="theme-color">, so keep it in step with light/dark.
-// Replacing the tag (not just editing it) makes Safari repaint straight away instead of waiting for a refresh.
+// Keep the browser's own tint (iOS top strip / address bar colour) in step with light/dark.
 function paintBrowserChrome() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   const color = dark ? "#14161B" : "#F2F2F2";
@@ -26,29 +7,25 @@ function paintBrowserChrome() {
   meta.name = "theme-color";
   meta.content = color;
   document.head.appendChild(meta);
-  paintCanvas();
-  // iOS Safari only re-samples the colour of the strip above the page when the page scrolls, so give it a 1px scroll and put it back.
-  if (paintBrowserChrome.ready) {
-    // password page: the page can't scroll (so the nudge below does nothing), but the fixed password layer covers the top edge.
-    // Taking that layer out of the page and putting it straight back makes Safari re-read its colour for the strip above the page.
-    const gate = document.querySelector(".gate");
-    if (gate && gate.parentNode) {
-      requestAnimationFrame(() => {
-        const parent = gate.parentNode, next = gate.nextSibling;
-        if (!parent) return;
-        parent.removeChild(gate);
-        requestAnimationFrame(() => parent.insertBefore(gate, next));
-      });
-    }
-    const y = window.scrollY;
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: y + 1, behavior: "instant" });
-      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
-    });
-  }
 }
 paintBrowserChrome();
-paintBrowserChrome.ready = true;
+
+
+// iPhone/iPad only: while the page is stretched past an end, colour the stretched area (page colour at the top, footer colour at the bottom)
+if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none")) {
+  const root = document.documentElement;
+  const tint = () => {
+    const f = document.querySelector(".site-footer");
+    return f ? getComputedStyle(f).backgroundColor : "";
+  };
+  const paintEnds = () => {
+    const y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+    if (y < 0) root.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
+    else if (y > max) root.style.backgroundColor = tint();
+    else root.style.backgroundColor = "";
+  };
+  window.addEventListener("scroll", paintEnds, { passive: true });
+}
 
 document.documentElement.classList.add("js");
 
@@ -179,6 +156,13 @@ if ("IntersectionObserver" in window) {
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
     sync();
     paintBrowserChrome();
+    // Safari only re-reads the colour of the strip above the page when a page loads, so on phone-width screens reload right away
+    // (the page comes back in the new mode at the same scroll position). Skipped if something has been typed into a form, so nothing is lost.
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      const typed = Array.from(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea"))
+        .some((f) => f.value && f.value.trim());
+      if (!typed) location.reload();
+    }
   });
   sync();
 })();

@@ -1813,8 +1813,6 @@ html[data-theme="dark"] { --blue: #2C46AE; --lime: #A3D14E; }
    - past the bottom: the footer's colour (the footer paints its colour a screen's height below itself; script.js also sets the page background to the footer colour at the very bottom)
    - past the top: the page colour (the header's solid layer reaches up above the page) */
 html, body { overscroll-behavior-y: auto; }
-.site-footer { box-shadow: 0 100vh 0 0 var(--tint); }
-.site-header::before { top: -100vh; }
 
 /* pulling the page down past the top: Safari fills the stretched area with one flat colour, so the page's colour washes now fade out
    to that same flat colour right at the very top edge. Result: the stretched area continues the page with no visible seam. */
@@ -1868,3 +1866,12 @@ html[data-theme="dark"] .stat:nth-child(2) .num,
 html[data-theme="dark"] .stat:nth-child(3) .num { color: #B3C3FF; text-shadow: 0 2px 14px rgba(138, 162, 255, .35); }
 html[data-theme="dark"] .stat:nth-child(2) .label,
 html[data-theme="dark"] .stat:nth-child(3) .label { color: #DDE3F5; }
+
+
+/* pulling the page past its ends: the root background is fixed to the screen, top half = page colour, bottom half = footer colour.
+   The page itself covers it, so it only shows in the stretched area: page colour above the top, footer colour below the bottom. */
+html { background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 50%, var(--tint) 50%, var(--tint) 100%) fixed; }
+/* iPhone/iPad Safari ignores fixed backgrounds, so there the stretched area is coloured by script.js instead (page colour at the top, footer colour at the bottom) */
+@supports (-webkit-touch-callout: none) {
+    html { background: var(--bg); }
+}
