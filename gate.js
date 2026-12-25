@@ -86,7 +86,10 @@
                 var root = document.documentElement;
                 var dark = root.getAttribute("data-theme") !== "dark";
                 if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-                try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (err) {}
+                try {
+                    sessionStorage.setItem("theme", dark ? "dark" : "light");
+                    sessionStorage.setItem("themeSys", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                } catch (err) {}
                 [copy, themeBtn].forEach(function (b) {
                     b.setAttribute("aria-pressed", dark);
                     b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");

@@ -1,11 +1,12 @@
 // The area revealed when you pull past the top or bottom of the page is painted with the <html> background.
 // Past the top it should match the page; past the bottom it should match the footer.
+// It switches at the halfway point (body covers it there), so a fast scroll never reaches the bottom before the colour has changed.
 function paintCanvas() {
   const root = document.documentElement;
   const dark = root.getAttribute("data-theme") === "dark";
   const footer = document.querySelector(".site-footer");
-  const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-  root.style.backgroundColor = atBottom && footer ? getComputedStyle(footer).backgroundColor : (dark ? "#14161B" : "#F2F2F2");
+  const nearBottom = window.scrollY * 2 >= root.scrollHeight - window.innerHeight;
+  root.style.backgroundColor = nearBottom && footer ? getComputedStyle(footer).backgroundColor : (dark ? "#14161B" : "#F2F2F2");
 }
 let canvasQueued = false;
 const queueCanvas = () => {
