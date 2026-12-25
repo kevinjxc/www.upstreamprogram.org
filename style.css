@@ -1848,3 +1848,23 @@ main::after {
     .menu a.item:not(.cta)::after { transition: none; }
     .menu a.item[aria-current="page"]:not(.cta)::after { animation: none; }
 }
+
+/* dark mode: the two plain stat boxes get a little depth (soft top-left light, a faint top edge, and a gentle shadow) so they don't look flat */
+html[data-theme="dark"] .stat:nth-child(2),
+html[data-theme="dark"] .stat:nth-child(3) {
+    background: linear-gradient(155deg, #272C3B 0%, #1D2029 55%, #181B23 100%);
+    border-color: rgba(138, 162, 255, .22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 22px -14px rgba(0, 0, 0, .7);
+}
+
+/* dark mode stats, stronger: clearer box shading and brighter text */
+html[data-theme="dark"] .stat:nth-child(2),
+html[data-theme="dark"] .stat:nth-child(3) {
+    background: linear-gradient(150deg, #384160 0%, #262C42 45%, #191C27 100%);
+    border-color: rgba(138, 162, 255, .38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -24px 36px -28px rgba(0, 0, 0, .55), 0 16px 28px -14px rgba(0, 0, 0, .85);
+}
+html[data-theme="dark"] .stat:nth-child(2) .num,
+html[data-theme="dark"] .stat:nth-child(3) .num { color: #B3C3FF; text-shadow: 0 2px 14px rgba(138, 162, 255, .35); }
+html[data-theme="dark"] .stat:nth-child(2) .label,
+html[data-theme="dark"] .stat:nth-child(3) .label { color: #DDE3F5; }
