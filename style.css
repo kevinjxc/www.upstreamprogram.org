@@ -1744,3 +1744,67 @@ html { background-color: var(--bg); }
 @media (max-width: 860px) {
     .site-header { background-color: var(--bg); }
 }
+
+
+/* ---- round: dark-mode brand blue a touch softer, solid gate background, footer overscroll ---- */
+/* dark mode: the big blue surfaces (footer, ready-to-join band, stats, active cards, buttons) are a little less bright */
+/* dark mode, different approach: keep the brand blue (#355BF2) for buttons and circles, and make the big blue surfaces deep navy instead of bright blue */
+html[data-theme="dark"] { --tint: #1F2858; }
+html[data-theme="dark"] .cta-band, html[data-theme="dark"] .stat:first-child { background: #1F2858; }
+html[data-theme="dark"] .site-footer::before { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0 46 C 240 -4, 480 84, 760 42 S 1200 -2, 1440 40 L1440 80 L0 80 Z' fill='%231F2858'/><path d='M0 46 C 240 -4, 480 84, 760 42 S 1200 -2, 1440 40' fill='none' stroke='%23AEE155' stroke-opacity='.7' stroke-width='2.5' vector-effect='non-scaling-stroke'/></svg>") bottom / 100% 100% no-repeat; }
+html[data-theme="dark"] .cta-band::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231F2858%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%231F2858%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231F2858%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2034%20C%20160%204%2C%20330%2058%2C%20560%2030%20S%20960%202%2C%201200%2026%20L1200%2061%20L0%2061%20Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M0%2034%20C%20160%204%2C%20330%2058%2C%20560%2030%20S%20960%202%2C%201200%2026%22%20fill%3D%22none%22%20stroke%3D%22%23AEE155%22%20stroke-width%3D%223%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") bottom / 100% 100% no-repeat; }
+
+/* password screen: the fixed layer itself carries a plain solid colour (Safari reads that for the top strip); the glows move to a child layer */
+.gate { background: var(--bg) !important; isolation: isolate; }
+.gate::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(34rem 26rem at 98% 0%, rgba(53, 91, 242, .3), transparent 70%),
+        radial-gradient(34rem 34rem at 0% 12%, rgba(174, 225, 85, .36), transparent 70%),
+        radial-gradient(36rem 28rem at 100% 100%, rgba(174, 225, 85, .38), transparent 70%),
+        radial-gradient(30rem 24rem at 0% 100%, rgba(53, 91, 242, .24), transparent 70%);
+}
+html[data-theme="dark"] .gate { background: var(--bg) !important; }
+html[data-theme="dark"] .gate::before { background: radial-gradient(46rem 38rem at 100% 0%, rgba(53, 91, 242, 0.3) 0%, rgba(53, 91, 242, 0.216) 15%, rgba(53, 91, 242, 0.135) 32%, rgba(53, 91, 242, 0.072) 50%, rgba(53, 91, 242, 0.027) 70%, rgba(53, 91, 242, 0.0) 100%),
+        radial-gradient(44rem 46rem at 0% 8%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
+        radial-gradient(48rem 40rem at 100% 100%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
+        radial-gradient(42rem 34rem at 0% 100%, rgba(53, 91, 242, 0.28) 0%, rgba(53, 91, 242, 0.202) 15%, rgba(53, 91, 242, 0.126) 32%, rgba(53, 91, 242, 0.067) 50%, rgba(53, 91, 242, 0.025) 70%, rgba(53, 91, 242, 0.0) 100%); }
+
+/* section titles inside form boxes and info panels ("Contact", "Attendance", "What Is STREAM?" ...): a touch larger, and in dark mode
+   the same bright text color as the labels below them (the periwinkle read dimmer than the white fields) */
+.form-heading, .panel h3 { font-size: 1.3rem; font-weight: 600; }
+html[data-theme="dark"] .form-heading, html[data-theme="dark"] .panel h3 { color: var(--text); }
+
+/* dark mode: the green stat is a deep green tile (like the other green cards) instead of a bright lime block */
+html[data-theme="dark"] .stat:last-child { background: #2A3320; border-color: rgba(174, 225, 85, .3); }
+html[data-theme="dark"] .stat:last-child .num { color: var(--lime); }
+html[data-theme="dark"] .stat:last-child .label { color: var(--text); }
+
+/* game covers have no baked-in background any more: they sit on the same flat thumb color as the other cards (navy in dark mode) */
+.cur-game .cur-thumb img { background: transparent; }
+html[data-theme="dark"] .cur-thumb { background: #252D4D; }
+.cur-thumb:has(img) .cur-thumb-label { display: none; } /* the "Game" fallback text only shows if the cover fails to load */
+
+/* dark mode: blue buttons (Apply for Free, Send Message, nav Apply, Unlock, ...) are a softer blue; circles and other blue stay as they are */
+html[data-theme="dark"] .btn:not(.btn-ghost):not(.btn-lime):not(.btn-outline-light),
+html[data-theme="dark"] .btn:not(.btn-ghost):not(.btn-lime):not(.btn-outline-light):hover,
+html[data-theme="dark"] .menu a.item.cta:not([aria-current="page"]),
+html[data-theme="dark"] .menu a.item.cta:not([aria-current="page"]):hover,
+html[data-theme="dark"] .menu a.item.cta:not([aria-current="page"]):focus-visible,
+html[data-theme="dark"] .gate-go { background: #2C46AE; border-color: #2C46AE; }
+
+/* dark mode: lime buttons ("Apply Now", the nav Apply on the Apply page) are a softer green too */
+html[data-theme="dark"] .btn-lime,
+html[data-theme="dark"] .btn-lime:hover,
+html[data-theme="dark"] .menu a.item.cta[aria-current="page"],
+html[data-theme="dark"] .menu a.item.cta[aria-current="page"]:hover { background: #A3D14E; border-color: #A3D14E; }
+
+/* headings a little smaller (hero and page titles) */
+.hero h1 { font-size: clamp(2.55rem, 5.28vw, 4.25rem); }
+.page-header h1 { font-size: clamp(2.35rem, 5.02vw, 3.95rem); }
+.hero h1 { line-height: 1.04; }
+.page-header h1 { line-height: 1.06; }
+
+/* dark mode: blue and lime are softer everywhere they are used as fills (circles, active tabs and cards, accents), matching the buttons.
+   undo: delete this block (or restore scratchpad/pre_softcircles_style.css) */
+html[data-theme="dark"] { --blue: #2C46AE; --lime: #A3D14E; }

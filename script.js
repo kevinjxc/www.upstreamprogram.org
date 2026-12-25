@@ -1,3 +1,21 @@
+// The area revealed when you pull past the top or bottom of the page is painted with the <html> background.
+// Past the top it should match the page; past the bottom it should match the footer.
+function paintCanvas() {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") === "dark";
+  const footer = document.querySelector(".site-footer");
+  const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  root.style.backgroundColor = atBottom && footer ? getComputedStyle(footer).backgroundColor : (dark ? "#14161B" : "#F2F2F2");
+}
+let canvasQueued = false;
+const queueCanvas = () => {
+  if (canvasQueued) return;
+  canvasQueued = true;
+  requestAnimationFrame(() => { canvasQueued = false; paintCanvas(); });
+};
+window.addEventListener("scroll", queueCanvas, { passive: true });
+window.addEventListener("resize", queueCanvas, { passive: true });
+
 // iOS Safari tints the area above the page (status bar / top edge) from <meta name="theme-color">, so keep it in step with light/dark.
 // Replacing the tag (not just editing it) makes Safari repaint straight away instead of waiting for a refresh.
 function paintBrowserChrome() {
@@ -8,7 +26,7 @@ function paintBrowserChrome() {
   meta.name = "theme-color";
   meta.content = color;
   document.head.appendChild(meta);
-  document.documentElement.style.backgroundColor = color;
+  paintCanvas();
   // iOS Safari only re-samples the colour of the strip above the page when the page scrolls, so give it a 1px scroll and put it back.
   if (paintBrowserChrome.ready) {
     const y = window.scrollY;
@@ -49,6 +67,17 @@ if (header) {
 // Footer year
 document.querySelectorAll(".current-year").forEach((el) => {
   el.textContent = new Date().getFullYear();
+});
+
+
+// Photos: fetch every slideshow/feature photo right after the page itself has loaded, so they are already there by the time you scroll or a slide changes
+window.addEventListener("load", () => {
+  document.querySelectorAll("main img").forEach((img) => {
+    if (img.complete) return;
+    const pre = new Image();
+    pre.decoding = "async";
+    pre.src = img.currentSrc || img.src;
+  });
 });
 
 // Slideshows: <div class="frame slideshow"> with <img> children

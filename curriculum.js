@@ -164,7 +164,7 @@
         thumb.appendChild(el("span", "cur-thumb-label", "Game"));
         if (game.image) {
             var img = el("img");
-            img.src = abs(game.image) + "?v=3";
+            img.src = abs(game.image) + "?v=5";
             img.alt = "";
             img.loading = "lazy";
             img.addEventListener("error", function () { img.remove(); });
