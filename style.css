@@ -1822,3 +1822,9 @@ main::after {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9rem);
     mask-image: linear-gradient(to bottom, transparent 0, #000 9rem);
 }
+
+/* phones: a little more space between the lines of the main headings */
+@media (max-width: 860px) {
+    .hero h1 { line-height: 1.2; }
+    .page-header h1 { line-height: 1.22; }
+}
