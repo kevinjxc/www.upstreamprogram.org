@@ -1809,6 +1809,16 @@ html[data-theme="dark"] .menu a.item.cta[aria-current="page"]:hover { background
    undo: delete this block (or restore scratchpad/pre_softcircles_style.css) */
 html[data-theme="dark"] { --blue: #2C46AE; --lime: #A3D14E; }
 
-/* Safari: no rubber-band stretch at the top/bottom of the page, so no gray/black strip can show past the footer.
-   (delete this line to get the bounce back) */
-html, body { overscroll-behavior-y: none; }
+/* The springy pull past the top/bottom of the page is back. What shows in the stretched area:
+   - past the bottom: the footer's colour (the footer paints its colour a screen's height below itself; script.js also sets the page background to the footer colour at the very bottom)
+   - past the top: the page colour (the header's solid layer reaches up above the page) */
+html, body { overscroll-behavior-y: auto; }
+.site-footer { box-shadow: 0 100vh 0 0 var(--tint); }
+.site-header::before { top: -100vh; }
+
+/* pulling the page down past the top: Safari fills the stretched area with one flat colour, so the page's colour washes now fade out
+   to that same flat colour right at the very top edge. Result: the stretched area continues the page with no visible seam. */
+main::after {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9rem);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9rem);
+}
