@@ -31,6 +31,29 @@ paintBrowserChrome();
   window.__setEdge = () => { last = ""; setEdge(); };
 })();
 
+// Safari only re-reads the colour behind its top status area and bottom toolbar when something at those edges changes or the page scrolls.
+// After a theme switch: put real opaque strips at both edges for a moment and nudge the scroll by a pixel and back.
+function nudgeSafariBars() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#F2F2F2";
+  document.querySelectorAll(".edge-temp").forEach((e) => e.remove());
+  ["top", "bottom"].forEach((side) => {
+    const s = document.createElement("div");
+    s.className = "edge-temp";
+    s.setAttribute("aria-hidden", "true");
+    s.style.cssText = "position:fixed;left:0;right:0;" + side + ":0;height:14px;z-index:2147483646;pointer-events:none;background-color:" + bg;
+    document.body.appendChild(s);
+  });
+  const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max > 2) {
+    const d = y > 1 ? -1 : 1;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: y + d, behavior: "instant" });
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+    });
+  }
+  setTimeout(() => document.querySelectorAll(".edge-temp").forEach((e) => e.remove()), 1400);
+}
+
 // Real opaque strip at the very top edge (iOS 26 Safari tints its status bar from it). Replaced, not edited, so Safari samples it again.
 function refreshEdgeStrip() {
   document.querySelectorAll(".edge-top").forEach((e) => e.remove());
@@ -170,6 +193,7 @@ if ("IntersectionObserver" in window) {
       if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
       sync();
       paintBrowserChrome();
+      nudgeSafariBars();
     };
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm && document.startViewTransition) {
