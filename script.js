@@ -3,6 +3,7 @@ function paintBrowserChrome() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   const color = dark ? "#14161B" : "#F2F2F2";
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+  if (typeof refreshEdgeStrip === "function" && document.body) refreshEdgeStrip();
   const meta = document.createElement("meta");
   meta.name = "theme-color";
   meta.content = color;
@@ -10,21 +11,33 @@ function paintBrowserChrome() {
 }
 paintBrowserChrome();
 
-
-// iPhone/iPad only: while the page is stretched past an end, colour the stretched area (page colour at the top, footer colour at the bottom)
-if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none")) {
+// Colour of the stretched area when the page is pulled past an end: page colour in the top half, footer colour in the bottom half.
+// (Safari fills that area with one solid colour from html/body, so the variable is switched as you scroll.)
+(function () {
   const root = document.documentElement;
-  const tint = () => {
-    const f = document.querySelector(".site-footer");
-    return f ? getComputedStyle(f).backgroundColor : "";
+  let last = "";
+  const setEdge = () => {
+    const max = Math.max(1, root.scrollHeight - window.innerHeight);
+    const v = (window.scrollY / max) > 0.5 ? "var(--tint)" : "var(--bg)";
+    if (v !== last) { root.style.setProperty("--edge", v); last = v; }
   };
-  const paintEnds = () => {
-    const y = window.scrollY, max = root.scrollHeight - window.innerHeight;
-    if (y < 0) root.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
-    else if (y > max) root.style.backgroundColor = tint();
-    else root.style.backgroundColor = "";
-  };
-  window.addEventListener("scroll", paintEnds, { passive: true });
+  let ticking = false;
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; setEdge(); }); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  window.addEventListener("load", setEdge);
+  window.addEventListener("pageshow", setEdge);
+  setEdge();
+  window.__setEdge = () => { last = ""; setEdge(); };
+})();
+
+// Real opaque strip at the very top edge (iOS 26 Safari tints its status bar from it). Replaced, not edited, so Safari samples it again.
+function refreshEdgeStrip() {
+  document.querySelectorAll(".edge-top").forEach((e) => e.remove());
+  const strip = document.createElement("div");
+  strip.className = "edge-top";
+  strip.setAttribute("aria-hidden", "true");
+  document.body.appendChild(strip);
 }
 
 document.documentElement.classList.add("js");

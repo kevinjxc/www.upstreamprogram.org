@@ -1868,13 +1868,16 @@ html[data-theme="dark"] .stat:nth-child(2) .label,
 html[data-theme="dark"] .stat:nth-child(3) .label { color: #DDE3F5; }
 
 
-/* pulling the page past its ends: the root background is fixed to the screen, top half = page colour, bottom half = footer colour.
-   The page itself covers it, so it only shows in the stretched area: page colour above the top, footer colour below the bottom. */
-html { background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 50%, var(--tint) 50%, var(--tint) 100%) fixed; }
-/* iPhone/iPad Safari ignores fixed backgrounds, so there the stretched area is coloured by script.js instead (page colour at the top, footer colour at the bottom) */
-@supports (-webkit-touch-callout: none) {
-    html { background: var(--bg); }
-}
+/* pulling the page past its ends: Safari fills the stretched area with ONE SOLID colour taken from html/body (gradients are ignored).
+   script.js sets --edge to the page colour while you are in the top half of the page and to the footer colour in the bottom half. */
+html, body { background: var(--edge, var(--bg)); }
+main { background-color: var(--bg); }
+.site-footer { margin-top: 0; }
+main { padding-bottom: 5.5rem; }
+/* a real, opaque strip along the very top edge: iOS 26 Safari tints its status bar from a fixed element's own background.
+   Only used on the password page, where nothing else sits at the top edge (script.js re-creates it on every theme switch). */
+.edge-top { display: none; }
+html.gate-open .edge-top { display: block; position: fixed; top: 0; left: 0; right: 0; height: 12px; background-color: var(--bg); z-index: 2147483647; pointer-events: none; }
 
 /* after a phone theme switch the page reloads: its content fades in from the flat page colour */
 html.theme-fade-in body { opacity: 0; animation: themefadein .5s ease .05s forwards; }
@@ -1887,3 +1890,11 @@ html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(roo
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
     transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease, box-shadow .5s ease !important;
 }
+
+/* hamburger: the three bars line up with the page edge, the same distance from the right as the logo is from the left */
+@media (max-width: 860px) {
+    .hamburger { margin-right: -.65rem; }
+}
+
+/* the glows on the password page fade out right at the top edge so the flat strip there has no visible seam */
+.gate::before { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 12px, #000 6rem); mask-image: linear-gradient(to bottom, transparent 0, transparent 12px, #000 6rem); }
