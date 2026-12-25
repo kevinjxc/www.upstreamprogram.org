@@ -176,7 +176,10 @@ if ("IntersectionObserver" in window) {
   btn.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") !== "dark";
     if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    try { sessionStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    try {
+      sessionStorage.setItem("theme", dark ? "dark" : "light");
+      sessionStorage.setItem("themeSys", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
     sync();
     paintBrowserChrome();
   });
@@ -198,7 +201,12 @@ document.addEventListener("pointermove", (e) => {
 (() => {
   const apply = () => {
     let saved = null;
-    try { saved = sessionStorage.getItem("theme"); } catch (e) {}
+    const sysDark = !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    try {
+      saved = sessionStorage.getItem("theme");
+      // a toggle choice only counts while the device setting is still what it was when the choice was made
+      if (saved && sessionStorage.getItem("themeSys") !== (sysDark ? "dark" : "light")) { saved = null; sessionStorage.removeItem("theme"); }
+    } catch (e) {}
     // a choice made with the toggle lasts for this visit only (this tab); otherwise the page follows the device's light/dark setting
     const dark = saved === "dark" || (saved !== "light" && !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
     const root = document.documentElement;
@@ -214,7 +222,7 @@ document.addEventListener("pointermove", (e) => {
   // if the device switches between light and dark (for example automatically at sunset) and no choice was saved here, follow it live
   if (window.matchMedia) {
     const mq = matchMedia("(prefers-color-scheme: dark)");
-    const follow = () => { let saved = null; try { saved = sessionStorage.getItem("theme"); } catch (e) {} if (!saved) apply(); };
+    const follow = () => apply(); // the device changed: apply() drops any older toggle choice and follows the device
     if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
   }
 })();
