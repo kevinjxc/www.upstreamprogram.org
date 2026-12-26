@@ -1661,7 +1661,7 @@ html[data-theme="dark"] .letters .letter:focus-visible b { box-shadow: 0 0 0 4px
 /* underline is its own layer, counter-scaled so it never moves or grows when the link pops on hover */
 .menu a.item:not(.cta) { position: relative; box-shadow: none !important; }
 .menu a.item:not(.cta)::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+    content: ""; position: absolute; left: .35rem; right: .35rem; /* shorter than the link, so neighbouring bars never touch */ bottom: -1px; height: 3px;
     background: var(--lime); opacity: 0; transform-origin: 50% 100%;
 }
 .menu a.item:not(.cta):hover::after, .menu a.item[aria-current="page"]:not(.cta)::after { opacity: 1; }
