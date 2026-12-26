@@ -1738,12 +1738,7 @@ html[data-theme="dark"] .letters .letter:hover b, html[data-theme="dark"] .lette
 html[data-theme="dark"] .letters .letter:nth-child(n):hover b, html[data-theme="dark"] .letters .letter:nth-child(n):focus-visible b,
 html[data-theme="dark"] .fact-list li:hover b, html[data-theme="dark"] .fact-list li:focus-visible b { box-shadow: 0 0 0 0 transparent; }
 
-/* iPhone Safari picks the colour of the strip above the page from the sticky header's OWN background (it ignores the ::before layer),
-   so on phones give the header itself a real, theme-aware background. It is the same colour the bar already shows. */
 html { background-color: var(--bg); }
-@media (max-width: 860px) {
-    .site-header { background-color: var(--bg); }
-}
 
 
 /* ---- round: dark-mode brand blue a touch softer, solid gate background, footer overscroll ---- */
@@ -1765,7 +1760,7 @@ html[data-theme="dark"] .cta-band::before { background: url("data:image/svg+xml,
         radial-gradient(30rem 24rem at 0% 100%, rgba(53, 91, 242, .24), transparent 70%);
 }
 html[data-theme="dark"] .gate { background: var(--bg) !important; }
-html[data-theme="dark"] .gate::before { background: radial-gradient(46rem 38rem at 100% 0%, rgba(53, 91, 242, 0.3) 0%, rgba(53, 91, 242, 0.216) 15%, rgba(53, 91, 242, 0.135) 32%, rgba(53, 91, 242, 0.072) 50%, rgba(53, 91, 242, 0.027) 70%, rgba(53, 91, 242, 0.0) 100%),
+.gate::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(46rem 38rem at 100% 0%, rgba(53, 91, 242, 0.3) 0%, rgba(53, 91, 242, 0.216) 15%, rgba(53, 91, 242, 0.135) 32%, rgba(53, 91, 242, 0.072) 50%, rgba(53, 91, 242, 0.027) 70%, rgba(53, 91, 242, 0.0) 100%),
         radial-gradient(44rem 46rem at 0% 8%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
         radial-gradient(48rem 40rem at 100% 100%, rgba(174, 225, 85, 0.2) 0%, rgba(174, 225, 85, 0.144) 15%, rgba(174, 225, 85, 0.09) 32%, rgba(174, 225, 85, 0.048) 50%, rgba(174, 225, 85, 0.018) 70%, rgba(174, 225, 85, 0.0) 100%),
         radial-gradient(42rem 34rem at 0% 100%, rgba(53, 91, 242, 0.28) 0%, rgba(53, 91, 242, 0.202) 15%, rgba(53, 91, 242, 0.126) 32%, rgba(53, 91, 242, 0.067) 50%, rgba(53, 91, 242, 0.025) 70%, rgba(53, 91, 242, 0.0) 100%); }
@@ -1847,21 +1842,15 @@ main::after {
     .menu a.item[aria-current="page"]:not(.cta)::after { animation: none; }
 }
 
-/* dark mode: the two plain stat boxes get a little depth (soft top-left light, a faint top edge, and a gentle shadow) so they don't look flat */
+/* dark mode: the two plain stat boxes get some depth. The shading sits on its own layer so it can fade in and out with the light/dark switch */
 html[data-theme="dark"] .stat:nth-child(2),
-html[data-theme="dark"] .stat:nth-child(3) {
-    background: linear-gradient(155deg, #272C3B 0%, #1D2029 55%, #181B23 100%);
-    border-color: rgba(138, 162, 255, .22);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 22px -14px rgba(0, 0, 0, .7);
-}
-
-/* dark mode stats, stronger: clearer box shading and brighter text */
-html[data-theme="dark"] .stat:nth-child(2),
-html[data-theme="dark"] .stat:nth-child(3) {
+html[data-theme="dark"] .stat:nth-child(3) { background: #262C42; border-color: rgba(138, 162, 255, .38); }
+.stat:nth-child(2)::after, .stat:nth-child(3)::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) - 1px); pointer-events: none; opacity: 0;
     background: linear-gradient(150deg, #384160 0%, #262C42 45%, #191C27 100%);
-    border-color: rgba(138, 162, 255, .38);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -24px 36px -28px rgba(0, 0, 0, .55), 0 16px 28px -14px rgba(0, 0, 0, .85);
 }
+html[data-theme="dark"] .stat:nth-child(2)::after, html[data-theme="dark"] .stat:nth-child(3)::after { opacity: 1; }
 html[data-theme="dark"] .stat:nth-child(2) .num,
 html[data-theme="dark"] .stat:nth-child(3) .num { color: #B3C3FF; text-shadow: 0 2px 14px rgba(138, 162, 255, .35); }
 html[data-theme="dark"] .stat:nth-child(2) .label,
@@ -1874,21 +1863,11 @@ html, body { background: var(--edge, var(--bg)); }
 main { background-color: var(--bg); }
 .site-footer { margin-top: 0; }
 main { padding-bottom: 5.5rem; }
-/* a real, opaque strip along the very top edge: iOS 26 Safari tints its status bar from a fixed element's own background.
-   Only used on the password page, where nothing else sits at the top edge (script.js re-creates it on every theme switch). */
-.edge-top { display: none; }
-html.gate-open .edge-top { display: block; position: fixed; top: 0; left: 0; right: 0; height: 12px; background-color: var(--bg); z-index: 2147483647; pointer-events: none; }
-
-/* after a phone theme switch the page reloads: its content fades in from the flat page colour */
-html.theme-fade-in body { opacity: 0; animation: themefadein .5s ease .05s forwards; }
-@keyframes themefadein { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { html.theme-fade-in body { opacity: 1; animation: none; } }
-
 /* switching light/dark on larger screens: a slow whole-page crossfade */
 html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease-in-out; }
-/* fallback for browsers without view transitions */
-html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
-    transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease, box-shadow .5s ease !important;
+/* phones (and browsers without view transitions): every colour on the live page fades at once, so the areas behind Safari's own bars fade with it */
+html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+    transition: background-color .5s ease-in-out, background-image .5s ease-in-out, color .5s ease-in-out, border-color .5s ease-in-out, fill .5s ease-in-out, stroke .5s ease-in-out, box-shadow .5s ease-in-out !important;
 }
 
 /* hamburger: the three bars line up with the page edge, the same distance from the right as the logo is from the left */
@@ -1896,5 +1875,27 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     .hamburger { margin-right: -.65rem; }
 }
 
-/* the glows on the password page fade out right at the top edge so the flat strip there has no visible seam */
-.gate::before { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 12px, #000 6rem); mask-image: linear-gradient(to bottom, transparent 0, transparent 12px, #000 6rem); }
+/* ---- iPhone Safari's own bars (status area on top, search bar at the bottom) ----
+   Safari paints a flat strip behind them whenever a fixed/sticky element nearly as wide as the screen touches that edge. It only re-reads that
+   strip's colour now and then, so it lags behind a light/dark switch. Elements clearly narrower than the screen don't get a strip: the live page
+   shows there instead, and always matches. So on phones the header BOX is 70% wide while everything drawn in it still spans the full screen. */
+@media (max-width: 48rem) {
+    .site-header { width: 70vw; margin-inline: 15vw; }
+    .site-header .navigation { width: calc(100vw - 3rem); margin-inline: calc(1.5rem - 15vw); }
+    .site-header::before { inset: -12rem -15vw 0; } /* also reaches up behind the status area, so scrolled content never shows above the bar */
+    .site-header .menu { left: -15vw; right: -15vw; }
+}
+/* password page: a normal page instead of a screen-sized fixed layer (Safari keeps the OLD strip colour for screen-sized fixed layers) */
+html.gate-open { overflow: visible; }
+html.gate-open body > :not(.gate) { display: none; }
+.gate { position: relative; inset: auto; min-height: 100vh; min-height: 100svh; }
+/* its glows fade to the flat page colour at both ends, where Safari's bars begin */
+.gate::before, .gate::after {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+}
+/* the light glows and the dark glows are two layers that swap by fading */
+html[data-theme="dark"] .gate::before { opacity: 0; }
+html[data-theme="dark"] .gate::after { opacity: 1; }
+html.theme-switching .gate::before, html.theme-switching .gate::after,
+html.theme-switching .stat::after { transition: opacity .5s ease-in-out !important; }

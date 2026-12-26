@@ -83,14 +83,7 @@
         if (themeBtn) {
             var copy = themeBtn.cloneNode(true);
             copy.addEventListener("click", function () {
-                var root = document.documentElement;
-                var dark = root.getAttribute("data-theme") !== "dark";
-                if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-                try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (err) {}
-                [copy, themeBtn].forEach(function (b) {
-                    b.setAttribute("aria-pressed", dark);
-                    b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
-                });
+                themeBtn.click(); // same switch (and same fade) as every other page
             });
             gate.appendChild(copy);
         }

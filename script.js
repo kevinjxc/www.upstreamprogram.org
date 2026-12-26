@@ -3,7 +3,6 @@ function paintBrowserChrome() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   const color = dark ? "#14161B" : "#F2F2F2";
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
-  if (typeof refreshEdgeStrip === "function" && document.body) refreshEdgeStrip();
   const meta = document.createElement("meta");
   meta.name = "theme-color";
   meta.content = color;
@@ -28,40 +27,7 @@ paintBrowserChrome();
   window.addEventListener("load", setEdge);
   window.addEventListener("pageshow", setEdge);
   setEdge();
-  window.__setEdge = () => { last = ""; setEdge(); };
 })();
-
-// Safari only re-reads the colour behind its top status area and bottom toolbar when something at those edges changes or the page scrolls.
-// After a theme switch: put real opaque strips at both edges for a moment and nudge the scroll by a pixel and back.
-function nudgeSafariBars() {
-  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#F2F2F2";
-  document.querySelectorAll(".edge-temp").forEach((e) => e.remove());
-  ["top", "bottom"].forEach((side) => {
-    const s = document.createElement("div");
-    s.className = "edge-temp";
-    s.setAttribute("aria-hidden", "true");
-    s.style.cssText = "position:fixed;left:0;right:0;" + side + ":0;height:14px;z-index:2147483646;pointer-events:none;background-color:" + bg;
-    document.body.appendChild(s);
-  });
-  const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-  if (max > 2) {
-    const d = y > 1 ? -1 : 1;
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: y + d, behavior: "instant" });
-      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
-    });
-  }
-  setTimeout(() => document.querySelectorAll(".edge-temp").forEach((e) => e.remove()), 1400);
-}
-
-// Real opaque strip at the very top edge (iOS 26 Safari tints its status bar from it). Replaced, not edited, so Safari samples it again.
-function refreshEdgeStrip() {
-  document.querySelectorAll(".edge-top").forEach((e) => e.remove());
-  const strip = document.createElement("div");
-  strip.className = "edge-top";
-  strip.setAttribute("aria-hidden", "true");
-  document.body.appendChild(strip);
-}
 
 document.documentElement.classList.add("js");
 
@@ -181,10 +147,13 @@ if ("IntersectionObserver" in window) {
   const btn = document.querySelector(".theme-toggle");
   if (!btn) return;
   const root = document.documentElement;
+  let fadeTimer;
   const sync = () => {
     const dark = root.getAttribute("data-theme") === "dark";
-    btn.setAttribute("aria-pressed", dark);
-    btn.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    document.querySelectorAll(".theme-toggle").forEach((b) => { // the password page has its own copy
+      b.setAttribute("aria-pressed", dark);
+      b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    });
   };
   btn.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") !== "dark";
@@ -193,19 +162,22 @@ if ("IntersectionObserver" in window) {
       if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
       sync();
       paintBrowserChrome();
-      nudgeSafariBars();
     };
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!calm && document.startViewTransition) {
+    // A view transition is a picture of the page that stops at Safari's bars, so on phones the live page's colours fade instead.
+    const phone = window.matchMedia("(max-width: 860px)").matches || (window.CSS && CSS.supports("-webkit-touch-callout", "none"));
+    if (!calm && !phone && document.startViewTransition) {
       // whole-page crossfade from the old look to the new one (gradients and images included)
       root.classList.add("theme-vt");
       const vt = document.startViewTransition(swap);
       vt.finished.finally(() => root.classList.remove("theme-vt"));
     } else if (!calm) {
-      // older browsers: fade the colours instead
+      // phones and older browsers: fade the colours in place
       root.classList.add("theme-switching");
+      void root.offsetWidth; // start from the old colours
       swap();
-      setTimeout(() => root.classList.remove("theme-switching"), 700);
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove("theme-switching"), 600);
     } else {
       swap();
     }
@@ -303,3 +275,14 @@ document.addEventListener("pointermove", (e) => {
     io.observe(el);
   });
 })();
+
+// light/dark wave graphics: load both versions up front so the switch can fade between them without a blink
+window.addEventListener("load", () => {
+  const keep = (window.__waves = []);
+  for (const sheet of document.styleSheets) {
+    let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+    for (const r of rules) for (const m of (r.cssText || "").matchAll(/url\("(data:image\/svg\+xml[^"]+)"\)/g)) {
+      const img = new Image(); img.src = m[1]; keep.push(img);
+    }
+  }
+});
