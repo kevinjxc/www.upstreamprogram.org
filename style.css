@@ -1922,9 +1922,9 @@ html.theme-switching .theme-toggle svg { transition: opacity .5s ease-in-out, st
 /* an empty dropdown ("Select") uses the same gray as the hint text */
 html .field select:has(option[value=""]:checked), html[data-theme="dark"] .field select:has(option[value=""]:checked) { color: color-mix(in srgb, var(--text) 50%, var(--field)); }
 
-/* iPhone Safari smooths every colour change of the strip above the navbar, so it trails the fade slightly. The strip copies the navbar's own
-   background, which is hidden behind the navbar's visible layer (::before), so that hidden colour runs a touch ahead. Strip still late: raise
-   the 80ms. Strip early: lower it. */
+/* iPhone Safari smooths every colour change of the strip above the navbar, which puts it one frame behind the fade. The strip copies the navbar's
+   own background, which is hidden behind the navbar's visible layer (::before), so that hidden colour runs one frame (15ms) ahead.
+   Measured in WebKit: 0ms = 13 shades late, 15ms = matches within about 3, 80ms = 50 shades early. */
 @media (max-width: 48rem) {
-    html.theme-switching .site-header { transition: background-color .5s ease-in-out -80ms !important; }
+    html.theme-switching .site-header { transition: background-color .5s ease-in-out -15ms !important; }
 }
