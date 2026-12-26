@@ -1928,3 +1928,8 @@ html .field select:has(option[value=""]:checked), html[data-theme="dark"] .field
 @media (max-width: 48rem) {
     html.theme-switching .site-header { transition: background-color .5s ease-in-out -15ms !important; }
 }
+
+/* Safari on Mac: the footer's colour continues past the end of the page (see script.js). It sits behind the page, so it only shows in the
+   stretched area. It has to start inside the window: Safari doesn't draw a pinned block that begins completely off-screen. */
+.past-end { position: fixed; left: 0; right: 0; top: 50%; height: 200vh; z-index: -1; background-color: var(--tint); pointer-events: none; }
+html.gate-open .past-end { display: none; }

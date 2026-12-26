@@ -1,3 +1,6 @@
+const isSafari = "GestureEvent" in window; // Safari on Mac, iPhone and iPad
+const isMacSafari = isSafari && !(window.CSS && CSS.supports("-webkit-touch-callout", "none"));
+
 // Keep the browser's own tint (iOS top strip / address bar colour) in step with light/dark.
 function paintBrowserChrome() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -14,6 +17,16 @@ paintBrowserChrome();
 // (Safari fills that area with one solid colour from html/body, so the variable is switched as you scroll.)
 (function () {
   const root = document.documentElement;
+  if (isMacSafari) {
+    // Safari on Mac also colours its top bar from html/body, so there they always keep the page colour. The footer colour past the end comes
+    // from a block behind the page instead (.past-end in style.css); it only comes into view when the page is pulled past its end.
+    if (!document.querySelector(".site-footer")) return;
+    const block = document.createElement("div");
+    block.className = "past-end";
+    block.setAttribute("aria-hidden", "true");
+    document.body.appendChild(block);
+    return;
+  }
   let last = "";
   const setEdge = () => {
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
@@ -141,8 +154,6 @@ if ("IntersectionObserver" in window) {
   update();
   window.addEventListener("scroll", update, { passive: true });
 })();
-
-const isSafari = "GestureEvent" in window; // Safari on Mac, iPhone and iPad
 
 // Safari paints its own strip above the navbar and re-reads the navbar's colour only when a pinned element is added or removed.
 // So while the colours fade, swap one tiny invisible pinned element for another on every frame: the strip then follows the fade.
