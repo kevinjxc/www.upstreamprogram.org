@@ -142,16 +142,22 @@ if ("IntersectionObserver" in window) {
   window.addEventListener("scroll", update, { passive: true });
 })();
 
-// iPhone Safari paints its own strip above the navbar and re-reads the navbar's colour only when a pinned element is added or removed.
+const isSafari = "GestureEvent" in window; // Safari on Mac, iPhone and iPad
+
+// Safari paints its own strip above the navbar and re-reads the navbar's colour only when a pinned element is added or removed.
 // So while the colours fade, swap one tiny invisible pinned element for another on every frame: the strip then follows the fade.
 let followRun = 0;
 function followFade(ms) {
-  if (!(window.CSS && CSS.supports("-webkit-touch-callout", "none"))) return;
+  if (!isSafari) return;
+  const page = document.querySelector("main") || document.body;
   const run = ++followRun, end = performance.now() + ms;
   let dot;
   const step = (now) => {
     if (dot) dot.remove();
-    if (run !== followRun || now > end) return;
+    if (run !== followRun) return;
+    if (now > end) { paintBrowserChrome(); return; }
+    const meta = document.querySelector('meta[name="theme-color"]'); // older Safari tints its bar from this
+    if (meta) meta.content = getComputedStyle(page).backgroundColor;
     dot = document.createElement("div");
     dot.setAttribute("aria-hidden", "true");
     dot.style.cssText = "position:fixed;left:0;top:50%;width:1px;height:1px;pointer-events:none";
@@ -183,9 +189,9 @@ function followFade(ms) {
       paintBrowserChrome();
     };
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // A view transition is a picture of the page that stops at Safari's bars, so on phones the live page's colours fade instead.
-    const phone = window.matchMedia("(max-width: 860px)").matches || (window.CSS && CSS.supports("-webkit-touch-callout", "none"));
-    if (!calm && !phone && document.startViewTransition) {
+    // A view transition is a picture of the page that stops at Safari's bars, so on phones and in Safari the live page's colours fade instead.
+    const live = isSafari || window.matchMedia("(max-width: 860px)").matches;
+    if (!calm && !live && document.startViewTransition) {
       // whole-page crossfade from the old look to the new one (gradients and images included)
       root.classList.add("theme-vt");
       const vt = document.startViewTransition(swap);
