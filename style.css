@@ -1822,12 +1822,12 @@ main::after {
     .page-header h1 { line-height: 1.22; }
 }
 
-/* navbar underline swipes: it wipes in from the left on hover and wipes out to the right when you leave;
+/* navbar underline swipes: it swipes right on hover and swipes back left when you leave;
    the current page's bar is always there and swipes in once when the page loads (desktop only; phones keep their solid bar) */
 .menu a.item:not(.cta)::after {
     opacity: 1;
     transform: scaleX(0);
-    transform-origin: 100% 100%;
+    transform-origin: 0 100%;
     transition: transform .26s cubic-bezier(.4, 0, .2, 1);
 }
 .menu a.item:not(.cta):hover::after {
