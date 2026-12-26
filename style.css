@@ -1846,7 +1846,8 @@ main::after {
 @media (max-width: 48rem) {
     .menu a.item:hover { transform: none; }
     .menu li { position: relative; }
-    .menu a.item:not(.cta) { position: static; width: max-content; padding: .7rem 1rem .5rem; }
+    .menu a.item:not(.cta) { position: static; width: max-content; padding: .7rem 1rem .5rem; font-size: 1.2rem; }
+    .menu a.item.cta { font-size: 1.15rem; padding: .7rem 1.3rem; }
     .menu a.item:not(.cta)::before { content: ""; position: absolute; inset: 0; }
     .menu a.item:not(.cta)::after { display: block; position: static; margin-top: .3rem; transform-origin: 0 100%; }
     .menu a.item:not(.cta):hover::after, .menu a.item[aria-current="page"]:not(.cta)::after,
