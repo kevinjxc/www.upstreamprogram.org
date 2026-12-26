@@ -1937,8 +1937,8 @@ html.gate-open .past-end { display: none; }
 
 /* a game that lays itself out fills its panel (see "fluid" in private/games.json) */
 .cur-panel.is-game.is-fluid { width: min(60rem, 100%); height: min(39rem, 100%); }
-.cur-panel.is-game.is-fluid .cur-stage { flex: 1; aspect-ratio: auto; background: var(--bg); }
-.is-fluid .cur-frame { background: var(--bg); }
+.cur-panel.is-game.is-fluid .cur-stage { flex: 1; aspect-ratio: auto; background: #F2F2F2; }
+.is-fluid .cur-frame { background: #F2F2F2; } /* the game is always light */
 
 /* the viewer uses the whole screen on phones, also when they are held sideways */
 @media (max-width: 40rem), (max-height: 30rem) {

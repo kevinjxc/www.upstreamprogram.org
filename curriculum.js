@@ -195,7 +195,7 @@
         thumb.appendChild(el("span", "cur-thumb-label", "Game"));
         if (game.image) {
             var img = el("img");
-            img.src = abs(game.image) + "?v=10";
+            img.src = abs(game.image) + "?v=11";
             img.alt = "";
             img.loading = "lazy";
             img.addEventListener("error", function () { img.remove(); });
@@ -223,7 +223,7 @@
         })(data.sections.reduce(function (all, s) { return all.concat(s.items); }, []));
         data.sections.forEach(function (s) {
             (s.games || []).forEach(function (g) {
-                if (g.id === id) hit = { id: g.id, title: g.title, preview: abs(g.play) + "?v=10", game: true, fluid: g.fluid, w: g.w, h: g.h, maxWidth: g.maxWidth };
+                if (g.id === id) hit = { id: g.id, title: g.title, preview: abs(g.play) + "?v=11", game: true, fluid: g.fluid, w: g.w, h: g.h, maxWidth: g.maxWidth };
             });
         });
         return hit;
