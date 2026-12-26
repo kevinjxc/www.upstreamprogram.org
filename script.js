@@ -1,5 +1,16 @@
 const isSafari = "GestureEvent" in window; // Safari on Mac, iPhone and iPad
 const isMacSafari = isSafari && !(window.CSS && CSS.supports("-webkit-touch-callout", "none"));
+if (isMacSafari) { // solid navbar and top bar there (see .bar-fill and .bar-strip in style.css)
+  document.documentElement.classList.add("is-mac-safari");
+  const add = (cls, parent) => {
+    const el = document.createElement("div");
+    el.className = cls;
+    el.setAttribute("aria-hidden", "true");
+    parent.prepend(el);
+  };
+  const bar = document.querySelector(".site-header");
+  if (bar) { add("bar-fill", bar); add("bar-strip", document.body); }
+}
 
 // Keep the browser's own tint (iOS top strip / address bar colour) in step with light/dark.
 function paintBrowserChrome() {
@@ -30,7 +41,8 @@ paintBrowserChrome();
   let last = "";
   const setEdge = () => {
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
-    const v = (window.scrollY / max) > 0.5 ? "var(--tint)" : "var(--bg)";
+    const footer = !root.classList.contains("gate-open"); // the password page has none, so it stays the page colour all the way
+    const v = footer && (window.scrollY / max) > 0.5 ? "var(--tint)" : "var(--bg)";
     if (v !== last) { root.style.setProperty("--edge", v); last = v; }
   };
   let ticking = false;
@@ -160,6 +172,7 @@ if ("IntersectionObserver" in window) {
 let followRun = 0;
 function followFade(ms) {
   if (!isSafari) return;
+  document.querySelectorAll(".bar-strip").forEach((el) => el.remove());
   const page = document.querySelector("main") || document.body;
   const run = ++followRun, end = performance.now() + ms;
   let dot;

@@ -69,7 +69,7 @@ function build(page, dataFiles, password) {
     shell = shell.replace(m[0], '<main id="main">' + head + '\n        <section class="section" id="gate-mount" style="padding-top:1rem"><div class="container"><p class="cur-loading">Loading…</p></div></section>\n    </main>');
     shell = shell.replace("</head>", '    <meta name="robots" content="noindex">\n</head>');
     shell = shell.replace(/(<script src="[^"]*script\.js[^"]*"><\/script>)/,
-        '$1\n    <script type="application/json" id="locked-payload">' + JSON.stringify(box) + "</script>\n    <script src=\"" + prefix + "gate.js?v=9\"></script>");
+        '$1\n    <script type="application/json" id="locked-payload">' + JSON.stringify(box) + "</script>\n    <script src=\"" + prefix + "gate.js?v=10\"></script>");
     fs.writeFileSync(path.join(ROOT, page), shell);
     console.log("locked " + page + " (" + Math.round(JSON.stringify(box).length / 1024) + " KB encrypted)");
 }

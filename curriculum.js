@@ -5,7 +5,6 @@
     if (!root) return;
 
     var data = null;
-    var lastFocus = null;
 
     function el(tag, cls, text) {
         var n = document.createElement(tag);
@@ -53,12 +52,43 @@
     /* ---------- routing: /resources/ela  /resources/ela/<unitId>  /resources/ela/<unitId>/<subId> ---------- */
     function abs(u) { return /^(https?:)?\/\//.test(u) || u.charAt(0) === "/" ? u : "/" + u; }
 
+    /* ---------- the browser's Back button ----------
+       Every list and every open worksheet is its own stop in the browser's history, and each stop remembers how far down
+       the page it was. So Back (button, key or swipe) closes a worksheet and leaves the list exactly where it was, and
+       going back to an earlier list returns to the same spot in it. */
+    var here = "";      // id of the list on screen
+    var drawn = "";     // its address
+    var spots = {};     // id -> scroll position, kept for this tab
+    try { spots = JSON.parse(sessionStorage.getItem("upstream-spots")) || {}; } catch (e) {}
+
+    function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    function saveSpot() {
+        if (!drawn) return;                                  // nothing on screen yet
+        delete spots[here];
+        spots[here] = Math.round(window.scrollY);
+        var ids = Object.keys(spots);
+        if (ids.length > 60) delete spots[ids[0]];           // oldest first
+        try { sessionStorage.setItem("upstream-spots", JSON.stringify(spots)); } catch (e) {}
+    }
+
+    function jumpTo(y) { window.scrollTo({ top: y, behavior: "instant" }); }
+
     // links from older versions (#ela/...) and from the 404 page (?p=ela/...) become clean paths
     (function tidyAddress() {
         var q = new URLSearchParams(location.search).get("p");
         var legacy = location.hash.replace(/^#/, "");
-        if (q) history.replaceState(null, "", "/resources/" + q);
-        else if (legacy && /^[\w-]+(\/|$)/.test(legacy)) history.replaceState(null, "", "/resources/" + legacy);
+        var address = location.pathname + location.search + location.hash;
+        var state = history.state;
+        if (q) {
+            address = "/resources/" + q;
+            // the 404 page passes along what this stop remembered
+            try { var hop = JSON.parse(sessionStorage.getItem("upstream-hop")); if (hop && hop.p === q) state = hop.state; } catch (e) {}
+        } else if (legacy && /^[\w-]+(\/|$)/.test(legacy)) address = "/resources/" + legacy;
+        try { sessionStorage.removeItem("upstream-hop"); } catch (e) {}
+        if (!state || !state.id) state = { id: newId() };
+        here = state.id;
+        history.replaceState(state, "", address);
     })();
 
     function slug(it) {
@@ -119,7 +149,8 @@
         body.appendChild(el("span", "cur-name", t.name));
         if (item.modified) body.appendChild(el("span", "cur-meta", "Updated " + modDate(item.modified)));
         b.appendChild(body);
-        b.addEventListener("click", function () { openViewer(item, b); });
+        b.dataset.view = item.id;
+        b.addEventListener("click", function () { openViewer(item.id); });
         return b;
     }
 
@@ -164,7 +195,7 @@
         thumb.appendChild(el("span", "cur-thumb-label", "Game"));
         if (game.image) {
             var img = el("img");
-            img.src = abs(game.image) + "?v=5";
+            img.src = abs(game.image) + "?v=6";
             img.alt = "";
             img.loading = "lazy";
             img.addEventListener("error", function () { img.remove(); });
@@ -175,8 +206,27 @@
         body.appendChild(el("span", "cur-name", game.title));
         body.appendChild(el("span", "cur-desc", game.description));
         b.appendChild(body);
-        b.addEventListener("click", function () { openViewer({ title: game.title, preview: abs(game.play) + "?v=5", game: true, w: game.w, h: game.h, maxWidth: game.maxWidth }, b); });
+        b.dataset.view = game.id;
+        b.addEventListener("click", function () { openViewer(game.id); });
         return b;
+    }
+
+    /* the worksheet or game with this id */
+    function findItem(id) {
+        var hit = null;
+        (function look(items) {
+            items.some(function (i) {
+                if (i.type === "folder") look(i.children || []);
+                else if (i.id === id) hit = i;
+                return hit;
+            });
+        })(data.sections.reduce(function (all, s) { return all.concat(s.items); }, []));
+        data.sections.forEach(function (s) {
+            (s.games || []).forEach(function (g) {
+                if (g.id === id) hit = { id: g.id, title: g.title, preview: abs(g.play) + "?v=6", game: true, fluid: g.fluid, w: g.w, h: g.h, maxWidth: g.maxWidth };
+            });
+        });
+        return hit;
     }
 
     /* ---------- viewer ---------- */
@@ -221,15 +271,15 @@
         actions.appendChild(close);
         bar.appendChild(actions);
         var stage = el("div", "cur-stage");
-        var frame = el("iframe", "cur-frame");
-        frame.title = "Preview";
-        frame.setAttribute("allow", "fullscreen; autoplay");
-        stage.appendChild(frame);
         panel.appendChild(bar);
         panel.appendChild(stage);
-        /* Games are built for a fixed 1450 x 650 screen. The frame keeps that size and is
-           scaled to fit; scaling the frame (not the game page) keeps mouse clicks accurate. */
+        /* Some games are built for one fixed screen size. The frame keeps that size and is
+           scaled to fit; scaling the frame (not the game page) keeps mouse clicks accurate.
+           A "fluid" game lays itself out, so its frame simply fills the space. */
         function fitGame() {
+            var frame = viewer.frame;
+            if (!frame) return;
+            if (viewer.game && viewer.game.fluid) { frame.style.cssText = ""; return; }
             if (!panel.classList.contains("is-game")) {
                 var z = viewer.zoom || 1;
                 zval.textContent = Math.round(z * 100) + "%";
@@ -240,7 +290,7 @@
                 frame.style.cssText = z === 1 ? "" : "inset:auto;left:0;top:0;width:" + (100 / z) + "%;height:" + (100 / z) + "%;transform-origin:0 0;transform:scale(" + z + ")";
                 return;
             }
-            var gw = (viewer.game && viewer.game.w) || 1450, gh = (viewer.game && viewer.game.h) || 650;
+            var gw = viewer.game.w, gh = viewer.game.h;
             var w = stage.clientWidth, h = stage.clientHeight;
             var k = Math.min(w / gw, h / gh);
             frame.style.cssText = "width:" + gw + "px;height:" + gh + "px;inset:auto;left:" + ((w - gw * k) / 2) + "px;top:" + ((h - gh * k) / 2) + "px;transform-origin:0 0;transform:scale(" + k + ")";
@@ -256,9 +306,24 @@
         document.body.appendChild(viewer);
     }
 
-    function openViewer(item, trigger) {
+    function cardFor(id) {
+        return [].slice.call(root.querySelectorAll("[data-view]")).filter(function (c) { return c.dataset.view === id; })[0];
+    }
+
+    // where a card sits on screen, ignoring the press/hover animation it may be in
+    function screenTop(card) {
+        var y = -window.scrollY;
+        for (var n = card; n; n = n.offsetParent) y += n.offsetTop;
+        return y;
+    }
+
+    // draws the worksheet or game over the page; the page behind is not touched
+    function showViewer(id) {
+        var item = findItem(id), card = cardFor(id);
+        if (!item) return hideViewer();
         if (!viewer) buildViewer();
-        lastFocus = trigger;
+        if (!viewer.hidden && viewer.item === id) return;
+        dropFrame();
         var vt = splitTitle(item.title);
         viewer.querySelector(".cur-bar-title").textContent = (vt.num ? vt.num + " · " : "") + vt.name;
         var open = viewer.querySelector(".cur-open");
@@ -270,28 +335,86 @@
             open.textContent = copy ? "Make a Copy" : "Open in Drive";
         }
         viewer.zoom = 1;
-        viewer.querySelector(".cur-panel").classList.toggle("is-game", !!item.game);
-        viewer.game = item.game ? { w: item.w || 1450, h: item.h || 650 } : null;
-        var gp = viewer.querySelector(".cur-panel");
-        gp.style.setProperty("--game-width", item.maxWidth || "68rem");
-        gp.style.setProperty("--game-r", viewer.game ? viewer.game.w / viewer.game.h : 2.23);
+        viewer.item = id;
+        viewer.reopened = false;
+        viewer.cardTop = card ? screenTop(card) : null;                     // to come back to
+        viewer.game = item.game ? { w: item.w || 1450, h: item.h || 650, fluid: item.fluid } : null;
+        var panel = viewer.querySelector(".cur-panel");
+        panel.classList.toggle("is-game", !!item.game);
+        panel.classList.toggle("is-fluid", !!item.fluid);
+        panel.style.setProperty("--game-width", item.maxWidth || "68rem");
+        panel.style.setProperty("--game-r", viewer.game ? viewer.game.w / viewer.game.h : 2.23);
+        var frame = viewer.frame = el("iframe", "cur-frame");
+        frame.title = vt.name;
+        frame.setAttribute("allow", "fullscreen; autoplay");
+        frame.src = item.preview;                                           // set before it joins the page: no history entry of its own
+        frame.addEventListener("load", function () {
+            try { frame.contentWindow.addEventListener("keydown", onEscape); } catch (e) {}   // games are part of this site; Google's pages are not
+        });
+        viewer.querySelector(".cur-stage").appendChild(frame);
         viewer.hidden = false;
         viewer.fitGame();
-        viewer.querySelector(".cur-frame").src = item.preview;
-        viewer.hidden = false;
         document.documentElement.classList.add("cur-lock");
-        viewer.querySelector(".cur-close").focus();
+        viewer.querySelector(".cur-close").focus({ preventScroll: true });
     }
 
-    function closeViewer() {
+    function hideViewer() {
         if (!viewer || viewer.hidden) return;
         viewer.hidden = true;
-        viewer.querySelector(".cur-frame").src = "about:blank";
+        if (!closing) dropFrame();
         document.documentElement.classList.remove("cur-lock");
-        if (lastFocus) lastFocus.focus();
+        var card = cardFor(viewer.item);
+        if (!card) return;
+        // same spot on screen as before, even if the phone was turned or the page behind moved in the meantime
+        // (checked again a moment later, after the browser has done its own part of going back)
+        var top = viewer.cardTop;
+        function settle() {
+            var off = card.isConnected && top !== null ? screenTop(card) - top : 0;
+            if (Math.abs(off) > 1) jumpTo(window.scrollY + off);
+        }
+        settle();
+        requestAnimationFrame(settle);
+        card.focus({ preventScroll: true });
     }
 
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeViewer(); });
+    function dropFrame() {
+        if (viewer && viewer.frame) viewer.frame.remove();
+        if (viewer) viewer.frame = null;
+    }
+
+    function openViewer(id) {
+        if (closing) { queued = id; return; }
+        saveSpot();
+        history.pushState({ id: here, view: id }, "");
+        showViewer(id);
+    }
+
+    // the X, Escape and a click beside the panel do the same as Back
+    var closing = false, queued = null, tries, waiting;
+
+    function closeViewer() {
+        if (!viewer || viewer.hidden || closing) return;
+        closing = !viewer.reopened;                                         // opened by a refresh: its list is not a step behind it
+        tries = 8;
+        hideViewer();
+        if (closing) leaveStop(); else history.replaceState({ id: here }, "");
+    }
+
+    // A page inside the frame may have added steps of its own, so go back until the worksheet's stop is behind us. The frame
+    // (already out of sight) stays until then: Safari would open a removed frame's page over the whole site instead.
+    function leaveStop() {
+        clearTimeout(waiting);
+        if (history.state && history.state.view) {
+            if (tries-- > 0) { history.back(); waiting = setTimeout(leaveStop, 900); return; }
+            history.replaceState({ id: here }, "");
+        }
+        closing = false;
+        dropFrame();
+        if (queued) { var id = queued; queued = null; openViewer(id); }
+    }
+
+    function onEscape(e) { if (e.key === "Escape") closeViewer(); }
+    document.addEventListener("keydown", onEscape);
 
     /* ---------- page ---------- */
     function render() {
@@ -379,6 +502,8 @@
         addStamp();
     }
 
+    function draw() { render(); drawn = location.pathname; }
+
     function fail() {
         root.textContent = "";
         var p = el("p", "cur-empty", "The resources could not be loaded. You can still browse them in Google Drive: ");
@@ -415,17 +540,42 @@
         })
         .then(function (d) {
             data = d;
-            render();
-            function show() { closeViewer(); render(); window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 110 }); }
+            draw();
+            if (spots[here] != null) jumpTo(spots[here]);                   // back on this page after a refresh or from another page
+            if (history.state.view) { showViewer(history.state.view); if (viewer) viewer.reopened = true; }
+
             // moving between folders swaps the address without reloading the page
             root.addEventListener("click", function (e) {
                 var a = e.target.closest && e.target.closest("a[href^='/resources']");
                 if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
                 e.preventDefault();
-                history.pushState(null, "", a.getAttribute("href"));
-                show();
+                saveSpot();
+                if (a.getAttribute("href") !== location.pathname) {
+                    here = newId();
+                    history.pushState({ id: here }, "", a.getAttribute("href"));
+                    draw();
+                }
+                window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 110 });
             });
-            window.addEventListener("popstate", show);
+
+            window.addEventListener("popstate", function () {
+                var state = history.state || {};
+                if (closing) { leaveStop(); if (closing || state.id === here) return; }
+                if (state.id !== here) {                                    // another list
+                    saveSpot();
+                    hideViewer();
+                    if (!state.id) { state = { id: newId() }; history.replaceState(state, ""); }
+                    here = state.id;
+                    if (location.pathname !== drawn) draw();
+                    jumpTo(spots[here] || 0);
+                }
+                if (state.view) showViewer(state.view); else hideViewer();
+            });
+
+            var pause;
+            window.addEventListener("scroll", function () { clearTimeout(pause); pause = setTimeout(saveSpot, 120); }, { passive: true });
+            window.addEventListener("pagehide", saveSpot);
+            document.addEventListener("visibilitychange", function () { if (document.hidden) saveSpot(); });
         })
         .catch(fail);
 })();

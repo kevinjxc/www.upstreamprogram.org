@@ -26,15 +26,19 @@
             .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
     }
 
-    function loadScripts(list, done) {
-        var i = 0;
-        (function next() {
-            if (i >= list.length) return done && done();
+    function loadScripts(list) {
+        if (!list.length) return;
+        (function load(src, retried) {
             var s = document.createElement("script");
-            s.src = list[i++];
-            s.onload = next;
+            s.src = src;
+            s.onload = function () { loadScripts(list.slice(1)); };
+            s.onerror = function () { // a dropped connection: try once more, then say so
+                if (!retried) return load(src + (src.indexOf("?") < 0 ? "?" : "&") + "again", true);
+                var note = document.querySelector("main .cur-loading");
+                if (note) note.textContent = "This page could not finish loading. Please refresh to try again.";
+            };
             document.body.appendChild(s);
-        })();
+        })(list[0]);
     }
 
     function open(content) {
@@ -45,22 +49,6 @@
 
     var EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.7A17.7 17.7 0 0 0 2 12s3.6 7 10 7a10.6 10.6 0 0 0 4.4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-
-    // "Back" returns to the page the visitor came from; with no earlier page on this site it goes home
-    var PAGES = { "/": "Home", "/index": "Home", "/about": "About", "/stream": "STREAM", "/volunteer": "Volunteer",
-                  "/contact": "Contact", "/apply": "Apply", "/feedback": "Feedback", "/attendance": "Attendance", "/resources": "Resources" };
-    var back = (function () {
-        var home = { href: "/", label: "Back to Home", prev: false };
-        try {
-            if (!document.referrer) return home;
-            var r = new URL(document.referrer);
-            if (r.origin !== location.origin) return home;
-            var path = r.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
-            if (path === location.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1")) return home;
-            var name = path.indexOf("/resources") === 0 ? "Resources" : path.indexOf("/stream") === 0 ? "STREAM" : PAGES[path] || "Previous Page";
-            return { href: r.pathname + r.search + r.hash, label: "Back to " + name, prev: true };
-        } catch (err) { return home; }
-    })();
 
     function show() {
         mount.innerHTML = "";
@@ -76,7 +64,7 @@
             '<label class="gate-check"><input type="checkbox" id="gate-remember"> Remember Password</label>' +
             '<button class="gate-go" type="submit" id="gate-go">Unlock <span aria-hidden="true">→</span></button>' +
             '<p class="gate-status" id="gate-status" role="status" aria-live="polite"></p>' +
-            '<a class="gate-back" id="gate-back" href="' + back.href + '">← ' + back.label + '</a>' +
+            '<a class="gate-back" href="/">← Back to Home</a>' +
             '</form>';
         // the page's own toggle sits under this screen, so the screen carries its own copy
         var themeBtn = document.querySelector(".theme-toggle");
@@ -105,10 +93,6 @@
             eye.setAttribute("aria-pressed", showing ? "false" : "true");
             eye.setAttribute("aria-label", showing ? "Show password" : "Hide password");
             pw.focus({ preventScroll: true });
-        });
-
-        document.getElementById("gate-back").addEventListener("click", function (e) {
-            if (back.prev && history.length > 1) { e.preventDefault(); history.back(); }
         });
 
         form.addEventListener("submit", function (e) {

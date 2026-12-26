@@ -2,34 +2,290 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>30 Math Problems | UpSTREAM</title>
     <link rel="icon" href="../../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+    <!-- Same questions, rules and sounds as the original Unity version (still in ./Build), which could not run on phones. -->
     <style>
-        html, body { margin: 0; height: 100%; overflow: auto; background: #F2F2F2; font-family: Lexend, system-ui, sans-serif; }
-        /* The game's interface is built for 1450 x 650, so the page keeps that size.
-           The curriculum page scales the whole frame down to fit. */
-        .stage { position: absolute; left: 0; top: 0; width: 1450px; height: 650px; }
-        #gameContainer { width: 1450px; height: 650px; background: #000; }
-        #loading { position: absolute; left: 0; top: 0; width: 1450px; height: 650px; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #F2F2F2; color: #222; font-weight: 400; transition: opacity .4s ease; }
-        #loading.done { opacity: 0; pointer-events: none; }
-        .track { width: 12rem; height: .4rem; background: rgba(53, 91, 242, .18); border-radius: 99px; overflow: hidden; }
-        #bar { width: 0; height: 100%; background: #355BF2; border-radius: 99px; transition: width .2s ease; }
+        :root { color-scheme: light; --bg: #F2F2F2; --text: #222222; --ink: #355BF2; --blue: #355BF2; --blue-hi: #4F75FF; --lime: #AEE155; --key: #FFFFFF; --key-hi: #E4E9FB; --line: #DCE0E9; --red: #D92D20; }
+        :root[data-theme="dark"] { color-scheme: dark; --bg: #14161B; --text: #E9ECF3; --ink: #8AA2FF; --blue: #2C46AE; --blue-hi: #3A56C4; --lime: #A3D14E; --key: #1F232D; --key-hi: #2B3140; --line: #2F3543; --red: #FF7A7F; }
+
+        * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+        body { background: var(--bg); color: var(--text); font: 400 1rem/1.3 Lexend, system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        [hidden] { display: none !important; }
+        button { font: inherit; border: 0; cursor: pointer; }
+        button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+        section { position: absolute; inset: 0; outline: none; }
+
+        /* menu and end screens */
+        .center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1rem, 5vh, 1.75rem); padding: 1rem; text-align: center; }
+        h1 { font-weight: 400; font-size: clamp(1.9rem, 8.4vmin, 3.75rem); line-height: 1.15; color: var(--ink); }
+        .ops { display: flex; gap: clamp(.5rem, 2.4vw, 1.75rem); }
+        .ops button { display: grid; place-items: center; width: clamp(3.1rem, 14.5vw, 5.5rem); aspect-ratio: 1; padding: 0; font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1; }
+        .blue { color: #FFFFFF; background: var(--blue); border-radius: .5rem; transition: background-color .15s ease, transform .15s ease; }
+        .blue:active { transform: scale(.95); }
+        .again { padding: .8rem 2rem; font-size: 1.15rem; }
+        @media (hover: hover) { .blue:hover { background: var(--blue-hi); } }
+
+        /* numbers drifting up behind the menu and end screens */
+        #sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--ink); }
+        #sky span { position: absolute; top: 100%; font-size: clamp(1.4rem, 5vmin, 2.25rem); line-height: 1; opacity: .38; animation: rise linear infinite; }
+        @keyframes rise { to { transform: translateY(calc(-100vh - 3rem)); } }
+
+        /* playing */
+        #play { display: grid; gap: clamp(.5rem, 2vh, 1.1rem); padding: clamp(.75rem, 2.4vh, 1.5rem) clamp(.9rem, 4vw, 2rem); padding-bottom: max(clamp(.75rem, 2.4vh, 1.5rem), env(safe-area-inset-bottom)); justify-items: center;
+            grid-template: "info" auto "ask" minmax(0, 1fr) "box" auto "pad" auto / minmax(0, 1fr); }
+        .info { grid-area: info; justify-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .info button { padding: .6rem 1.6rem; font-size: 1rem; }
+        .stats { display: grid; gap: .15rem; text-align: right; font-size: clamp(.95rem, 2.6vh, 1.15rem); font-variant-numeric: tabular-nums; }
+        .bad { color: var(--red); }
+        #ask { grid-area: ask; position: relative; display: grid; place-items: center; width: 100%; min-height: 0; }
+        #q { white-space: nowrap; line-height: 1.15; color: var(--ink); font-size: clamp(2.6rem, 13vh, 7rem); }
+        #q.bad { color: var(--red); }
+        #q sup { font-size: .55em; line-height: 0; vertical-align: .75em; }
+        #q i { margin-left: -.03em; padding-right: .12em; }
+        #ask .bit { position: absolute; left: 50%; top: 50%; border-radius: 1px; pointer-events: none; }
+        #box { grid-area: box; display: flex; align-items: center; justify-content: center; width: min(100%, clamp(10rem, 46vmin, 17rem)); height: clamp(3.1rem, 12vh, 6.5rem); padding: 0 1rem; color: #FFFFFF; background: var(--blue); border-radius: .5rem; font-size: clamp(1.8rem, 7.4vh, 3.6rem); line-height: 1; white-space: nowrap; }
+        #box::after { content: ""; width: 2px; height: 1em; margin-left: .06em; background: currentColor; animation: blink 1s steps(1) infinite; }
+        #play.wait #box::after { visibility: hidden; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .pad { grid-area: pad; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.4rem, 1.2vh, .65rem); width: min(100%, 25rem); }
+        .pad.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .pad button { display: grid; place-items: center; height: clamp(2.5rem, 9.4vh, 4.4rem); padding: 0; font-size: clamp(1.25rem, 3.6vh, 1.75rem); line-height: 1; color: var(--text); background: var(--key); border: 1px solid var(--line); border-radius: .6rem; transition: transform .12s ease, background-color .2s ease; }
+        .pad button.on { transform: scale(.94); background: var(--key-hi); transition-duration: .02s; }
+        .pad .go { color: #222222; background: var(--lime); border-color: transparent; font-size: clamp(1rem, 2.6vh, 1.25rem); font-weight: 500; }
+        .pad .go.on { background: var(--lime); }
+        .pad svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        @media (hover: hover) { .pad button:not(.go):hover { background: var(--key-hi); } }
+
+        /* wider than tall: the pad sits beside the question */
+        @media (min-aspect-ratio: 1/1) {
+            #play { column-gap: clamp(1rem, 5vw, 4rem); grid-template: "info pad" auto "ask pad" minmax(0, 1fr) "box pad" auto / minmax(0, 1fr) minmax(0, clamp(14rem, 38vw, 23rem)); }
+            .info { flex-direction: column; align-items: flex-start; gap: clamp(.4rem, 1.6vh, .9rem); }
+            .stats { text-align: left; }
+            .pad { align-self: center; }
+            .pad button { height: clamp(2.5rem, 18vh, 5.4rem); font-size: clamp(1.25rem, 6vh, 1.9rem); }
+            .pad .go { font-size: clamp(.95rem, 4vh, 1.25rem); }
+            #q { font-size: clamp(2.4rem, 17vh, 6.5rem); }
+            #box { height: clamp(3rem, 17vh, 6.5rem); font-size: clamp(1.7rem, 10vh, 3.6rem); }
+        }
+        /* phones on their side: one line at the top leaves room for the question */
+        @media (min-aspect-ratio: 1/1) and (max-height: 26rem) {
+            .info { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { #sky { display: none; } #box::after { animation: none; } * { transition: none !important; } }
     </style>
-    <script src="Build/UnityLoader.js"></script>
 </head>
 <body>
-    <div class="stage"><div id="gameContainer"></div></div>
-    <div id="loading"><div>Loading 30 Math Problems…</div><div class="track"><div id="bar"></div></div></div>
+    <div id="sky" aria-hidden="true"></div>
+
+    <section id="menu" class="center">
+        <h1>30 Math Problems</h1>
+        <div class="ops">
+            <button class="blue" type="button" data-mode="add" aria-label="Addition">+</button>
+            <button class="blue" type="button" data-mode="sub" aria-label="Subtraction">−</button>
+            <button class="blue" type="button" data-mode="mul" aria-label="Multiplication">×</button>
+            <button class="blue" type="button" data-mode="div" aria-label="Division">÷</button>
+            <button class="blue" type="button" data-mode="mix" aria-label="Challenge">?</button>
+        </div>
+    </section>
+
+    <section id="play" tabindex="-1" hidden>
+        <div class="info">
+            <button class="blue" type="button" id="back">Back</button>
+            <div class="stats"><div>Time Left: <span id="time">100</span></div><div id="left-line">Problems Left: <span id="left">30</span></div></div>
+        </div>
+        <div id="ask"><div id="q" role="status" aria-live="assertive"></div></div>
+        <output id="box" aria-label="Your answer"></output>
+        <div class="pad" id="pad"></div>
+    </section>
+
+    <section id="end" class="center" hidden>
+        <h1 id="end-text" role="status"></h1>
+        <button class="blue again" type="button" id="again">Play Again</button>
+    </section>
+
     <script>
-        var gameInstance = UnityLoader.instantiate("gameContainer", "Build/Downloads.json", {
-            onProgress: function (gi, p) {
-                document.getElementById("bar").style.width = (p * 100) + "%";
-                if (p === 1) {
-                    document.getElementById("loading").classList.add("done");
-                }
+    (() => {
+        const $ = (id) => document.getElementById(id);
+        const START = 30, SECONDS = 100, WRONG = 2; // a wrong answer adds two problems
+
+        /* ---------- questions: [what is shown, answer] ---------- */
+        const list = (from, to, each) => { const out = []; for (let i = from; i <= to; i++) out.push(...each(i)); return out; };
+        const BANK = {
+            add: () => list(0, 9, (a) => list(a, 9, (b) => [[a + "+" + b, String(a + b)]])),
+            sub: () => list(0, 9, (b) => list(0, 9, (d) => [[(b + d) + "-" + b, String(d)]])),
+            mul: () => list(0, 12, (a) => list(a, 12, (b) => [[Math.random() < .5 ? a + "×" + b : b + "×" + a, String(a * b)]])),
+            div: () => list(1, 12, (b) => list(0, 12, (n) => [[(b * n) + "÷" + b, String(n)]])),
+            mix: () => ("1^2=1;2^2=4;3^2=9;4^2=16;5^2=25;6^2=36;7^2=49;8^2=64;9^2=81;10^2=100;11^2=121;12^2=144;13^2=169;14^2=196;15^2=225;16^2=256;17^2=289;3^3=27;5^3=125;" +
+                "22÷2=11;59+6=65;12+5=17;21+6=27;45-9=36;13×3=39;13×4=52;32×2=64;70÷35=2;320÷8=40;550÷10=55;819÷1=819;" +
+                "2.1+9.8=11.9;1.5+2.1=3.6;7.6+1=8.6;2.5×2=5;3-(-8)=11;12-(-17)=29;9-(-12)=21;4-(-9)=13;5-(-6)=11;2+(-8)=-6;3+(-9)=-6;" +
+                "-2(-6)=12;6(-8)=-48;5(-4)=-20;3(3+5)=24;-50÷-5=10;-40÷8=-5;-98÷14=-7;|-40|=40;|65|=65;-|-98|=-98;-|21|=-21;" +
+                "¾ + ¼=1;¼ + ½=3/4;1 + ½=3/2;4/8 as a Decimal=0.5;2/5 as a Decimal=0.4;Simplify 10/12=5/6;Simplify 12/50=6/25;Simplify 6/8=3/4;" +
+                "0x=0;4(4x)=16x;6x=42=7;2x=6=3;17-x=9=8;3+x=11=8;6+x=12=6").split(";").map((s) => { const i = s.lastIndexOf("="); return [s.slice(0, i), s.slice(i + 1)]; })
+        };
+
+        /* ---------- checking an answer ---------- */
+        const value = (s) => { // "3/4", "1 1/2", ".5", "-6"
+            const m = /^(-?)(?:(\d+) )?(\d*\.?\d+)(?:\/(\d*\.?\d+))?$/.exec(s);
+            if (!m) return NaN;
+            return (m[1] ? -1 : 1) * (Number(m[2] || 0) + Number(m[3]) / Number(m[4] || 1));
+        };
+        const isRight = ([ask, answer], typed) => {
+            typed = typed.trim().toLowerCase().replace(/\.$/, "");
+            if (typed === answer) return true;
+            if (/^Simplify/.test(ask) || /x/.test(answer)) return false;           // these need that exact form
+            if (/Decimal/.test(ask) && typed.includes("/")) return false;
+            return Math.abs(value(typed) - value(answer)) < 1e-9;
+        };
+
+        /* ---------- sound (starts after the first tap, as phones require) ---------- */
+        let ac = null, playing = null; const clips = {};
+        const wake = () => {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!ac) {
+                try { ac = new Ctx(); } catch (e) { return; }
+                ["correct", "wrong"].forEach((n) => fetch(n + ".m4a").then((r) => r.arrayBuffer())
+                    .then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then((c) => { clips[n] = c; }).catch(() => {}));
             }
+            if (ac.state !== "running" && ac.resume) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); }
+        };
+        const sound = (n) => {
+            if (!ac || !clips[n] || ac.state !== "running") return;
+            if (playing) try { playing.stop(); } catch (e) {}
+            const src = ac.createBufferSource(), vol = ac.createGain(), t = ac.currentTime;
+            src.buffer = clips[n]; src.connect(vol); vol.connect(ac.destination);
+            vol.gain.setValueAtTime(.5, t); vol.gain.setValueAtTime(.5, t + 1); vol.gain.linearRampToValueAtTime(0, t + 2);
+            src.start(); src.stop(t + 2.05); playing = src;
+        };
+        document.addEventListener("pointerup", wake); document.addEventListener("click", wake); document.addEventListener("keydown", wake);
+
+        /* ---------- screens ---------- */
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const sky = $("sky");
+        "0123456789+−×÷".split("").forEach((c, i) => {
+            const s = document.createElement("span"), time = 9 + Math.random() * 8;
+            s.textContent = c;
+            s.style.left = (3 + (i * 37 % 14) / 14 * 92 + Math.random() * 3) + "%";
+            s.style.animationDuration = time + "s"; s.style.animationDelay = -Math.random() * time + "s";
+            sky.appendChild(s);
         });
+        let screen = "menu";
+        const show = (name) => { screen = name; ["menu", "play", "end"].forEach((n) => { $(n).hidden = n !== name; }); sky.hidden = name === "play"; };
+
+        /* ---------- the round ---------- */
+        let mode, queue, current, typed, left, time, waiting, timer, pause;
+
+        const pretty = (s) => s.replace(/-/g, "−").replace(/\^(\d)/g, "<sup>$1</sup>").replace(/x/g, "<i>x</i>");
+        const words = (s) => (/[A-Z]/.test(s) ? s : pretty(s));
+        const fit = () => { // long questions shrink until they fit
+            const q = $("q"); q.style.fontSize = "";
+            const room = $("ask").clientWidth * .96, wide = q.scrollWidth;
+            if (wide > room) q.style.fontSize = Math.floor(parseFloat(getComputedStyle(q).fontSize) * room / wide) + "px";
+        };
+        const say = (html, bad) => { const q = $("q"); q.innerHTML = html; q.classList.toggle("bad", !!bad); fit(); };
+        const paint = () => {
+            $("box").textContent = typed.replace(/-/g, "−");
+            $("left").textContent = left; $("time").textContent = Math.max(0, Math.ceil(time));
+            $("play").classList.toggle("wait", waiting);
+        };
+        const next = () => {
+            if (!queue.length) { // every question once before any comes back
+                queue = BANK[mode]();
+                for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]]; }
+            }
+            current = queue.pop();
+        };
+        const ask = () => { typed = ""; waiting = false; say(words(current[0])); paint(); };
+        const burst = (colors) => {
+            if (calm || !$("ask").animate) return;
+            for (let i = 0; i < 26; i++) {
+                const b = document.createElement("span"), size = 3 + Math.random() * 8, a = Math.random() * 6.283, d = 40 + Math.random() * Math.min(150, $("ask").clientHeight * .8);
+                b.className = "bit"; b.style.cssText = "width:" + size + "px;height:" + size + "px;background:" + colors[i % colors.length];
+                $("ask").appendChild(b);
+                b.animate([{ transform: "translate(-50%,-50%)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(${Math.random() * 400}deg)`, opacity: 0 }], { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.1,.7,.4,1)" }).onfinish = () => b.remove();
+            }
+        };
+        const stop = () => { clearInterval(timer); clearTimeout(pause); };
+        const finish = (text) => { stop(); $("end-text").textContent = text; show("end"); $("again").focus({ preventScroll: true }); };
+        const submit = () => {
+            if (!typed) return;
+            const ok = isRight(current, typed);
+            left += ok ? -1 : WRONG; waiting = true;
+            $("left-line").classList.toggle("bad", !ok);
+            sound(ok ? "correct" : "wrong");
+            say(ok ? "Good Job!" : "Try Again!", !ok); paint();
+            burst(ok ? ["#355BF2", "#AEE155", "#8A93A6"] : ["#D92D20", "#F28C28", "#F5C518"]);
+            if (left <= 0) clearInterval(timer);
+            pause = setTimeout(() => { if (left <= 0) return finish("You Won!"); if (ok) next(); ask(); }, ok ? 650 : 900);
+        };
+        const press = (k) => {
+            if (screen !== "play" || waiting) return;
+            if (k === "go") return submit();
+            if (k === "del") typed = typed.slice(0, -1);
+            else if (typed.length < 6) typed += k;
+            paint();
+        };
+        const start = (m) => {
+            stop(); mode = m; queue = []; left = START; time = SECONDS;
+            $("left-line").classList.remove("bad");
+            drawPad(m === "mix"); show("play"); next(); ask(); $("play").focus({ preventScroll: true });
+            let last = performance.now();
+            timer = setInterval(() => { // the clock stops while the tab is in the background
+                const now = performance.now(); time -= Math.min(.5, (now - last) / 1000); last = now;
+                $("time").textContent = Math.max(0, Math.ceil(time));
+                if (time <= 0) finish("Game Over!");
+            }, 100);
+        };
+
+        /* ---------- number pad ---------- */
+        const DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>';
+        const NAMES = { "-": "Minus", ".": "Decimal Point", "/": "Fraction Bar", x: "x", del: "Delete", go: "Enter" };
+        const drawPad = (extra) => {
+            const keys = extra ? "1 2 3 - 4 5 6 . 7 8 9 / del 0 x go" : "1 2 3 4 5 6 7 8 9 del 0 go";
+            const pad = $("pad"); pad.textContent = ""; pad.classList.toggle("wide", extra);
+            keys.split(" ").forEach((k) => {
+                const b = document.createElement("button");
+                b.type = "button"; b.dataset.k = k;
+                if (NAMES[k]) b.setAttribute("aria-label", NAMES[k]);
+                if (k === "go") { b.className = "go"; b.textContent = "Enter"; } else if (k === "del") b.innerHTML = DEL; else if (k === "x") b.innerHTML = "<i>x</i>"; else b.textContent = k === "-" ? "−" : k;
+                pad.appendChild(b);
+            });
+        };
+        // react the moment a finger lands, so fast typing with two thumbs never drops a digit
+        let touched = 0;
+        $("pad").addEventListener("pointerdown", (e) => {
+            const b = e.target.closest("button"); if (!b || e.button) return;
+            e.preventDefault(); touched = e.timeStamp;
+            b.classList.add("on"); setTimeout(() => b.classList.remove("on"), 110);
+            press(b.dataset.k);
+        });
+        $("pad").addEventListener("click", (e) => { // keyboards and screen readers
+            const b = e.target.closest("button"); if (!b || (touched && e.timeStamp - touched < 1200)) return;
+            press(b.dataset.k);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (screen !== "play" || e.metaKey || e.ctrlKey || e.altKey) return;
+            const focused = document.activeElement && document.activeElement.tagName === "BUTTON";
+            if (e.key === "Enter") { if (!focused) { e.preventDefault(); if (!e.repeat) press("go"); } }
+            else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); press("del"); }
+            else if (/^\d$/.test(e.key)) press(e.key);
+            else if (mode === "mix" && /^[-./x ]$/i.test(e.key)) { if (!(e.key === " " && focused)) { e.preventDefault(); press(e.key.toLowerCase()); } }
+        });
+
+        document.querySelector(".ops").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) start(b.dataset.mode); });
+        $("back").addEventListener("click", () => { stop(); show("menu"); });
+        $("again").addEventListener("click", () => show("menu"));
+        window.addEventListener("resize", () => { if (screen === "play") fit(); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (screen === "play") fit(); });
+    })();
     </script>
 </body>
 </html>

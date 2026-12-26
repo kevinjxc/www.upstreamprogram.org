@@ -1028,7 +1028,7 @@ strong { font-weight: 500; color: var(--text); }
 .cur-empty, .cur-loading { padding: 3rem 0; text-align: center; color: var(--muted); }
 .cur-stamp { margin: 2.5rem 0 0; font-size: .85rem; color: var(--muted); }
 
-.cur-viewer { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: rgba(34, 34, 34, .62); backdrop-filter: blur(4px); }
+.cur-viewer { position: fixed; inset: 0; z-index: 102; display: grid; place-items: center; padding: 1.5rem; background: rgba(34, 34, 34, .62); backdrop-filter: blur(4px); }
 .cur-viewer[hidden] { display: none; }
 .cur-panel { display: flex; flex-direction: column; width: min(68rem, 100%); height: min(54rem, 100%); background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); }
 .cur-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem .75rem 1.25rem; border-bottom: 1px solid var(--line); }
@@ -1884,10 +1884,11 @@ html.theme-switching, html.theme-switching *, html.theme-switching *::before, ht
 html.gate-open { overflow: visible; }
 html.gate-open body > :not(.gate) { display: none; }
 .gate { position: relative; inset: auto; min-height: 100vh; min-height: 100svh; }
-/* its glows fade to the flat page colour at both ends, where Safari's bars begin */
+/* its glows melt into the flat page colour at both ends, where Safari's bars and the area you can pull the page into begin */
 .gate::before, .gate::after {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+    --melt: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .14) 3%, rgba(0, 0, 0, .55) 10%, #000 18%, #000 68%, rgba(0, 0, 0, .84) 76%, rgba(0, 0, 0, .5) 85%, rgba(0, 0, 0, .19) 93%, rgba(0, 0, 0, .05) 97.5%, transparent 100%);
+    -webkit-mask-image: var(--melt);
+    mask-image: var(--melt);
 }
 /* the light glows and the dark glows are two layers that swap by fading */
 html[data-theme="dark"] .gate::before { opacity: 0; }
@@ -1933,3 +1934,27 @@ html .field select:has(option[value=""]:checked), html[data-theme="dark"] .field
    stretched area. It has to start inside the window: Safari doesn't draw a pinned block that begins completely off-screen. */
 .past-end { position: fixed; left: 0; right: 0; top: 50%; height: 200vh; z-index: -1; background-color: var(--tint); pointer-events: none; }
 html.gate-open .past-end { display: none; }
+
+/* a game that lays itself out fills its panel (see "fluid" in private/games.json) */
+.cur-panel.is-game.is-fluid { width: min(60rem, 100%); height: min(39rem, 100%); }
+.cur-panel.is-game.is-fluid .cur-stage { flex: 1; aspect-ratio: auto; background: var(--bg); }
+.is-fluid .cur-frame { background: var(--bg); }
+
+/* the viewer uses the whole screen on phones, also when they are held sideways */
+@media (max-width: 40rem), (max-height: 30rem) {
+    .cur-viewer { padding: 0; }
+    .cur-panel, .cur-panel.is-game, .cur-panel.is-game.is-fluid { width: 100%; height: 100%; border-radius: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    .cur-panel.is-game .cur-stage { flex: 1; aspect-ratio: auto; }
+}
+.cur-viewer { overscroll-behavior: contain; }
+.cur-bar { touch-action: none; }
+/* breadcrumb links: a finger-sized area, same look */
+.cur-crumbs a { padding-block: .6rem; margin-block: -.6rem; }
+
+/* Safari on Mac: its top bar is one solid colour, never see-through. Two parts, both added by script.js:
+   .bar-fill   the navbar's solid colour continues up behind Safari's bar, so nothing on the page can show through it.
+   .bar-strip  Safari copies this strip's colour into its bar, but only until the first click or scroll, then keeps it. A light/dark switch
+               removes the strip, so Safari lets go of the old colour and .bar-fill shows, fading along with the page. */
+html.is-mac-safari .site-header { background-color: var(--bg); }
+.bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--bg); pointer-events: none; }
+.bar-strip { position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 101; background-color: var(--bg); pointer-events: none; }

@@ -10,3 +10,6 @@
 #app img { object-fit: contain; line-height: 1.2; }
 #app .textArea { line-height: 1.2; overflow: auto; white-space: normal; }
 #app .design-mode-hidden { display: none; }
+/* iPhones zoom the whole page in when a text box is smaller than 16px */
+@media (pointer: coarse) { #app input { font-size: 16px !important; } }
+#app input::placeholder { font-size: 12px; letter-spacing: -.02em; }

@@ -45,6 +45,7 @@
         function setProperty(id, prop, value) {
             var el = $(id);
             if (!el) return;
+            if (value === undefined || value === null) value = "";   // never print "undefined" on screen
             var tag = el.tagName;
             if (prop === "text") {
                 // like App Lab, labels and text areas turn line breaks in the text into <br>
