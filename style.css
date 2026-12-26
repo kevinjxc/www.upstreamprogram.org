@@ -1867,7 +1867,7 @@ main { padding-bottom: 5.5rem; }
 html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease-in-out; }
 /* phones (and browsers without view transitions): every colour on the live page fades at once, so the areas behind Safari's own bars fade with it */
 html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
-    transition: background-color .5s ease-in-out, background-image .5s ease-in-out, color .5s ease-in-out, border-color .5s ease-in-out, fill .5s ease-in-out, stroke .5s ease-in-out, box-shadow .5s ease-in-out !important;
+    transition: background-color .5s ease-in-out, background-image .5s ease-in-out, color .5s ease-in-out, border-color .5s ease-in-out, fill .5s ease-in-out, stroke .5s ease-in-out, box-shadow .5s ease-in-out, text-shadow .5s ease-in-out !important;
 }
 
 /* hamburger: the three bars line up with the page edge, the same distance from the right as the logo is from the left */
@@ -1876,15 +1876,10 @@ html.theme-switching, html.theme-switching *, html.theme-switching *::before, ht
 }
 
 /* ---- iPhone Safari's own bars (status area on top, search bar at the bottom) ----
-   Safari paints a flat strip behind them whenever a fixed/sticky element nearly as wide as the screen touches that edge. It only re-reads that
-   strip's colour now and then, so it lags behind a light/dark switch. Elements clearly narrower than the screen don't get a strip: the live page
-   shows there instead, and always matches. So on phones the header BOX is 70% wide while everything drawn in it still spans the full screen. */
-@media (max-width: 48rem) {
-    .site-header { width: 70vw; margin-inline: 15vw; }
-    .site-header .navigation { width: calc(100vw - 3rem); margin-inline: calc(1.5rem - 15vw); }
-    .site-header::before { inset: -12rem -15vw 0; } /* also reaches up behind the status area, so scrolled content never shows above the bar */
-    .site-header .menu { left: -15vw; right: -15vw; }
-}
+   Safari paints a solid strip above a full-width sticky bar, in the bar's own background colour. That strip is what hides scrolled content above
+   the navbar, so the bar needs a real background here. Safari only re-reads the colour now and then; script.js (followFade) makes it re-read
+   on every frame of a light/dark switch. */
+@media (max-width: 860px) { .site-header { background-color: var(--bg); } }
 /* password page: a normal page instead of a screen-sized fixed layer (Safari keeps the OLD strip colour for screen-sized fixed layers) */
 html.gate-open { overflow: visible; }
 html.gate-open body > :not(.gate) { display: none; }
@@ -1899,3 +1894,30 @@ html[data-theme="dark"] .gate::before { opacity: 0; }
 html[data-theme="dark"] .gate::after { opacity: 1; }
 html.theme-switching .gate::before, html.theme-switching .gate::after,
 html.theme-switching .stat::after { transition: opacity .5s ease-in-out !important; }
+
+/* ---- nothing may switch ahead of the light/dark fade ---- */
+/* checkboxes: the browser's own ones flip instantly, so these are drawn with the page's colours */
+.gate-check input, .check input {
+    -webkit-appearance: none; appearance: none; flex: none; display: inline-grid; place-items: center;
+    width: 1.1rem; height: 1.1rem; margin: 0; cursor: pointer;
+    background-color: var(--field); border: 1.5px solid var(--muted); border-radius: .25rem;
+}
+.gate-check input::before, .check input::before {
+    content: ""; width: .3rem; height: .58rem; margin-top: -.12rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0;
+}
+.gate-check input:checked, .check input:checked { background-color: var(--blue); border-color: var(--blue); }
+.gate-check input:checked::before, .check input:checked::before { opacity: 1; }
+/* hint text in empty fields: a lighter version of the field's own text colour, so it fades along with it */
+html .field input::placeholder, html .field textarea::placeholder,
+html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: inherit; opacity: .5; }
+/* sun and moon sit on top of each other and trade places by fading */
+.theme-toggle svg.i-moon, .theme-toggle svg.i-sun, html[data-theme="dark"] .theme-toggle svg.i-moon { display: block; grid-area: 1 / 1; }
+.theme-toggle .i-sun, html[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; }
+html[data-theme="dark"] .theme-toggle .i-sun { opacity: 1; }
+html.theme-switching .theme-toggle svg { transition: opacity .5s ease-in-out, stroke .5s ease-in-out !important; }
+/* photo tint: the same colours in both modes */
+.hero-visual::after, .feature-media::after {
+    background: radial-gradient(55% 55% at 22% 28%, #355BF2, transparent 72%), radial-gradient(50% 50% at 80% 78%, #AEE155, transparent 72%);
+}
+/* an empty dropdown ("Select") uses the same gray as the hint text */
+html .field select:has(option[value=""]:checked), html[data-theme="dark"] .field select:has(option[value=""]:checked) { color: color-mix(in srgb, var(--text) 50%, var(--field)); }

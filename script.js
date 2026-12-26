@@ -142,6 +142,25 @@ if ("IntersectionObserver" in window) {
   window.addEventListener("scroll", update, { passive: true });
 })();
 
+// iPhone Safari paints its own strip above the navbar and re-reads the navbar's colour only when a pinned element is added or removed.
+// So while the colours fade, swap one tiny invisible pinned element for another on every frame: the strip then follows the fade.
+let followRun = 0;
+function followFade(ms) {
+  if (!(window.CSS && CSS.supports("-webkit-touch-callout", "none"))) return;
+  const run = ++followRun, end = performance.now() + ms;
+  let dot;
+  const step = (now) => {
+    if (dot) dot.remove();
+    if (run !== followRun || now > end) return;
+    dot = document.createElement("div");
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.cssText = "position:fixed;left:0;top:50%;width:1px;height:1px;pointer-events:none";
+    document.body.appendChild(dot);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 // dark mode toggle (the saved choice is applied early by a tiny inline script in each page's <head>)
 (() => {
   const btn = document.querySelector(".theme-toggle");
@@ -176,10 +195,12 @@ if ("IntersectionObserver" in window) {
       root.classList.add("theme-switching");
       void root.offsetWidth; // start from the old colours
       swap();
+      followFade(700);
       clearTimeout(fadeTimer);
       fadeTimer = setTimeout(() => root.classList.remove("theme-switching"), 600);
     } else {
       swap();
+      followFade(200);
     }
   });
   sync();
@@ -209,8 +230,8 @@ document.addEventListener("pointermove", (e) => {
       b.setAttribute("aria-label", dark ? "Switch to Light Mode" : "Switch to Dark Mode");
     });
   };
-  window.addEventListener("pageshow", (e) => { if (e.persisted) apply(); });
-  window.addEventListener("storage", (e) => { if (e.key === "theme") apply(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { apply(); followFade(200); } });
+  window.addEventListener("storage", (e) => { if (e.key === "theme") { apply(); followFade(200); } });
 })();
 
 // STREAM letters: tell each card where it sits inside the row so one gradient can span all six
