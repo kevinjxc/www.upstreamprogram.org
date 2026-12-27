@@ -85,7 +85,7 @@ document.querySelectorAll(".current-year").forEach((el) => {
 });
 
 
-// Photos: fetch every slideshow/feature photo right after the page itself has loaded, so they are already there by the time you scroll or a slide changes
+// Photos: fetch every photo right after the page itself has loaded, so they are already there by the time you scroll or click through the stack
 window.addEventListener("load", () => {
   document.querySelectorAll("main img").forEach((img) => {
     if (img.complete) return;
@@ -95,54 +95,32 @@ window.addEventListener("load", () => {
   });
 });
 
-// Slideshows: <div class="frame slideshow"> with <img> children
-document.querySelectorAll(".slideshow").forEach((show, n) => {
-  const slides = Array.from(show.querySelectorAll("img"));
-  if (slides.length < 2) return;
-
-  const dots = document.createElement("div");
-  dots.className = "dots";
-  const buttons = slides.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Show image ${i + 1}`);
-    b.addEventListener("click", () => { go(i); restart(); });
-    dots.appendChild(b);
-    return b;
+// Home photo stack: <div class="deck"> with <img data-pos="0..."> children. Each click deals the top photo to the back.
+document.querySelectorAll(".deck").forEach((deck) => {
+  const cards = Array.from(deck.querySelectorAll("img"));
+  if (cards.length < 2) return;
+  let top = 0;
+  const place = () => cards.forEach((c, k) => {
+    const pos = (k - top + cards.length) % cards.length;
+    c.dataset.pos = pos;
+    if (pos) c.setAttribute("aria-hidden", "true"); else c.removeAttribute("aria-hidden");
   });
-  show.appendChild(dots);
-  dots.style.setProperty("--dur", (5000 + n * 150) + "ms");
-
-  [["prev", "Previous image", "M26 10H2M10 2L2 10l8 8", -1], ["next", "Next image", "M2 10h24M18 2l8 8-8 8", 1]].forEach(([cls, label, path, step]) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `slide-nav ${cls}`;
-    b.setAttribute("aria-label", label);
-    b.innerHTML = `<svg viewBox="0 0 28 20" aria-hidden="true"><path d="${path}"/></svg>`;
-    b.addEventListener("click", () => { go(current + step); restart(); });
-    show.appendChild(b);
+  cards.forEach((c) => c.addEventListener("animationend", () => c.classList.remove("deal")));
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "deck-next";
+  next.setAttribute("aria-label", "Show Next Photo");
+  next.addEventListener("click", () => {
+    const out = cards[top];
+    out.style.setProperty("--dir", top % 2 ? -1 : 1); // right, then left
+    out.classList.remove("deal");
+    void out.offsetWidth; // restarts the animation on quick clicks
+    out.classList.add("deal");
+    top = (top + 1) % cards.length;
+    place();
   });
-
-  let current = 0;
-  let timer;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function go(i) {
-    current = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle("active", k === current));
-    buttons.forEach((b, k) => {
-      b.classList.remove("active");
-      b.classList.toggle("seen", k < current);
-      if (k === current) { void b.offsetWidth; b.classList.add("active"); }   // restarts the progress fill
-    });
-  }
-  function restart() {
-    clearInterval(timer);
-    if (!reduce) timer = setInterval(() => go(current + 1), 5000 + n * 150);
-  }
-
-  go(0);
-  restart();
+  deck.appendChild(next);
+  place();
 });
 
 // Scroll reveal

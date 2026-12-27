@@ -3,7 +3,7 @@
 
 Run this whenever files in the Drive folders change, then redeploy the site:
 
-    python3 sync_curriculum.py
+    python3 tools/sync_curriculum.py
 
 It reads Google's public folder pages (no login, no API key), so the folders
 must stay shared as "Anyone with the link can view". If a fetch fails the old
@@ -22,8 +22,9 @@ SECTIONS = [
     {"id": "ela", "title": "ELA", "folder": "1HGKOf1kEcZhVu0rJKFU48c-rGwidifZf"},
     {"id": "stem", "title": "STEM", "folder": "1e_lZFZYpJA1RFK4P51Z5Uyq3O6vRwrXf"},
 ]
-OUT = Path(__file__).with_name("private") / "curriculum.json"
-THUMBS = Path(__file__).with_name("thumbs")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "private" / "curriculum.json"
+THUMBS = ROOT / "thumbs"
 MAX_DEPTH = 4
 UA = "Mozilla/5.0 (compatible; UpSTREAM curriculum sync)"
 

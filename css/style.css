@@ -255,7 +255,7 @@ strong { font-weight: 500; color: var(--text); }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero h1 { margin-bottom: 1.25rem; }
 
-/* ---------- Image frame / slideshow ---------- */
+/* ---------- Image frame ---------- */
 
 .frame {
     position: relative;
@@ -280,61 +280,6 @@ strong { font-weight: 500; color: var(--text); }
     opacity: .44;
 }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
-
-.slideshow img { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
-.slideshow img.active { opacity: 1; }
-
-.dots {
-    position: absolute;
-    left: 50%;
-    bottom: .7rem;
-    z-index: 2;
-    display: flex;
-    gap: .35rem;
-    padding: .3rem .5rem;
-    transform: translateX(-50%);
-    background: rgba(15, 29, 92, .55);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    border-radius: 999px;
-}
-.dots button {
-    width: .35rem;
-    height: .35rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .5);
-    cursor: pointer;
-}
-.dots button.active { background: var(--lime); }
-
-/* previous / next arrows */
-.slide-nav {
-    position: absolute;
-    top: 50%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 3rem;
-    padding: 0;
-    transform: translateY(-50%);
-    color: #fff;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    opacity: .55;
-    filter: drop-shadow(0 1px 3px rgba(15, 29, 92, .6));
-    transition: opacity .2s ease;
-}
-/* faint at rest, clearer when hovering the photo, solid on the arrow itself */
-.slide-nav { opacity: .3; }
-.frame:hover .slide-nav { opacity: .75; }
-.frame .slide-nav:hover { opacity: 1; }
-.slide-nav svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.slide-nav.prev { left: .35rem; }
-.slide-nav.next { right: .35rem; }
 
 /* ---------- Stats ---------- */
 
@@ -1122,8 +1067,6 @@ html[data-theme="dark"] .letter:nth-child(4), html[data-theme="dark"] .letter:nt
 html[data-theme="dark"] .letter b { box-shadow: 0 0 0 4px rgba(29, 32, 41, .8); }
 html[data-theme="dark"] .form-agree { background: rgba(255, 255, 255, .04); }
 html[data-theme="dark"] .cur-link .cur-thumb { background: linear-gradient(135deg, #252D4D, #1D2029 55%, rgba(174, 225, 85, .22)); }
-html[data-theme="dark"] .dots button { background: rgba(255, 255, 255, .35); }
-html[data-theme="dark"] .dots button.active { background: var(--lime); }
 html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: #7B8294; }
 
 /* ---------- Password gate (full screen, see gate.js) ---------- */
@@ -1223,14 +1166,6 @@ h2 { letter-spacing: -0.035em; }
 .stat:last-child { background: linear-gradient(145deg, #C9F08C 0%, #AEE155 100%); border-color: transparent; }
 .stat:last-child .num, .stat:last-child .label { color: #222222; }
 
-/* hero badge sitting on the photo */
-.hero-visual .hero-badge {
-    position: absolute; left: -.9rem; top: 1.4rem; z-index: 3;
-    display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
-    padding: .55rem 1.05rem; font-size: .9rem; font-weight: 500; line-height: 1.2; color: var(--text);
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow-m);
-}
-.hero-badge::before { content: ""; width: .6rem; height: .6rem; background: var(--lime); border-radius: 50%; box-shadow: 0 0 10px 2px rgba(174, 225, 85, .8); }
 
 /* cursor spotlight on cards (mouse only; see the end of script.js) */
 .perk-card, .contact-card, .cur-card, .stat { position: relative; isolation: isolate; }
@@ -1246,7 +1181,6 @@ h2 { letter-spacing: -0.035em; }
 @media (max-width: 860px) {
     .stats { grid-template-columns: 1fr 1fr; gap: .75rem; }
     .stat, .stat + .stat, .stat:nth-child(3), .stat:nth-child(n + 3) { padding: 1.4rem 1.2rem; }
-    .hero-visual .hero-badge { left: .6rem; top: .9rem; }
 }
 
 /* scroll-in motion for cards and photos (browsers that support it; off for reduced motion) */
@@ -1268,41 +1202,6 @@ h2 { letter-spacing: -0.035em; }
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 }
 
-
-/* ---------- Photo slideshow controls (2027): progress segments and round arrow buttons ---------- */
-.dots {
-    left: 50%; bottom: .75rem; width: min(11rem, 62%);
-    gap: .3rem; padding: 0;
-    background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
-}
-.dots button { flex: 1; width: auto; height: 1.2rem; position: relative; background: none !important; border-radius: 0; }
-.dots button::before, .dots button::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px;
-}
-.dots button::before { background: rgba(255, 255, 255, .5); box-shadow: 0 1px 4px rgba(15, 29, 92, .35); }
-.dots button.seen::before { background: rgba(255, 255, 255, .95); }
-.dots button::after { background: var(--lime); transform: scaleX(0); transform-origin: left center; }
-.dots button.active::after { animation: segfill var(--dur, 5s) linear forwards; }
-@keyframes segfill { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .dots button.active::after { animation: none; transform: scaleX(1); } }
-
-/* plain arrows (no circles): faint at rest, clearer over the photo, solid on the arrow itself */
-.frame .slide-nav {
-    width: 2.5rem; height: 2.75rem; border-radius: 0;
-    color: #fff; background: none; box-shadow: none;
-    opacity: 1; filter: drop-shadow(0 1px 4px rgba(15, 29, 92, .7));
-    transition: opacity .2s ease, transform .2s ease;
-}
-.frame .slide-nav.prev { left: .25rem; }
-.frame .slide-nav.next { right: .25rem; }
-.frame .slide-nav svg { width: 1.15rem; height: .82rem; stroke-width: 2.9; }
-.frame .slide-nav:hover { transform: translateY(-50%) scale(1.12); }
-
-/* on devices with a mouse the arrows and progress bars appear only while hovering the photo (touch screens always show them) */
-@media (hover: hover) {
-    .frame .slide-nav, .frame .dots { opacity: 0; transition: opacity .25s ease, transform .2s ease; }
-    .frame:hover .slide-nav, .frame:hover .dots, .frame:focus-within .slide-nav, .frame:focus-within .dots { opacity: 1; }
-}
 
 /* footer contact icons */
 .site-footer li.ic, footer li.ic { display: flex; align-items: center; gap: .6rem; }
@@ -1999,3 +1898,30 @@ html.is-mac-safari .site-header { background-color: var(--bg); }
 @media (min-width: 1280px) {
     .fact-list { padding-block: .65rem; }
 }
+
+/* Home: the top photos are a stack of cards. Clicking deals the top one off to the side and it slips behind the rest (see script.js) */
+.deck { position: relative; aspect-ratio: 3 / 2; }
+.deck img {
+    position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--radius);
+    transform-origin: 50% 90%; transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.deck img[data-pos="0"] { z-index: 5; }
+.deck img[data-pos="1"] { z-index: 4; transform: translate(-2.6%, -4.8%) rotate(-3deg) scale(.968); }
+.deck img[data-pos="2"] { z-index: 3; transform: translate(2.8%, -9%) rotate(3deg) scale(.935); }
+.deck img[data-pos="3"] { z-index: 2; transform: translate(-1.8%, -13.5%) rotate(-4.4deg) scale(.9); }
+.deck img.deal { animation: deck-deal .9s cubic-bezier(.3, .7, .3, 1); }
+@keyframes deck-deal { /* ends wherever its new place in the stack is */
+    0% { z-index: 6; transform: none; }
+    45% { z-index: 6; transform: translate(calc(52% * var(--dir, 1)), -5%) rotate(calc(10deg * var(--dir, 1))); }
+    46% { z-index: 1; }
+    100% { z-index: 1; }
+}
+.deck-next { position: absolute; inset: 0; z-index: 7; width: 100%; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .deck:hover img[data-pos="0"] { transform: translateY(-1%) scale(1.012); } }
+@media (max-width: 62rem) { .hero-visual { margin-top: 1.75rem; } } /* room for the cards peeking out on top */
+@media (prefers-reduced-motion: reduce) { .deck img { transition: none; } .deck img.deal { animation: none; } }
+
+/* the group photo is taller than the others: trim the ceiling, not the people. On computers, About fits it beside the text card so nobody hides behind it */
+img[src*="images/group"] { object-position: 50% 95%; }
+@media (min-width: 861px) { #about-upstream .frame img { width: calc(100% - 3rem); } }

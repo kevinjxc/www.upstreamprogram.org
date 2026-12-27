@@ -5,15 +5,15 @@
    This script encrypts them with a password and writes the public resources.html and
    attendance.html, which contain only scrambled text plus the unlock screen.
 
-   Usage:   node lock.js            (asks for the password; type it twice)
+   Usage:   node tools/lock.js            (asks for the password; type it twice)
    Re-run it whenever you edit private/*.html or private/curriculum.json (for example after
-   python3 sync_curriculum.py), or whenever you want to change the password. */
+   python3 tools/sync_curriculum.py), or whenever you want to change the password. */
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const readline = require("readline");
 
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, "..");
 const PRIV = path.join(ROOT, "private");
 const ITER = 600000;
 const PAGES = {
@@ -64,12 +64,12 @@ function build(page, dataFiles, password) {
     dataFiles.forEach((f) => { data[f] = JSON.parse(fs.readFileSync(path.join(PRIV, f), "utf8")); });
 
     const box = encrypt(JSON.stringify({ main: secret, scripts, data }), password);
-    const prefix = (src.match(/<script src="((?:\/)?)script\.js/) || [0, ""])[1];
+    const prefix = (src.match(/<script src="((?:\/)?)js\/script\.js/) || [0, ""])[1];
 
     shell = shell.replace(m[0], '<main id="main">' + head + '\n        <section class="section" id="gate-mount" style="padding-top:1rem"><div class="container"><p class="cur-loading">Loading…</p></div></section>\n    </main>');
     shell = shell.replace("</head>", '    <meta name="robots" content="noindex">\n</head>');
     shell = shell.replace(/(<script src="[^"]*script\.js[^"]*"><\/script>)/,
-        '$1\n    <script type="application/json" id="locked-payload">' + JSON.stringify(box) + "</script>\n    <script src=\"" + prefix + "gate.js?v=10\"></script>");
+        '$1\n    <script type="application/json" id="locked-payload">' + JSON.stringify(box) + "</script>\n    <script src=\"" + prefix + "js/gate.js?v=10\"></script>");
     fs.writeFileSync(path.join(ROOT, page), shell);
     console.log("locked " + page + " (" + Math.round(JSON.stringify(box).length / 1024) + " KB encrypted)");
 }
