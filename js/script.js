@@ -315,3 +315,53 @@ window.addEventListener("load", () => {
     }
   }
 });
+
+// Shrinking or widening the window reflows the page; keep whatever is being read in the same spot instead of letting it slide away
+(() => {
+  const LINE = 110; // just below the navbar
+  let width = window.innerWidth, spot = null, settle = 0, resizing = false;
+  const remember = () => {
+    spot = null;
+    if (window.scrollY < 80) return; // at the top, stay at the top
+    // a heading in the upper part of the window is what people have their eyes on; otherwise use the text or photo just below the navbar
+    for (const h of document.querySelectorAll("main :is(h1, h2, h3)")) {
+      const r = h.getBoundingClientRect();
+      if (r.height && r.top >= 60 && r.top < window.innerHeight * 0.55) { spot = { el: h, part: 0, y: r.top }; return; }
+    }
+    for (const el of document.querySelectorAll("main :is(h1, h2, h3, p, li, img, label, .btn), footer :is(h2, h3, p, li)")) {
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom <= LINE) continue;
+      // already partly past the line: hold the same point inside it; otherwise hold its top edge
+      spot = r.top < LINE ? { el, part: (LINE - r.top) / r.height, y: LINE } : { el, part: 0, y: r.top };
+      return;
+    }
+  };
+  const hold = () => {
+    if (!spot || !spot.el.isConnected) return;
+    const r = spot.el.getBoundingClientRect();
+    const off = r.top + r.height * spot.part - spot.y;
+    if (r.height && Math.abs(off) > 1) window.scrollBy({ top: off, behavior: "instant" });
+  };
+  window.addEventListener("scroll", () => {
+    if (resizing) return;
+    clearTimeout(settle);
+    settle = setTimeout(() => { remember(); settle = setTimeout(remember, 1100); }, 120); // again once sections have finished sliding in
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return; // phones: the address bar sliding away only changes the height
+    width = window.innerWidth;
+    resizing = true;
+    document.documentElement.style.overflowAnchor = "none"; // Chrome's own version of this would move it twice
+    hold();
+    requestAnimationFrame(hold);
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      hold();
+      resizing = false;
+      document.documentElement.style.overflowAnchor = "";
+      if (!spot) remember();
+    }, 400);
+  });
+  // the reader scrolls again before the window has settled: follow them, not the old spot
+  for (const type of ["wheel", "touchmove", "keydown"]) window.addEventListener(type, () => { if (resizing) { spot = null; } }, { passive: true });
+})();

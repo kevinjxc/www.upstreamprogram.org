@@ -1919,7 +1919,7 @@ html.is-mac-safari .site-header { background-color: var(--bg); }
 }
 .deck-next { position: absolute; inset: 0; z-index: 7; width: 100%; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { .deck:hover img[data-pos="0"] { transform: translateY(-1%) scale(1.012); } }
-@media (max-width: 62rem) { .hero-visual { margin-top: 1.75rem; } } /* room for the cards peeking out on top */
+@media (max-width: 48rem) { .hero-visual { margin-top: 1.75rem; } } /* room for the cards peeking out on top */
 @media (prefers-reduced-motion: reduce) { .deck img { transition: none; } .deck img.deal { animation: none; } }
 
 /* the group photo is taller than the others: trim the ceiling, not the people. On computers, About fits it beside the text card so nobody hides behind it */
@@ -1928,3 +1928,9 @@ img[src*="images/group"] { object-position: 50% 95%; }
 
 /* phones: quick taps on buttons, links and the photo stack never count as a double-tap zoom (pinch zoom still works) */
 :where(a, button, summary, label, .deck) { touch-action: manipulation; }
+
+/* shrinking the window: the photos stay beside the text and just get smaller, until the menu turns into the hamburger */
+@media (min-width: 48.01rem) and (max-width: 62rem) {
+    .hero-grid { grid-template-columns: 1.05fr 1fr; }
+    .hero h1 { font-size: 5.28vw; }
+}
