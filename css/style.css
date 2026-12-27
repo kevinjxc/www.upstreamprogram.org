@@ -1925,3 +1925,6 @@ html.is-mac-safari .site-header { background-color: var(--bg); }
 /* the group photo is taller than the others: trim the ceiling, not the people. On computers, About fits it beside the text card so nobody hides behind it */
 img[src*="images/group"] { object-position: 50% 95%; }
 @media (min-width: 861px) { #about-upstream .frame img { width: calc(100% - 3rem); } }
+
+/* phones: quick taps on buttons, links and the photo stack never count as a double-tap zoom (pinch zoom still works) */
+:where(a, button, summary, label, .deck) { touch-action: manipulation; }
