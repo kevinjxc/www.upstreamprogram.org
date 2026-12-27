@@ -1970,3 +1970,32 @@ html.gate-open .past-end { display: none; }
 html.is-mac-safari .site-header { background-color: var(--bg); }
 .bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--bg); pointer-events: none; }
 .bar-strip { position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 101; background-color: var(--bg); pointer-events: none; }
+
+/* between phones and full desktop (iPads, shrunken windows): the gap at both sides grows with the window instead of staying phone-sized */
+@media (min-width: 40.01rem) {
+    .container { width: min(100% - 2 * clamp(1.5rem, 1.5rem + (100vw - 40rem) * .15, 4rem), var(--max)); }
+}
+/* the navbar tightens up a little there, so it still fits on one line */
+@media (min-width: 48.01rem) and (max-width: 1023px) {
+    .navigation { gap: 1rem; }
+    .brand { font-size: 1.3rem; gap: .55rem; }
+    .menu a.item { font-size: 1rem; padding-inline: .5rem; }
+    .menu a.item.cta { font-size: 1rem; padding-inline: 1rem; margin-left: .4rem; }
+}
+/* "By the Numbers" at those sizes: rows stay close together, and the box is never pulled tall by the text box beside it */
+@media (min-width: 40.01rem) and (max-width: 1279px) {
+    .two-col:has(.fact-list) { grid-template-columns: 1fr; }
+    .fact-list { gap: 1.2rem; align-content: start; }
+}
+/* contact cards side by side: the email needs the most room */
+@media (min-width: 1100px) and (max-width: 1279px) {
+    .contact-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+}
+/* every other photo row keeps its photo on the right here too (its text box used to run off the screen) */
+@media (min-width: 861px) and (max-width: 62rem) {
+    .feature[id].reverse .feature-media { order: 2; }
+}
+/* "By the Numbers" on computers: the first row sits a little lower and the last a little higher; the box keeps its height */
+@media (min-width: 1280px) {
+    .fact-list { padding-block: .65rem; }
+}
