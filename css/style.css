@@ -1922,9 +1922,11 @@ html.is-mac-safari .site-header { background-color: var(--bg); }
 @media (max-width: 48rem) { .hero-visual { margin-top: 1.75rem; } } /* room for the cards peeking out on top */
 @media (prefers-reduced-motion: reduce) { .deck img { transition: none; } .deck img.deal { animation: none; } }
 
-/* the group photo is taller than the others: trim the ceiling, not the people. On computers, About fits it beside the text card so nobody hides behind it */
-img[src*="images/group"] { object-position: 50% 95%; }
-@media (min-width: 861px) { #about-upstream .frame img { width: calc(100% - 3rem); } }
+/* on computers, the About group and team photos fill the same box as the other photos, centered in the part the text card doesn't cover */
+@media (min-width: 861px) {
+    #about-upstream .frame img, #behind-upstream .frame img { width: calc(100% - 4.4rem); }
+    #behind-upstream .frame img { margin-left: 4.4rem; }
+}
 
 /* phones: quick taps on buttons, links and the photo stack never count as a double-tap zoom (pinch zoom still works) */
 :where(a, button, summary, label, .deck) { touch-action: manipulation; }
