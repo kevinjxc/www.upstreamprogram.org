@@ -1910,6 +1910,7 @@ html.is-mac-safari .site-header { background-color: var(--bg); }
 .deck img[data-pos="1"] { z-index: 4; transform: translate(-2.6%, -4.8%) rotate(-3deg) scale(.968); }
 .deck img[data-pos="2"] { z-index: 3; transform: translate(2.8%, -9%) rotate(3deg) scale(.935); }
 .deck img[data-pos="3"] { z-index: 2; transform: translate(-1.8%, -13.5%) rotate(-4.4deg) scale(.9); }
+.deck img[data-pos="4"] { transform: scale(.9); } /* waits out of sight behind the others */
 .deck img.deal { animation: deck-deal .9s cubic-bezier(.3, .7, .3, 1); }
 @keyframes deck-deal { /* ends wherever its new place in the stack is */
     0% { z-index: 6; transform: none; }
