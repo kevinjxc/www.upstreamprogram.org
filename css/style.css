@@ -49,7 +49,7 @@ body {
 main { position: relative; isolation: isolate; overflow-x: clip; }
 main::after {
     content: "";
-    position: absolute; inset: -4.5rem 0 -6rem 0; z-index: -1; pointer-events: none; /* starts behind the navbar so the washes have no edge under it */
+    position: absolute; inset: -4.85rem 0 -6rem 0; z-index: -1; pointer-events: none; /* starts behind the navbar so the washes have no edge under it */
     background:
         radial-gradient(34rem 26rem at 98% 5.5rem, rgba(53,91,242,.10), transparent 70%), /* top washes are measured from the top so every page opens with the same color */
         radial-gradient(34rem 34rem at 0% 11rem, rgba(174,225,85,.11), transparent 70%),
@@ -162,9 +162,12 @@ strong { font-weight: 500; color: var(--text); }
 
 /* ---------- Navigation ---------- */
 
+/* the .85rem above the menu slides away as you scroll, which leaves a 77px bar with the menu in its middle */
 .site-header {
     position: sticky;
-    top: 0;
+    top: -.85rem;
+    padding-top: .85rem;
+    margin-bottom: -.8125rem; /* keeps the space between the menu and the page title the same */
     z-index: 100;
     background: transparent;
 }
@@ -186,7 +189,7 @@ strong { font-weight: 500; color: var(--text); }
 /* only once the page has scrolled: at the very top nothing sits behind the bar, so no blur is needed */
 .site-header.is-scrolled::before { opacity: 1; }
 
-.navigation { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; }
+.navigation { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.8125rem; }
 
 .brand { display: flex; align-items: center; gap: .65rem; font-size: 1.3rem; font-weight: 450; letter-spacing: -0.02em; color: var(--blue-text); transition: transform .2s ease; transform-origin: left center; }
 .brand:hover { transform: scale(1.03); }
@@ -232,10 +235,10 @@ strong { font-weight: 500; color: var(--text); }
 .hero::after {
     content: "";
     position: absolute;
-    top: -4.5rem; /* runs up behind the navbar so the curves have no edge under it */
+    top: -4.85rem; /* runs up behind the navbar so the curves have no edge under it */
     right: 0;
     width: 50%;
-    height: calc(85% + 4.5rem);
+    height: calc(85% + 4.85rem);
     z-index: -1;
     background: var(--side-lines) center / 100% 100% no-repeat;
 }
@@ -842,7 +845,7 @@ strong { font-weight: 500; color: var(--text); }
     .brand img { width: 2.25rem; height: 2.25rem; flex: none; }
 
     /* phones: the bar is one flat gray with the page (no gradient or blur), so it reads as a single unit */
-    .site-header { padding-top: env(safe-area-inset-top); }
+    .site-header { padding-top: calc(.85rem + env(safe-area-inset-top)); }
     .site-header::before {
         inset: 0;
         opacity: 1;
@@ -1540,12 +1543,6 @@ html[data-theme="dark"] .btn-ghost:hover { background: rgba(138, 162, 255, .14);
 /* navbar text sits exactly in the middle of the bar */
 @media (min-width: 861px) { .brand, .menu ul { top: 0; } }
 
-/* desktop: navbar content sits a little lower at the very top, glides to the middle of the bar once scrolled */
-@media (min-width: 861px) {
-    .site-header .navigation { position: relative; top: 10px; transition: top .3s ease; }
-    .site-header.is-scrolled .navigation { top: 0; }
-}
-
 /* hover pop grows from the bottom edge, so the green underline stays level with the current page's */
 .menu a.item:not(.cta) { transform-origin: 50% 100%; }
 
@@ -1790,7 +1787,7 @@ html.theme-switching, html.theme-switching *, html.theme-switching *::before, ht
    Safari paints a solid strip above a full-width sticky bar, in the bar's own background colour. That strip is what hides scrolled content above
    the navbar, so the bar needs a real background here. Safari only re-reads the colour now and then; script.js (followFade) makes it re-read
    on every frame of a light/dark switch. */
-@media (max-width: 860px) { .site-header { background-color: var(--bg); } }
+@media (max-width: 860px) { .site-header { background-color: var(--bg); margin-bottom: -.1875rem; } }
 /* password page: a normal page instead of a screen-sized fixed layer (Safari keeps the OLD strip colour for screen-sized fixed layers) */
 html.gate-open { overflow: visible; }
 html.gate-open body > :not(.gate) { display: none; }
