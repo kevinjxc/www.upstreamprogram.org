@@ -31,7 +31,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { overflow-x: clip; }
+html.settled { scroll-behavior: smooth; } /* added by script.js once the page is in place, so a refresh lands right where you were instead of gliding there from the top */
 .feature[id] { scroll-margin-top: 6rem; }
 
 body {
@@ -184,10 +185,17 @@ strong { font-weight: 500; color: var(--text); }
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent 100%);
     mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent 100%);
     opacity: 0;
-    transition: opacity .3s ease;
 }
-/* only once the page has scrolled: at the very top nothing sits behind the bar, so no blur is needed */
+:where(html.settled) .site-header::before { transition: opacity .3s ease; } /* never on load: a refresh part-way down must not fade the bar in */
+/* only once the page has scrolled: at the very top nothing sits behind the bar */
 .site-header.is-scrolled::before { opacity: 1; }
+/* where the browser can tie it to the scroll position itself, the bar is already solid in the very first picture, before any script runs */
+@supports (animation-timeline: scroll()) {
+    @media (min-width: 48.01rem) {
+        .site-header::before { animation: bar-solid linear both; animation-timeline: scroll(root block); animation-range: 0 .85rem; }
+    }
+    @keyframes bar-solid { from { opacity: 0; } to { opacity: 1; } }
+}
 
 .navigation { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.8125rem; }
 

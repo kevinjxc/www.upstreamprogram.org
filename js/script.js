@@ -56,6 +56,9 @@ paintBrowserChrome();
 
 document.documentElement.classList.add("js");
 
+// Smooth scrolling and the navbar's fade start only after the browser has put a refreshed page back where it was (see html.settled in style.css)
+window.addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("settled"), 150));
+
 // Mobile menu
 const hamburger = document.querySelector(".hamburger");
 const menu = document.querySelector(".menu");
