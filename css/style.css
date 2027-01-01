@@ -1868,13 +1868,22 @@ html.gate-open .past-end { display: none; }
 /* breadcrumb links: a finger-sized area, same look */
 .cur-crumbs a { padding-block: .6rem; margin-block: -.6rem; }
 
-/* Safari on Mac: its top bar is one solid colour, never see-through. Two parts, both added by script.js:
-   .bar-fill   the navbar's solid colour continues up behind Safari's bar, so nothing on the page can show through it.
-   .bar-strip  Safari copies this strip's colour into its bar, but only until the first click or scroll, then keeps it. A light/dark switch
-               removes the strip, so Safari lets go of the old colour and .bar-fill shows, fading along with the page. */
-html.is-mac-safari .site-header { background-color: var(--bg); }
-.bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--bg); pointer-events: none; }
-.bar-strip { position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 101; background-color: var(--bg); pointer-events: none; }
+/* Safari on Mac copies the colour of whatever is pinned at the top into its own bar, and after the first click or scroll it never
+   looks again, so that colour got stuck on a light/dark switch. It copies nothing from a see-through filter, so the navbar has a small strip of one
+   at its top that changes nothing (not on the navbar itself: that would drag the round light/dark button up into it). Safari's bar then uses the page's own colour, solid and always the current one. */
+.bar-strip { display: none; position: absolute; top: 0; left: 0; right: 0; height: 1.2rem; pointer-events: none; -webkit-backdrop-filter: opacity(1); backdrop-filter: opacity(1); }
+@supports (font: -apple-system-body) and (not (-webkit-touch-callout: none)) { .bar-strip { display: block; } }
+/* Safari on Mac also cuts off anything that reaches above <main> (main clips its sides, and Safari clips the top with them), which sliced the
+   gradient and waves off under the navbar. So there main itself starts behind the navbar, at the very top; everything in it stays where it was. */
+@supports (font: -apple-system-body) and (not (-webkit-touch-callout: none)) {
+    @media (min-width: 860.01px) {
+        main { margin-top: -5.6625rem; padding-top: 4.85rem; } /* -4.85rem, plus the navbar's own -.8125rem (margins that touch do not add up) */
+        main::after { top: 0; }
+    }
+}
+/* .bar-fill (added by script.js): the page's colour behind Safari's bar. It stops where the navbar starts, so at the very top the gradient and waves show. */
+html.starts-scrolled:not(.settled) .site-header { background-color: var(--bg); } /* a refresh part-way down: solid from the first frame */
+.bar-fill { position: absolute; inset: -12rem 0 100%; z-index: -2; background-color: var(--bg); pointer-events: none; }
 
 /* between phones and full desktop (iPads, shrunken windows): the gap at both sides grows with the window instead of staying phone-sized */
 @media (min-width: 40.01rem) {
