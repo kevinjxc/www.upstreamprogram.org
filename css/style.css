@@ -1787,6 +1787,11 @@ html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(roo
 html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
     transition: background-color .5s ease-in-out, background-image .5s ease-in-out, color .5s ease-in-out, border-color .5s ease-in-out, fill .5s ease-in-out, stroke .5s ease-in-out, box-shadow .5s ease-in-out, text-shadow .5s ease-in-out !important;
 }
+/* text with its parent's colour follows the parent: with a fade of its own it starts over every frame, stays in the old colour (so it vanishes against
+   the new background) and snaps at the end. script.js marks it. Same for the parts of the sun and moon. */
+html.theme-switching .shares-colour { color: inherit !important; transition-property: background-color, background-image, border-color, fill, stroke, box-shadow, text-shadow !important; }
+html.theme-switching .theme-toggle svg * { transition: none !important; }
+html.theme-measure, html.theme-measure *, html.theme-measure *::before, html.theme-measure *::after { transition: none !important; }
 
 /* hamburger: the three bars line up with the page edge, the same distance from the right as the logo is from the left */
 @media (max-width: 860px) {

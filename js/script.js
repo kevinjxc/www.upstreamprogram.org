@@ -177,6 +177,25 @@ function followFade(ms) {
   requestAnimationFrame(step);
 }
 
+// Marks text that has its parent's colour in both modes (see .shares-colour in style.css). Both modes are read without anything being drawn in between.
+function markSharedColours(toDark) {
+  const root = document.documentElement, all = [document.body, ...document.body.querySelectorAll("*")];
+  const read = () => all.map((el) => getComputedStyle(el).color);
+  const set = (dark) => { if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme"); };
+  root.classList.add("theme-measure");
+  const from = read();
+  set(toDark);
+  const to = read();
+  set(!toDark);
+  const place = new Map(all.map((el, i) => [el, i]));
+  all.forEach((el, i) => {
+    const p = place.get(el.parentElement);
+    el.classList.toggle("shares-colour", p !== undefined && from[i] === from[p] && to[i] === to[p]);
+  });
+  void root.offsetWidth;
+  root.classList.remove("theme-measure");
+}
+
 // dark mode toggle (the saved choice is applied early by a tiny inline script in each page's <head>)
 (() => {
   const btn = document.querySelector(".theme-toggle");
@@ -208,6 +227,7 @@ function followFade(ms) {
       vt.finished.finally(() => root.classList.remove("theme-vt"));
     } else if (!calm) {
       // phones and older browsers: fade the colours in place
+      markSharedColours(dark);
       root.classList.add("theme-switching");
       void root.offsetWidth; // start from the old colours
       swap();
