@@ -45,10 +45,15 @@ paintBrowserChrome();
     return;
   }
   let last = "";
+  // While the page is pinched, the area around it keeps the page colour the whole time. Zooming changes the scroll numbers, so they would flip the colour
+  // halfway. It starts when a second finger lands and ends once the zoom is back to normal and the bounce is over.
+  let fingers = false, gesture = false, heldUntil = 0, release;
+  const pinched = () => fingers || gesture || performance.now() < heldUntil || Math.abs((window.visualViewport ? window.visualViewport.scale : 1) - 1) > .01;
+  const hold = () => { heldUntil = performance.now() + 700; clearTimeout(release); release = setTimeout(setEdge, 720); setEdge(); };
   const setEdge = () => {
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
     const footer = !root.classList.contains("gate-open"); // the password page has none, so it stays the page colour all the way
-    const v = footer && (window.scrollY / max) > 0.5 ? "var(--tint)" : "var(--bg)";
+    const v = footer && !pinched() && (window.scrollY / max) > 0.5 ? "var(--tint)" : "var(--bg)";
     if (v !== last) { root.style.setProperty("--edge", v); last = v; }
   };
   let ticking = false;
@@ -57,6 +62,12 @@ paintBrowserChrome();
   window.addEventListener("resize", queue);
   window.addEventListener("load", setEdge);
   window.addEventListener("pageshow", setEdge);
+  const on = (type, fn) => window.addEventListener(type, fn, { passive: true });
+  on("touchstart", (e) => { if (e.touches.length > 1) { fingers = true; hold(); } else gesture = false; });
+  ["touchend", "touchcancel"].forEach((t) => on(t, (e) => { if (fingers && e.touches.length < 2) { fingers = false; hold(); } }));
+  on("gesturestart", () => { gesture = true; hold(); });
+  on("gestureend", () => { gesture = false; hold(); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { if (pinched()) hold(); else setEdge(); });
   setEdge();
 })();
 
